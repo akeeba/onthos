@@ -234,7 +234,7 @@ class HtmlView extends BaseHtmlView
 
 		ToolbarHelper::preferences('com_onthos');
 
-		ToolbarHelper::title(Text::_('COM_ONTHOS'), 'fa fa-poo-storm');
+		ToolbarHelper::title(Text::_('COM_ONTHOS'), 'icon-onthos');
 	}
 
 	/**

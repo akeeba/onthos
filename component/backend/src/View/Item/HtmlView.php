@@ -132,7 +132,7 @@ class HtmlView extends BaseView
 	 */
 	protected function addToolbar(): void
 	{
-		ToolbarHelper::title(Text::_('COM_ONTHOS'), 'fa fa-poo-storm');
+		ToolbarHelper::title(Text::_('COM_ONTHOS'), 'icon-onthos');
 		ToolbarHelper::back('JTOOLBAR_BACK', Route::_('index.php?option=com_onthos&view=items', false));
 
 		$actionsBar = $this->addActionsDropdownToobarButton(false);

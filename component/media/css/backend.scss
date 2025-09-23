@@ -5,3 +5,17 @@
  */
 
 a.tbody-icon+div[role="tooltip"] {margin-top: 2em}
+
+.icon-onthos {
+  &:before {
+    display: inline-block;
+    position: relative;
+    content: '';
+    background-image: url('../images/logo-white.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: middle;
+  }
+}
