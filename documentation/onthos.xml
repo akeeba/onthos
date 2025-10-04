@@ -1,0 +1,3636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book version="5.0" xmlns="http://docbook.org/ns/docbook">
+  <info>
+    <title>Akeeba Onthos User's Guide</title>
+
+    <author>
+      <personname><firstname>Nicholas</firstname><othername>K.</othername><surname>Dionysopoulos</surname></personname>
+
+      <affiliation>
+        <orgname>Akeeba Ltd</orgname>
+      </affiliation>
+    </author>
+
+    <copyright>
+      <year>2025</year>
+
+      <holder>Akeeba Ltd</holder>
+    </copyright>
+
+    <legalnotice>
+      <para>Permission is granted to copy, distribute and/or modify this
+      document under the terms of the GNU Free Documentation License, Version
+      1.3 or any later version published by the Free Software Foundation; with
+      no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. A
+      copy of the license is included in the appendix entitled "The GNU Free
+      Documentation License".</para>
+    </legalnotice>
+  </info>
+
+  <chapter xml:id="introduction">
+    <title>Introduction</title>
+
+    <section xml:id="what-is-onthos">
+      <title>What is Akeeba Onthos?</title>
+
+      <para>Onthos is an advanced, powerful extensions introspection and
+      management tool for Joomla!. It is designed for power users, site
+      maintainers, and extension developers. </para>
+
+      <para>You can see all first and third party extensions installed on your
+      Joomla! site, identify and correct issues, uninstall any extension
+      Joomla! fails to uninstall, and even remove leftover extension records
+      for extensions whose files are long gone. </para>
+
+      <para>In short, it makes it easy to clean up the mess left behind after
+      years of maintaining the same real world site.</para>
+
+      <bridgehead>Why not just use Joomla's Extensions Manager</bridgehead>
+
+      <para>Onthos is <emphasis role="bold">NOT</emphasis> meant to fully
+      replace Joomla's Extensions Manager. It is a specialty tool for
+      professionals and power users who need to clean up their sites, or get
+      more detailed information about their installed extensions. </para>
+
+      <para>Joomla's Extensions Manager is a great but, by necessity,
+      conservative tool. Its target audience is the average, not very
+      technical user. It has a lot of protections built into it which prevent
+      users from taking potentially dangerous actions. It also provides a lot
+      more optional protections third party developers can use in their
+      extensions, if they so choose. This is all great, but the messiness of
+      real world sites mean you eventually end up with half installed
+      extensions, phantom extension records, broken update sites and so on and
+      so forth. </para>
+
+      <para>Onthos is designed to fix these problems. </para>
+
+      <para>It provides very detailed information about your installed
+      extensions such as the extensions included in a package (even if some
+      are not currently installed), the list of files and folders which make
+      up the extension, the extension's tables, and more. </para>
+
+      <para>Onthos is not content just listing extensions. It analyses them
+      and figures out potential issues. Each issue is given an explanation, a
+      solution, and in most cases a button which lets you apply a solution to
+      the detected problem. Long gone are the days when you had to be a
+      developer to understand what is going on with a “zombie” extension, or
+      perform database surgery to fix your site. Onthos will handle that for
+      you from its user interface. </para>
+
+      <para>Onthos is your best friend if you want to uninstall an extension
+      and Joomla won't let you; for example, when the extension is so old its
+      uninstallation causes PHP errors. It has four levels of uninstallation
+      going from Joomla's “uninstall in favorable conditions” to Onthos'
+      Forced Uninstall which will uninstall that extension, with extreme
+      prejudice. </para>
+
+      <bridgehead>With great power comes great responsibility </bridgehead>
+
+      <para>Onthos is very powerful, but with great power comes great
+      responsibility. It is easy to go too far and break your site. We always
+      recommend taking a backup of your site with our Akeeba Backup software
+      extension before taking any actions on it with Onthos, and keep that
+      backup safely somewhere outside your site's server. Even our free of
+      charge <link
+      xlink:href="https://extensions.joomla.org/extension/akeeba-backup/"
+      xmlns:xlink="http://www.w3.org/1999/xlink">Akeeba Backup CORE</link>
+      software will do.</para>
+
+      <para>Kindly note that Onthos is strictly limited to Super Users. This
+      is a check hardwired in the code. It doesn't matter what you choose in
+      the Permissions tab of the Options page. This is not a bug, it's a
+      deliberate design choice. </para>
+    </section>
+
+    <section xml:id="about">
+      <title>About this extension</title>
+
+      <para>This extension, like all of our software, sprang from a personal
+      need. The main development site we use started its life as a site
+      migrated from Joomla 1.5 to 1.7 nearly 15 years before Onthos was
+      conceived. It has gone through upgrades over all intermediate Joomla
+      versions, and it's seen the rise and fall of several extensions and
+      subextensions we produce, third party extensions we installed and
+      removed, and so on and so forth. It's even seen its fair share of
+      different servers and Operating Systems, not to mention so many PHP,
+      MySQL, and MariaDB versions we've practically lost count.</para>
+
+      <para>Inevitably, it ended up with a lot of extensions muck. Cleaning it
+      by hand became an increasingly tedious task and a massive
+      headache.</para>
+
+      <para>Writing a script to clean the muck would work, but we had to also
+      reliably detect what's muck and what's not without having to go through
+      each extension manually.</para>
+
+      <para>Between that and the realisation that this is far from the only
+      site to suffer this fate —we do see real world sites every single day
+      doing support— we decided to do something about it, and something about
+      it we did! We created Onthos, to detect and fix all those extension
+      issues. Some of those issues we didn't anticipate to see on our main dev
+      site, but they were there, hiding in plain sight all these years. What
+      do you know!</para>
+
+      <bridgehead>What's in a name</bridgehead>
+
+      <para>Onthos is pronounced ON-thoss. The "th" sound is the same as in
+      "theory". The stress is on the first syllable. </para>
+
+      <para>This is an Ancient Greek word (ὄνθος) which means animal dung,
+      muck. </para>
+
+      <para>According to the legend, one of Hercules' feats was cleaning the
+      dung from the stables of Augeas. The stables of Augeas were populated by
+      immortal cattle which produced copious amounts of dung and had never
+      been cleaned. </para>
+
+      <para>This component aims to clean the copious amounts of, well,
+      <emphasis>dung</emphasis> accumulating on a site through a lifetime of
+      updates, downgrades, and real world complications which are hard to
+      imagine and even harder to reproduce in the clean lab environment used
+      by Joomla! core maintainers when writing the extensions manager shipped
+      with Joomla! itself. A Herculean task, indeed. </para>
+    </section>
+  </chapter>
+
+  <chapter>
+    <title>Usage</title>
+
+    <sect1 xml:id="actions">
+      <title>Actions</title>
+
+      <para>Onthos displays six different actions for each extension. </para>
+
+      <variablelist>
+        <varlistentry>
+          <term>Enable </term>
+
+          <listitem>
+            <para>Sets the extension's status to Published. </para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term>Disable</term>
+
+          <listitem>
+            <para>Sets the extension's status to Unpublished. </para>
+
+            <tip>
+              <para>Unpublished extensions are not loaded by Joomla!; it's as
+              if the extension in question has not been installed.
+              Furthermore, if a component is unpublished all menu link items
+              pointing to that component no longer work. Any cross-links to
+              that component from other components, modules, plugins, or
+              templates will result in an error page stating “Component not
+              found”. </para>
+            </tip>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term>Protect</term>
+
+          <listitem>
+            <para>Marks an extension as <link
+            linkend="protected-extensions">protected</link>. </para>
+
+            <tip>
+              <para>Only core Joomla! extensions should be marked as
+              Protected. Protected extensions cannot be uninstalled by
+              Joomla's Extensions Manager. Onthos does have a feature to
+              unprotect and uninstall these extensions. </para>
+            </tip>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term>Unprotect</term>
+
+          <listitem>
+            <para>Marks an extension as NOT <link
+            linkend="protected-extensions">protected</link>.</para>
+
+            <warning>
+              <para>You should never unprotected core Joomla! extensions. This
+              will make them uninstallable using Joomla's Extensions Manager.
+              Uninstalling core extensions can cause stability or security
+              issues to your site in the long term. If you want to prevent
+              access to a core Joomla extension you should just Disable it
+              instead! </para>
+            </warning>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term>Lock</term>
+
+          <listitem>
+            <para>Sets an extension to <link
+            linkend="locked-extensions">Locked</link>. </para>
+
+            <warning>
+              <para>Locked extensions cannot be enabled or disabled by
+              Joomla's Extensions Manager (Onthos will enable or disable them
+              regardless; Onthos, due to its nature as your last resort in
+              extension management, does not honor the locked status). Only
+              select core extensions fundamental to the operation of Joomla
+              –such the Users component– need to be locked. You can lock third
+              party extensions to prevent your clients from messing with third
+              party extensions critical to their site's operation, but you
+              MUST make a note somewhere so future you doesn't get caught out
+              by this non-standard behaviour! </para>
+            </warning>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term>Unlock </term>
+
+          <listitem>
+            <para>Sets an extension to <link
+            linkend="locked-extensions">Unlocked</link>.</para>
+          </listitem>
+        </varlistentry>
+
+        <varlistentry>
+          <term>Rebuild menus </term>
+
+          <listitem>
+            <para>Only valid for components. </para>
+
+            <para>Rebuilds the component's administrator menu items. </para>
+
+            <para>This is useful if, for any reason, the installation or
+            update of the component failed to install or update the
+            administrator menu items for the component. We've seen that
+            happening randomly in a minority of updates. </para>
+
+            <para>It is also invaluable for developers. Typically, developers
+            would have to create an installable package and install it on a
+            dev or test site to confirm that the admin menu structure they had
+            set up in the XML manifest is valid, and works as expected. This
+            was simple enough when admin menus were just links to specific
+            component views. With new features in Joomla! 4 and later such as
+            dashboards and submenu icons this is no longer straightforward,
+            wasting a lot of time and effort in the package-then-install part
+            of testing. With Onthos you only have to deploy your XML manifest
+            into the component's admin folder, then use the Rebuild Menus
+            feature on the component. We have found that this increases
+            productivity for this use case quite a bit. </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+
+      <bridgehead>Danger Zone</bridgehead>
+
+      <para>This drop-down shows you the different <link
+      linkend="uninstallation-options">uninstallation options</link>
+      available. </para>
+
+      <para>It's marked as the “Danger Zone” because uninstalling an extension
+      can be dangerous. At the very least, you have to be perfectly sure
+      you're uninstalling the right extension! </para>
+    </sect1>
+
+    <sect1 xml:id="uninstallation-options">
+      <title>Uninstallation options</title>
+
+      <para>Onthos provides four levels of uninstallation forcefulness for
+      removing extensions from your site.</para>
+
+      <bridgehead>Uninstall</bridgehead>
+
+      <para>This method uses Joomla's default uninstallation code.</para>
+
+      <important>
+        <para>This method DOES NOT use any of our own code. It goes through
+        Joomla's extensions management component. It is the same as going to
+        Extensions, Manage, selecting the extension, and clicking on Uninstall
+        in the toolbar. It is provided only as a convenience feature.</para>
+
+        <para>Please do NOT report uninstallation failures using this method
+        to us. We KNOW it won't work in trickier conditions. Hence the other
+        uninstallation methods available in Onthos. Make sure to read this
+        documentation page in its entirety. Thank you!</para>
+      </important>
+
+      <para>An extension may fail to uninstall in the following cases:</para>
+
+      <itemizedlist>
+        <listitem>
+          <para>It is <link
+          linkend="protected-extensions">Protected</link>.</para>
+        </listitem>
+
+        <listitem>
+          <para>Its installation script file tells Joomla to abort the
+          uninstallation.</para>
+        </listitem>
+
+        <listitem>
+          <para>Its installation script file is causing PHP errors e.g.
+          because it's written for an old PHP or Joomla! version.</para>
+        </listitem>
+
+        <listitem>
+          <para>Its XML manifest file is missing.</para>
+        </listitem>
+
+        <listitem>
+          <para>It extension belongs to a package which has
+          <code>&lt;blockChildUninstall&gt;1&lt;/blockChildUninstall&gt;</code>
+          in its XML manifest thereby telling Joomla! that you have to
+          uninstall the package, not the individual extensions
+          separately.</para>
+        </listitem>
+
+        <listitem>
+          <para>The database tables installed by the extension could not be
+          removed.</para>
+        </listitem>
+      </itemizedlist>
+
+      <bridgehead>Unprotect and Uninstall</bridgehead>
+
+      <para>Before uninstalling the extension, Onthos will:</para>
+
+      <itemizedlist>
+        <listitem>
+          <para>Remove the extension's <link
+          linkend="protected-extensions">Protection</link>.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remove the extension's <link
+          linkend="locked-extensions">Lock</link>.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remove the
+          <code>&lt;blockChildUninstall&gt;1&lt;/blockChildUninstall&gt;</code>
+          line of a package extension, or the extension's parent
+          package.</para>
+        </listitem>
+      </itemizedlist>
+
+      <para>Then, it will run Joomla's default uninstallation code.</para>
+
+      <para>An extension may fail to uninstall in the following cases:</para>
+
+      <itemizedlist>
+        <listitem>
+          <para>Its installation script file tells Joomla to abort the
+          uninstallation.</para>
+        </listitem>
+
+        <listitem>
+          <para>Its installation script file is causing PHP errors e.g.
+          because it's written for an old PHP or Joomla! version.</para>
+        </listitem>
+
+        <listitem>
+          <para>Its XML manifest file is missing.</para>
+        </listitem>
+
+        <listitem>
+          <para>The database tables installed by the extension could not be
+          removed.</para>
+        </listitem>
+      </itemizedlist>
+
+      <bridgehead>Remove Script and Uninstall</bridgehead>
+
+      <para>Before uninstalling the extension, Onthos will:</para>
+
+      <itemizedlist>
+        <listitem>
+          <para>Remove the extension's installation script.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remove the extension's <link
+          linkend="protected-extensions">Protection</link>.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remove the extension's <link
+          linkend="locked-extensions">Lock</link>.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remove the
+          <code>&lt;blockChildUninstall&gt;1&lt;/blockChildUninstall&gt;</code>
+          line of a package extension, or the extension's parent
+          package.</para>
+        </listitem>
+      </itemizedlist>
+
+      <para>Then, it will run Joomla's default uninstallation code.</para>
+
+      <itemizedlist>
+        <listitem>
+          <para>Its XML manifest file is missing.</para>
+        </listitem>
+
+        <listitem>
+          <para>The database tables installed by the extension could not be
+          removed.</para>
+        </listitem>
+      </itemizedlist>
+
+      <bridgehead>Forced Uninstall</bridgehead>
+
+      <important>
+        <para>This is a potentially dangerous method. Only use for ghost
+        database records for extensions which no longer exist, extensions with
+        broken / missing XML manifest files, or as your last resort in any
+        other case.</para>
+      </important>
+
+      <para>This uninstallation method completely bypasses Joomla!. It will
+      uninstall the extension. Due to its nature, it might have unintended
+      consequences. Do take a backup before using it, just in case.</para>
+
+      <para>Under the hood it does the following:</para>
+
+      <itemizedlist>
+        <listitem>
+          <para>If the extension is a package, it runs Forced Uninstall on all
+          of the package's contained extensions which are currently installed
+          on the site.</para>
+
+          <warning>
+            <para>If you are Force Uninstalling a discovered, but not yet
+            installed, package it WILL uninstall any of its contained
+            extensions which might already be installed on the site.</para>
+          </warning>
+        </listitem>
+
+        <listitem>
+          <para>Removes the tables installed by the extension.</para>
+
+          <warning>
+            <para>This is based on the CREATE TABLE statements the extension
+            uses in its XML manifest. This might delete MORE tables than you'd
+            hope for. For our extensions, it will remove the #__akeeba_common
+            table which may break all of our other extensions.</para>
+          </warning>
+        </listitem>
+
+        <listitem>
+          <para>Removes the extension's media folder, if one exists.</para>
+        </listitem>
+
+        <listitem>
+          <para>Removes the extension's language files</para>
+        </listitem>
+
+        <listitem>
+          <para>Removes the extension's files and folders (where its code
+          lives)</para>
+        </listitem>
+
+        <listitem>
+          <para>Removes the extension's installation script</para>
+        </listitem>
+
+        <listitem>
+          <para>Removes the extension's XML manifest</para>
+        </listitem>
+
+        <listitem>
+          <para>If the extension is a module:</para>
+
+          <itemizedlist>
+            <listitem>
+              <para>Removes any module instances</para>
+            </listitem>
+          </itemizedlist>
+        </listitem>
+
+        <listitem>
+          <para>If the extension is a component:</para>
+
+          <itemizedlist>
+            <listitem>
+              <para>Removes the extension's field groups, and the extension's
+              fields and their values</para>
+            </listitem>
+
+            <listitem>
+              <para>Removes the extension's categories</para>
+            </listitem>
+
+            <listitem>
+              <para>Removes the extension's backend (Components) menu
+              records</para>
+            </listitem>
+
+            <listitem>
+              <para>Removes any frontend menu records referring to the
+              extension</para>
+            </listitem>
+
+            <listitem>
+              <para>Removes the <database>#__assets</database> entry for the
+              extension</para>
+            </listitem>
+          </itemizedlist>
+        </listitem>
+
+        <listitem>
+          <para>Removes the extension's database record from the
+          <database>#__extensions</database> table.</para>
+        </listitem>
+      </itemizedlist>
+    </sect1>
+  </chapter>
+
+  <chapter xml:id="issues">
+    <title>Detectable issues</title>
+
+    <sect1 xml:id="issue-core-force-disabled">
+      <title>Core, Force Disabled</title>
+
+      <para>This is a core Joomla! extension which is both Disabled and
+      Locked. As a result, you cannot re-enable it from the “Extensions:
+      Manage” page. This always indicates that someone or something has messed
+      up the <database>#__extensions</database> table. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>There is absolutely no core Joomla extension which is intended to
+      be Disabled (therefore not running at all) and also <link
+      linkend="locked-extensions">Locked</link> (therefore making it
+      impossible for the user to enable it). That would be equivalent to
+      Joomla shipping “dead code” which can never run. </para>
+
+      <para>Core extensions which are meant to be Locked are only those which
+      are necessary for the bare minimum operation of the site, therefore they
+      are both Enabled and Locked when Joomla is installed or updated. </para>
+
+      <para>The only way this seemingly impossible situation can take place is
+      if someone, or something, has messed up the
+      <database>#__extensions</database> table. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Use Onthos to enable the extension despite its locked status.
+      </para>
+
+      <para>If you know for sure the user should be able to enable and disable
+      this core extension you should unprotect it instead. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>Ending up in this situation is not necessarily a malicious action,
+      or doing something wrong.</para>
+
+      <para>A slightly misguided site maintainer or third party extension
+      developer may have conflated <link
+      linkend="protected-extensions">Protected</link> with Locked, therefore
+      believing that the change they made by hand or in their extension is
+      marking this extension as “core Joomla” (the old semantics of what a
+      Protected extension used to mean before Joomla! 3.10). </para>
+
+      <para>Remember, the actual meaning of the
+      <database>#__extensions</database> database table fields <emphasis>is
+      not documented anywhere</emphasis>. One would need to know where to look
+      to find out what these fields do. Changes of their semantics over the
+      years didn't help either. In even older versions of Joomla locked and
+      protected were a single field. Those of us who have been writing
+      software for Joomla since its early days still get confused with their
+      semantics, which is exactly why we have documented them explicitly in
+      this documentation. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-db-errors">
+      <title>Database Errors</title>
+
+      <para>Joomla reports that there are errors in the database structure of
+      the extension. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>In most cases, these problems can cause functionality issues with
+      the extension, or even prevent the extension from running at all.
+      </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Ask Joomla to fix the extension. Go to Joomla's System,
+      Maintenance, Database page, select the extension, and click on Update
+      Structure. Alternatively, click the button in Onthos' interface which
+      calls Joomla's Update Structure for the extension directly. </para>
+
+      <para>If the Update Structure fails to fix all the problems you can go
+      to Joomla's System, Maintenance, Database page to see what the problem
+      is. Alternatively, click the link in Onthos' interface to be taken
+      directly to that page, with only the extension in question being shown.
+      </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>Not all database errors reported by Joomla are real, or important.
+      </para>
+
+      <para>Joomla tries to parse the update SQL files of the extension to
+      deduce what the database table structure should look like. Because of
+      the different ways database table structure variations can be expressed
+      in SQL, Joomla might not be able to make a correct deduction. Moreover,
+      the database itself may decline providing the information Joomla needs
+      to deduce whether the current database structure is correct. If trying
+      to fix an issue never seems to work, that's probably the case. </para>
+
+      <para>Furthermore, the errors Joomla reports may vary in importance from
+      mere notices (e.g. the collation of a column is off), to something major
+      (an entire table is missing). Keep that in mind when you see this issue;
+      it might not be as severe as it looks. </para>
+
+      <para>Finally, keep in mind that Joomla can neither test whether the
+      database tables are broken / crashed, nor fix them if they are. If you
+      need this kind of functionality we strongly recommend using our <link
+      xlink:href="https://www.akeeba.com/products/admin-tools.html"
+      xmlns:xlink="http://www.w3.org/1999/xlink">Admin Tools</link> extension.
+      </para>
+    </sect1>
+
+    <sect1 xml:id="issue-disabled-update-site">
+      <title>Disabled Update Site</title>
+
+      <para>There are update sites for this extension, but they are disabled.
+      You are not receiving updates for this extension. This can also cause
+      this extension to appear as “incompatible” <link
+      linkend="joomla-update-and-extensions">when updating Joomla!</link>.
+      </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Extensions with no active update sites cannot be updated. If there
+      is a functional or security issue it will nto be fixed, with everything
+      that entails for the functionality and security of your site. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Let Onthos enable the disabled update site. </para>
+
+      <para>If the update site gets disabled again automatically after
+      checking for updates the problem may be that the update site URL is no
+      longer responding (it may have changed, the extension is discontinued,
+      …), or that there is a network issue trying to load its contents. In the
+      latter case, if the problem persist you will need to contact your host
+      with the URL of the disabled update site. We have seen a lot of cases
+      where a misconfigured transparent proxy for outgoing requests on the
+      host's server has been consistently causing update sites from different
+      (but not all!) extensions to become disabled. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-discovered">
+      <title>Discovered</title>
+
+      <para>The extension's files are present on your site, but this is not
+      enough for an extension to be installed. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>An extension must go through Joomla's extensions installer to
+      create the necessary database records and update Joomla's internal PHP
+      namespace cache. Without these steps the extension cannot be
+      used.</para>
+
+      <para>Moreover, the vast majority of Discovered extensions are just
+      leftovers. Maybe you remove the database record of an extension but not
+      its files. Maybe you restored a backup on top of a newer / older version
+      of the site without removing its files first. And so on and so forth.
+      Letfover PHP files <emphasis>can</emphasis> pose a security risk. If you
+      don't need something, don't leave it lying around, and it can't be used
+      against you. It's as simple as that.</para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>If the extension was meant to be installed, click the “Open the
+      Discover page” to go to Joomla's System, Install, Discover page filtered
+      by this extension. Select the extension and click on Install to finish
+      installing it in Joomla!.</para>
+
+      <para>If this is a leftover extension –for example, the files are left
+      over after restoring a backup on top of a different version of your
+      site– click the “Force Uninstall” button to remove the extension's files
+      from your site.</para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>You should avoid using Discover to install extensions. </para>
+
+      <para>The Discover method dates back to the ‘olden days’ of Joomla where
+      two things were common: single extensions, and badly configured servers.
+      We're talking about the early years, before 2011, back in the Joomla!
+      1.0 and 1.5 times. </para>
+
+      <para>It was common to have software for Joomla! which consisted of a
+      single extension, e.g. just one component, or just one plugin. These
+      days extensions usually come in packages which contain multiple
+      extensions, e.g. a component, and several plugins and modules. The
+      Discover page can only install single extensions. This can cause
+      problems; for an example see <link
+      linkend="issue-orphaned">Orphaned</link>. </para>
+
+      <para>Further to that, the necessity for the Discover page was down to
+      badly configured servers which did not allow PHP to write to files on
+      the server. This was a legitimate issue back in the days of shared
+      hosting before suPHP, PHP-FPM, and virtualization / containerization
+      were a thing. These days you have to actually try really hard –or follow
+      an asinine server configuration tutorial vomited out by an LLM (“AI”)
+      operated by someone with zero knowledge and no care in the world– to end
+      up with a server that badly configured. Back in the day, we had to
+      upload extension files manually over FTP to work around these
+      restrictions. Therefore, in most cases, you can simply use Joomla's
+      extensions installer pages to install extensions without having to
+      upload files manually, making the Discover method a thing of the past.
+      </para>
+
+      <para>As a result, the majority of Discovered extensions nowadays tend
+      to be leftovers, therefore extensions with this issue should be treated
+      with suspicion. If you are not sure whether you need this extension,
+      install the package you suspect contains it twice in a row, without
+      uninstalling it before or in between. If the extension continues to
+      appear as Discovered chances are it's no longer needed, therefore its
+      files can be removed. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-leftover">
+      <title>Leftover</title>
+
+      <para>This is an extension which appears in the
+      <database>#__extensions</database> database table, but its main
+      executable files / directories are no longer present on your site.
+      </para>
+
+      <para>Because critical files / directories are missing, Joomla! cannot
+      uninstall this extension, therefore it cannot remove the database
+      record. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>This is a non-functional extension. It's missing the code files
+      which would make it work. </para>
+
+      <para>If it no longer receives updates, you will see this extension
+      appearing as incompatible –potentially misleading you away from
+      upgrading your site– when you try to update Joomla. Other extensions
+      which depend on or interoperate with this extension will have no way to
+      tell that this extension is not really installed and might end up
+      breaking due to the unexpected discrepancy of what Joomla! says is
+      installed, and what is actually installed. Finally, if none of the above
+      is a problem, just the fact that you have a leftover record confusing
+      you in the list of extensions is reason enough for most people to
+      address this issue – that was the impetus to making Onthos in the first
+      place. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Uninstall the errant record. </para>
+
+      <para>You can only do so using Onthos' Forced Uninstall feature. Joomla!
+      will be unable to remove the extension record by itself. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-missing-db-table">
+      <title>Missing DB Tables</title>
+
+      <para>Some of the tables which are supposed to be created by the
+      extension are not present in your database. The extension is very likely
+      broken. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Extensions which create database tables do so to store information
+      they need to operate correctly. A missing database table means that the
+      extension, or at least one of its features, will not work properly.
+      c</para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>First, try using Joomla's Database Fix page which should address
+      this issue. </para>
+
+      <para>If this is not possible, you may have to consult the developer of
+      the extension for the best way to uninstall and reinstall the extension
+      without losing data. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>Onthos determines the database tables belonging to the extension
+      by analysing the installation and update SQL files it ships with. There
+      are some caveats with that: </para>
+
+      <orderedlist>
+        <listitem>
+          <para>It only works if the extension is using Joomla's built-in
+          database schema handling code, with the appropriate
+          <code>&lt;install&gt;</code> and <code>&lt;update&gt;</code> tags in
+          the XML manifest. </para>
+        </listitem>
+
+        <listitem>
+          <para>Only MySQL / MariaDB and PostgreSQL variants of SQL are
+          supported. These are the only database servers supported by Joomla!
+          4 and 5, so that should be sufficient. </para>
+        </listitem>
+
+        <listitem>
+          <para>Only <database>CREATE TABLE</database> queries are taken into
+          account, just like Joomla's Database Fix page does (albeit Onthos
+          uses a far better suited lexer / parser to analyze the files instead
+          of Joomla's naive, inefficient, and sometimes problematic Regular
+          Expressions). If the extension is using some exotic MySQL features
+          to create tables the detection will fail. </para>
+        </listitem>
+
+        <listitem>
+          <para>The existence of tables is determined by Joomla!, not Onthos.
+          It does so by asking the database to list currently available
+          tables. In some rare cases the database may report false or no
+          information, making this problem appear even though the tables
+          really do exist. If this happens to you, you will have to give the
+          SELECT permission to your database user – which should be the case
+          for Joomla to even work. If unsure, ask your host. </para>
+        </listitem>
+      </orderedlist>
+    </sect1>
+
+    <sect1 xml:id="issue-missing-lang-files">
+      <title>Missing Language Files</title>
+
+      <para>The extension's XML manifest indicates it installs a certain
+      number of language INI files, but one or more of them are missing. This
+      issue can only be resolved by reinstalling the extension (note that you
+      may have to install a different Package extension). </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Language files are used by Joomla! to convert language keys (e.g.
+      <code>COM_EXAMPLE_LBL_HELLO</code>) to human-readable text in the user's
+      preferred language (e.g. “Hello, world!”). If the language files are
+      missing you may see the raw language keys, or text in the “wrong”
+      language. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Reinstall the extension, <emphasis>without uninstalling it
+      before</emphasis>, to replace the missing language files. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>It is possible to install an extension before you install a
+      language pack. Joomla! will not copy the language files for this
+      language as it's not installed at the time the extension installed, but
+      the manifest will still list those files. This will make Onthos report
+      the extension as “Missing Language Files”. This is the correct and
+      expected result. Installing the extension again <emphasis>without
+      uninstalling it before</emphasis> will install the missing language
+      files. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-missing-media-files">
+      <title>Missing Media Files </title>
+
+      <para>The extension lists some files that need to be placed under its
+      <filename>media</filename> folder subdirectory, but some or all of these
+      files are missing. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>The extension's <filename>media</filename> subdirectory usually
+      contains the extension's CSS stylesheets and JavaScript files. Without
+      these files the extension will not display correctly in a browser, nor
+      will it function properly – or at all. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>You will need to reinstall the extension to make sure the missing
+      files are installed back into your site. </para>
+
+      <para>It is recommended that you install the package which contains the
+      extension <emphasis>twice</emphasis> in a row, <emphasis>without
+      uninstalling it before or in between</emphasis>. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-missing-package-children">
+      <title>Missing Package Children </title>
+
+      <para>This is a package extension. Some of the extensions it contains
+      are not installed on your site. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Package extensions are a special extension type. They contain no
+      code. Instead, they contain a packing list of other extensions
+      (components, modules, plugins, templates, libraries, files) to install
+      on your site. </para>
+
+      <note>
+        <para>If you are not a very experienced Joomla! user you are most
+        likely conflating “component” with “package”. For example, our backup
+        software Akeeba Backup is a <emphasis role="bold">package</emphasis>,
+        not just a component. The Akeeba Backup component, by itself, cannot
+        take backups before you update your site, provide a Joomla! API
+        integration, Joomla! CLI commands to take and manage backups,
+        integrate with Joomla! Scheduled Tasks, or integrate with the Joomla!
+        User Action Log. These features are implemented by the plugins
+        included in the package. Likewise, e-commerce extensions are packages.
+        If you use just their component without their plugins you won't have
+        any integration with payment and shipping methods, or you might be
+        missing features such as product traits, or even being able to display
+        the shopping cart!</para>
+      </note>
+
+      <para>These extensions are meant to work in tandem. If one or more of
+      these extensions is missing the package may not work at all. </para>
+
+      <para>Moreover, future updates may fail because the developer (not
+      incorretly!) assumes that if you are updating their software, their
+      software must be already <emphasis>fully</emphasis> installed. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>You will need to reinstall the package extension to make sure the
+      missing extensions are installed back into your site. </para>
+
+      <para>It is recommended that you install the package which contains the
+      extension <emphasis>twice</emphasis> in a row, <emphasis>without
+      uninstalling it before or in between</emphasis>. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>You usually end up in this situation if you uninstall an extension
+      belonging to a package instead of simply disabling it, or by deleting /
+      renaming the folder of an extension belonging to the package (a very bad
+      practice that used to be recommended in the past for temporarily
+      disabling plugins and modules preventing access to your site). </para>
+    </sect1>
+
+    <sect1 xml:id="issue-no-installation-script">
+      <title>No Installation Script </title>
+
+      <para>The extension's XML manifest declares an installation script, but
+      the script file is no longer present on your site. This could cause
+      fairly minor problems when uninstalling the extension, e.g. leaving
+      leftover database entries or installed extensions. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Some extensions need to perform more complicated actions when they
+      are installed, updated or uninstalled. For example, they may have to
+      remove obsolete code files on update, install content types on
+      installation (and remove them on uninstallation), set licensing
+      information to the update site database record etc. </para>
+
+      <para>This is all done using an “installation script” which is a PHP
+      file declaring “hook” methods which get called depending on the
+      installation action (regular installation, discover &amp; install,
+      update, uninstallation). The existence of this file is declared in the
+      extension's XML manifest file. </para>
+
+      <para>This issue is shown when the XML manifest shows that an
+      installation script is supposed to exist for this extension but none can
+      be found on your site. This may cause update or uninstallation issues
+      which can range from mildly annoying (files or database tables left
+      behind after uninstallation) to major (update or uninstallation fails).
+      </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>You will need to reinstall the extension to make sure the missing
+      files are installed back into your site. </para>
+
+      <para>It is recommended that you install the package which contains the
+      extension <emphasis>twice</emphasis> in a row, <emphasis>without
+      uninstalling it before or in between</emphasis>. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-no-xml-manifest">
+      <title>No XML Manifest </title>
+
+      <para>The extension's XML manifest file is missing. Joomla! cannot
+      uninstall this extension cleanly. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Joomla! does not “magically” know which files, folders, and
+      database tables an extension consists of. While there are a few items
+      which are mandatory, the rest are optional. Some of these items may not
+      even have a standardised name. </para>
+
+      <para>For this reason, all Joomla! extensions have a <link
+      xlink:href="https://manual.joomla.org/docs/building-extensions/install-update/installation/manifest/"
+      xmlns:xlink="http://www.w3.org/1999/xlink">manifest</link> file in the
+      form of an XML file – that's why it's commonly called the “XML Manifest”
+      of the extension. </para>
+
+      <para>Joomla needs this manifest file to install, update, or uninstall
+      the extension. If this file is missing, Joomla won't know what to do.
+      </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>You will need to reinstall the extension to make sure the missing
+      files are installed back into your site. </para>
+
+      <para>It is recommended that you install the package which contains the
+      extension <emphasis>twice</emphasis> in a row, <emphasis>without
+      uninstalling it before or in between</emphasis>. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-orphaned">
+      <title>Orphaned</title>
+
+      <para>An extension was found which is neither marked as belonging to a
+      package, nor does it have an update site. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>When you are updating Joomla to a new minor version (e.g. 5.0 to
+      5.1) or major version (e.g. 5.x to 6.x) it needs to check whether your
+      installed extensions are compatible with the new Joomla version. To do
+      that, Joomla checks the update information provided by the extension's
+      update site, part of which is compatibility with specific Joomla and
+      database versions. If this information is missing Joomla is unsure about
+      the extension's compatibility and will tell you so. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Onthos will propose one or more of the following solutions,
+      depending on furhter information detected about the extension. </para>
+
+      <para><emphasis role="bold">Adopt</emphasis>. If a package is installed
+      on the site which claims that this extension belongs to it Onthos lets
+      you have the package “adopt” the extension. That is to say, the
+      extension's parent package ID will be set to the package's extension ID.
+      </para>
+
+      <para><emphasis role="bold">Uninstall</emphasis>. You should only do
+      that if you suspect this is a leftover extension, e.g. an extension that
+      used to be included in a package but has since been removed from that
+      package. This happens because Joomla will NOT remove installed
+      extensions marked as belonging to a package if the package no longer
+      includes them in its manifest. In fact, extension developers have to
+      write custom code to uninstall obsolete extensions – something which may
+      or may not work out there in the messy real world of mass distributed
+      software. </para>
+
+      <para><emphasis role="bold">Rebuild update sites</emphasis>. If Onthos
+      detects that the XML manifest of the extension declares an update site
+      but the update site is not present in Joomla's database it will propose
+      having Joomla! rebuild the update sites. This tells Joomla to go through
+      the manifests of all installed extensions and install any missing update
+      sites into Joomla's database. </para>
+
+      <para><emphasis role="bold">Reinstall</emphasis>. Reinstall the package
+      extension will make sure any orphaned extensions belonging to the
+      package will be reassigned to the package. It is recommended that you
+      install the package which contains the extension
+      <emphasis>twice</emphasis> in a row, <emphasis>without uninstalling it
+      before or in between</emphasis>. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>Extensions fulfilling these criteria are called “orphans” because
+      they neither have a “parent” package extension, nor do they have an
+      update site (which would make them emancipated, grown-up extensions, I
+      guess?). </para>
+
+      <para>There are several reasons why you may end up with an orphaned
+      extension: </para>
+
+      <orderedlist>
+        <listitem>
+          <para>Custom / bespoke / private extensions. These extensions are
+          purpose-built for a specific site and lack a publicly available
+          update site. This is the least problematic reason for this issue, as
+          you already know it's a bespoke extension and have hopefully taken
+          the necessary steps to make it compatible with a future version of
+          Joomla before upgrading the site to said version. </para>
+        </listitem>
+
+        <listitem>
+          <para>The extension is no longer included in the package. As
+          explained above discussing the Uninstall option. </para>
+        </listitem>
+
+        <listitem>
+          <para>Someone messed with the database. Someone –or a third party
+          extension– may have edited the <database>#__extensions</database>
+          table directly, unsetting the parent package extension ID of this
+          extension. </para>
+        </listitem>
+
+        <listitem>
+          <para>You installed the extensions contained in a package instead of
+          the package itself. <emphasis>This is very common with Mac users
+          using Safari with its default configuration values</emphasis>. It's
+          not a jab to Mac users –we had been using macOS for a very long
+          time– but to the unfortunate (nay, idiotic!) defaults of Safari. By
+          default, Safari is set up to open “safe” files after download. This
+          includes ZIP files; they open with Archive Utility, which extracts
+          them in a new directory, deleting the downloaded ZIP file. When you
+          do that with package files you end up with a directory containing
+          lots of installable extension ZIP files, so you might be tempted to
+          install them separately on your site. <emphasis role="bold">DO NOT
+          DO THAT! IT BREAKS YOUR EXTENSIONS!</emphasis> Instead, go to
+          Safari, click on Safari, Settings in the menu bar, click on General
+          and uncheck ‘Open “safe” files after downloading’. Re-download the
+          extension's package file. Now you have an installable package ZIP
+          file which you need to install twice in a row as explained above.
+          </para>
+        </listitem>
+
+        <listitem>
+          <para>The extension has been packaged as a legacy component with
+          custom code to install plugins and modules. Back in the Joomla! 1.0
+          and 1.5 days we had no package extensions. As a result, the only way
+          to distribute multiple extensions which had to be installed together
+          was to create a component and write custom code to install the
+          plugins and modules. This method does NOT set a parent package ID
+          and has been rendered obsolete since Joomla! 2.5, released in 2012.
+          If you still see this kind of extension packaging please report it
+          to its developer as a priority 1 bug: it ends up giving you
+          misleading information when updating your site to a newer Joomla
+          version, and you can't do anything about it. </para>
+        </listitem>
+
+        <listitem>
+          <para>Erroneous packaging of “package” type extensions. The
+          extensions included in a package MUST NOT have their own update
+          sites. Moreover, they need to be listed in the XML manifest, not
+          installed with custom code (which makes it equivalent to the reason
+          above). Unfortunately, some developers –even a couple of well-known
+          ones– still do this kind of wrong packaging. While this may have
+          been necessary during the first betas of Joomla! 1.6, these issues
+          have been fixed in Joomla! since 2011. There's no reason to break
+          Joomla updates by abusing the package extension type like this
+          anymore. </para>
+        </listitem>
+      </orderedlist>
+    </sect1>
+
+    <sect1 xml:id="issue-partially-installed">
+      <title>Partially Installed </title>
+
+      <para>One or more of the files and/or directories of the extension, as
+      declared in its XML manifest, are missing. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>If some files needed by the extension are missing, the extension
+      will malfunction, or may not work at all. In extreme cases it may cause
+      complete inability to access your site. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>You will need to reinstall the extension to make sure the missing
+      files are installed back into your site. </para>
+
+      <para>It is recommended that you install the package which contains the
+      extension <emphasis>twice</emphasis> in a row, <emphasis>without
+      uninstalling it before or in between</emphasis>. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>Whether the extension is <emphasis>actually</emphasis> partially
+      installed greatly depends on the accuracy of the XML manifest. It is
+      possible that someone or something edited the XML manifest in a way that
+      made it no longer accurate. </para>
+
+      <para>As to how you could truly end with a partially installed
+      extension, the simple explanation is that someone or something deleted
+      files. We've seen it all. People messing around with extensions. Moving
+      sites from Windows / macOS to a Linux server with detrimental effect to
+      the capitalisation of folders (e.g. FooBarModel vs fooBarmodel; did you
+      catch the two letters with switched case which don't matter on Windows /
+      macOS but will cause problems on Linux?). Server issues causing lost
+      files. Bad automation. Do not assume that just because you don't
+      remember doing it, and you don't assume anyone else did it that you were
+      hacked. Real malicious actors don't break your sites; they
+      surreptitiously install code to subvert data, or have your site do their
+      bidding without causing any visible damage which would lead to discovery
+      of their malicious additions to your site. In short: if you think the
+      extension is broken because you were hacked, it is extremely unlikely
+      you are right. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-3pd-locked">
+      <title>Third Party, Locked</title>
+
+      <para>This third-party developer extension is locked, preventing it from
+      being disabled or enabled. This is usually reserved for core extensions
+      which must always be enabled, e.g. the user manager
+      (<code>com_users</code>). </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>As <link linkend="locked-extensions">discussed elsewhere</link>,
+      locked extensions cannot be enabled or disabled. While there are some
+      legitimate reasons for third party extensions to do that (e.g. installer
+      plugins which would prevent the extension from being updated when
+      disabled, or security extensions requiring their system plugins to be
+      always enabled to provide protection to your site), it is very uncommon.
+      </para>
+
+      <para>There are two problems with a locked extension. </para>
+
+      <para>When the extension is disabled you cannot enable it. This is a
+      problem with modules and components which will display nothing or an
+      error respectively when they are disabled. </para>
+
+      <para>When the extension is enabled you cannot enable it. This becomes
+      problematic if you have a third party plugin which you suspect somehow
+      breaks your site. You cannot even check whether disabling the plugin
+      would fix your issue, thus proving your suspicions. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Onthos lets you Unlock the extension. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>Fun fact! The existence of third party, locked extensions which
+      were impossible to fix without some dangerous database surgery was one
+      of the reasons we decided to create Onthos.</para>
+    </sect1>
+
+    <sect1 xml:id="issue-3pd-protected">
+      <title>Third Party, Protected</title>
+
+      <para>This third party extension is <link
+      linkend="protected-extensions">Protected</link>, meaning it cannot be
+      uninstalled. This is highly unusual, and most likely a mistake. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>Protected extensions cannot be uninstalled. This is an attributed
+      normally reserved for core Joomla extensions which must never be removed
+      from your site, such as the user manager (<code>com_users</code>).
+      </para>
+
+      <para>A third party extension which can never be uninstalled is, by
+      definition, a mistake. Third party extensions must always be possible to
+      install, update, and uninstall. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Onthos lets you unprotect the extension. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>If you are a third party developer reading this, please DO NOT set
+      your extension as Protected. It makes uninstallation impossible. If you
+      think you know better than the person managing the site what belongs to
+      the site and what not: you know <emphasis>nothing</emphasis>. Thank you
+      for coming to my TED talk.</para>
+    </sect1>
+
+    <sect1 xml:id="issue-wrong-package">
+      <title>Wrong Package</title>
+
+      <para>A package claims to have installed this third-party extension, but
+      the database does not have that information. These extensions will
+      always appear as “Incompatible” whenever you try to update Joomla! to a
+      new version. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>This issue is similar to an <link
+      linkend="issue-orphaned">Orphaned</link> extension, but instead of
+      missing the parent package ID completely the extension lists the wrong
+      package ID as its parent. Meanwhile, Onthos has determined that a
+      different package knows about this extension, but it's not set as its
+      parent. </para>
+
+      <para>Since the package ID mentioned as the extension's parent does not
+      know about this extension, when you try to upgrade Joomla to a new minor
+      or major version this extension will appear as “Incompatible”. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Onthos lets the package on your site which claims that this
+      extension belongs to it “adopt” the extension. That is to say, the
+      extension's parent package ID will be set to the (correct) package's
+      extension ID. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>We have seen this problem occurring only as a result of manual
+      editing of the database. However, there are cases where manual transfer
+      of <database>#__extensions</database> table records from one version of
+      the site to another may indeed cause this problem if the package IDs for
+      the same-named package do not coincide in the two sites. This is a
+      concern when using third party tools to synchronise a development site
+      with a live site. We recommend using Akeeba Backup to take a full backup
+      of a development site and restore it on the live site, using Kickstart's
+      option to delete all existing files and folders before extracting the
+      backup archive to ensure a clean transfer. </para>
+    </sect1>
+
+    <sect1 xml:id="issue-wrong-update-site">
+      <title>Wrong Update Site</title>
+
+      <para>The update site in Joomla's database does not match the update
+      site advertised in the extension's XML Manifest. You might not be
+      receiving updates for this extension, or only seeing updates to its
+      older versions. This can also cause this extension to appear as
+      “incompatible” when updating Joomla!. </para>
+
+      <bridgehead>Why is it a problem?</bridgehead>
+
+      <para>The extension's XML manifest contains the definitions of the
+      update site(s) known to this extension. However, Joomla's database (the
+      <database>#__update_sites</database> table) shows a completely different
+      update site URL for this extension. </para>
+
+      <para>This may result in inability to update the extension, or the
+      extension showing as “Incompatible” when updating Joomla to a new minor
+      or major version. </para>
+
+      <bridgehead>Suggested fix</bridgehead>
+
+      <para>Onthos lets you ask Joomla! to rebuild the updates sites. This
+      tells Joomla to go through the manifests of all installed extensions and
+      install any missing update sites into Joomla's database. </para>
+
+      <bridgehead>Notes</bridgehead>
+
+      <para>This can and does happen <emphasis>a lot</emphasis> in Joomla.
+      When you are updating an extension and its new version defines an update
+      site different to the one from its previous version, you'd reasonably
+      expect Joomla! to change the update site to the new definition. Oh, my
+      sweet summer child… </para>
+
+      <para>Joomla will try to create a <emphasis>new</emphasis> update site
+      with the new update site information, without touching the old update
+      site. Sometimes, however, it will fail to do that and just keep the old
+      update site. Both behaviours are nonsensical which leads to this problem
+      cropping up a lot despite developers' attempts to work around it.
+      </para>
+    </sect1>
+  </chapter>
+
+  <chapter>
+    <title>Good to know</title>
+
+    <section xml:id="extension-types">
+      <title>Extension Types</title>
+
+      <para>There are seven extension types in Joomla!, each one with
+      different uses and purpose. </para>
+
+      <section xml:id="extension-types-com">
+        <title>Components</title>
+
+        <para>Components are the basic building blocks of Joomla.
+        Conceptually, if Joomla was your smartphone then Components would be
+        its applications.</para>
+
+        <para>Components render the main page content, and handle JSON API
+        calls.</para>
+
+        <para>Components are internally named as
+        <literal>com_something</literal>. The name always starts with
+        <literal>com_</literal> (which stands for Component) and a
+        component-specific identifier.</para>
+
+        <para>A component <literal>com_something</literal> installs its files
+        in the following subdirectories: *
+        <literal>administrator/components/com_something</literal> for the
+        mandatory backend (administrator) part of the component. The
+        component’s XML manifest and installation script (if any) is always
+        stored in here as well. The component’s XML manifest SHOULD be called
+        <literal>something.xml</literal>, but this is currently not enforced;
+        support for names other than <literal>something.xml</literal> is
+        currently deprecated and might be removed in a future version of
+        Joomla. * <literal>components/com_something</literal> for the optional
+        public frontend (site) part of the component. *
+        <literal>api/components/com_something</literal> for the optional
+        Joomla! JSON API application part of the component. *
+        <literal>media/com_something</literal> for the optional media files
+        (CSS, JS, images, fonts, …) of the component.</para>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language: *
+        <literal>administrator/language/en-GB/com_something.sys.ini</literal>
+        Mandatory. Used to display information about the component, and
+        display its Options page. *
+        <literal>administrator/language/en-GB/com_something.ini</literal>
+        Optional. Used in the backend (administrator) part of the component. *
+        <literal>language/en-GB/com_something.ini</literal> Optional. Used in
+        the frontend (site) part of the component. *
+        <literal>api/language/en-GB/com_something.ini</literal> Optional. Used
+        in the JSON API application part of the component.</para>
+
+        <para>It is possible that these files are not present in those
+        folders, but inside the component’s folders themselves. However, this
+        method of providing language files is considered deprecated and will
+        be removed in a future version of Joomla.</para>
+
+        <blockquote>
+          <para>ℹ️ Having language files inside the component’s folder was
+          introduced in Joomla! 1.6 and became deprecated in 3.0. The original
+          concept was to eventually make components self-contained, and
+          perhaps allow them to be packaged as PHAR files. This was
+          problematic for many reasons, which is why it was deprecated less
+          than three years since its inception.</para>
+        </blockquote>
+
+        <para>It is possible for an extension to use language files from any
+        of these folders. For example, it may use backend language files from
+        the frontend. It’s also possible for plugins related to the component,
+        e.g. scheduled tasks, console (CLI) plugins etc, to use any of these
+        translation files as they see fit.</para>
+      </section>
+
+      <section xml:id="extension-types-plg">
+        <title>Plugins</title>
+
+        <para>Unlike components, plugins are not applications in the strict
+        sens of the word. They are “listeners”; they listen for and respond to
+        <emphasis>events</emphasis> raised by other extensions.</para>
+
+        <para>Plugins are the most important extension type. They handle
+        CAPTCHA, render the visual content editor you use to edit content,
+        handle media files, provide links between different translations of
+        the same content, handle custom fields, implement custom field types,
+        handle the Joomla JSON API routing, provide CLI commands for the
+        Joomla! CLI application, implement the scheduled tasks, provide
+        additional login buttons, handle content tags and versions, manage the
+        security of your site and so much more.</para>
+
+        <para>Plugins may not be visible –they rarely render any output on the
+        page– but they are <emphasis role="strong">mighty</emphasis>. They are
+        what makes Joomla truly awesome – in all senses of the word.</para>
+
+        <para>Plugins are internally named as
+        <literal>plg_folder_something</literal> where
+        <literal>folder</literal> is the plugin type
+        (e.g. <literal>system</literal>, <literal>content</literal>, etc) and
+        <literal>something</literal> is a unique identifier for this plugin
+        <emphasis>within the specific plugin type</emphasis>.</para>
+
+        <para>A plugin <literal>plg_system_something</literal> installs its
+        files in the following subdirectories:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>plugins/system/something</literal> Mandatory. The
+            main files of the plugin. The plugin’s XML manifest and
+            installation script (if any) is always stored in here as well. The
+            component’s XML manifest SHOULD be called
+            <literal>something.xml</literal>, but this is currently not
+            enforced; support for names other than
+            <literal>something.xml</literal> is currently deprecated and might
+            be removed in a future version of Joomla.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>media/plg_system_something</literal> Optional. The
+            optional media files (CSS, JS, images, fonts, …) of the
+            plugin.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>administrator/language/en-GB/plg_system_something.sys.ini</literal>
+            Mandatory. Used to display information about the plugin, and
+            display its edit (options) page.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>administrator/language/en-GB/plg_system_something.ini</literal>
+            Optional. Any other language strings the plugin may need at
+            runtime.</para>
+          </listitem>
+        </itemizedlist>
+
+        <blockquote>
+          <para>⚠️ Plugin language files are <emphasis
+          role="strong">ALWAYS</emphasis> stored in the administrator language
+          folder even if the plugin only runs in the frontend of the
+          site.</para>
+        </blockquote>
+
+        <para>It is possible that these files are not present in those
+        folders, but inside the plugin’s main folder. However, this method of
+        providing language files is considered deprecated and will be removed
+        in a future version of Joomla.</para>
+      </section>
+
+      <section xml:id="extension-types-mod">
+        <title>Modules</title>
+
+        <para>Modules are used to render small snippets of information on the
+        page. Conceptually, if Joomla was your smartphone then Modules would
+        be the widgets you put on the home screen.</para>
+
+        <para>Modules are used in places where you might not expect them, too!
+        They are used to render the front- and backend menus, breadcrumbs, and
+        all the backend control panels.</para>
+
+        <para>There are two types of modules: frontend (site) and backend
+        (administrator). Each type of module can only be displayed in its
+        corresponding part of your site, i.e. a site module will only appear
+        in the public frontend of your site.</para>
+
+        <para>Modules are internally named as <literal>mod_something</literal>
+        where<literal>something</literal> is a unique identifier for this
+        module <emphasis>within the specific part of your site (site or
+        administrator)</emphasis>.</para>
+
+        <para>A <emphasis role="strong">site</emphasis> module
+        <literal>mod_something</literal> installs its files in the following
+        subdirectories:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>modules/mod_something</literal>. Mandatory. The
+            main files of the module. The module’s XML manifest and
+            installation script (if any) is always stored in here as well. The
+            modules’s XML manifest SHOULD be called
+            <literal>something.xml</literal>, but this is currently not
+            enforced; support for names other than
+            <literal>something.xml</literal> is currently deprecated and might
+            be removed in a future version of Joomla.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>media/mod_something</literal>. Optional. The
+            optional media files (CSS, JS, images, fonts, …) of the
+            module.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>language/en-GB/mod_something.sys.ini</literal>.
+            Mandatory. Used to display information about the module, and
+            display its edit (options) page.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>language/en-GB/mod_something.ini</literal>.
+            Optional. Any other language strings the module may need at
+            runtime.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>An <emphasis role="strong">administrator</emphasis> module
+        <literal>mod_something</literal> installs its files in the following
+        subdirectories:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>administrator/modules/mod_something</literal>.
+            Mandatory. The main files of the module. The module’s XML manifest
+            and installation script (if any) is always stored in here as well.
+            The modules’s XML manifest SHOULD be called
+            <literal>something.xml</literal>, but this is currently not
+            enforced; support for names other than
+            <literal>something.xml</literal> is currently deprecated and might
+            be removed in a future version of Joomla.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>media/mod_something</literal>. Optional. The
+            optional media files (CSS, JS, images, fonts, …) of the
+            module.</para>
+          </listitem>
+        </itemizedlist>
+
+        <blockquote>
+          <para>⚠️ There is a naming collision for a same-named site and
+          administrator module when it comes to media files. It is, therefore,
+          customary for developers who would end up in this situation to name
+          one of the modules, usually the administrator module, differently,
+          e.g. <literal>mod_something</literal> and
+          <literal>mod_admin_something</literal>, or
+          <literal>mod_site_something</literal> and
+          <literal>mod_admin_something</literal>, or something to that
+          vein.</para>
+        </blockquote>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>administrator/language/en-GB/mod_something.sys.ini</literal>.
+            Mandatory. Used to display information about the module, and
+            display its edit (options) page.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>administrator/language/en-GB/mod_something.ini</literal>.
+            Optional. Any other language strings the module may need at
+            runtime.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>It is possible that these files are not present in those
+        folders, but inside the module’s main folder. However, this method of
+        providing language files is considered deprecated and will be removed
+        in a future version of Joomla.</para>
+      </section>
+
+      <section xml:id="extension-types-tpl">
+        <title>Templates</title>
+
+        <para>Templates change the look and feel of your site.</para>
+
+        <para>Beyond being mere “themes”, Joomla templates can also override
+        the output of components, modules, plugins (if they have customisable
+        output), and layouts (small building blocks used throughout Joomla, or
+        a specific extension). As such, they <emphasis>can</emphasis> modify
+        the way your site operates, not just how it looks.</para>
+
+        <para>There are two types of templates: frontend (site) and backend
+        (administrator). Each type of template can only be used in its
+        corresponding part of your site, i.e. a site template will only work
+        in the public frontend of your site.</para>
+
+        <para>Templates are internally named as
+        <literal>tpl_something</literal> where<literal>something</literal> is
+        a unique identifier for this template <emphasis>within the specific
+        part of your site (site or administrator)</emphasis>.</para>
+
+        <para>A <emphasis role="strong">site</emphasis> template
+        <literal>tpl_something</literal> installs its files in the following
+        subdirectories:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>templates/tpl_something</literal> Mandatory. The
+            main files of the template. The template’s XML manifest and
+            installation script (if any) is always stored in here as well. The
+            XML manifest MUST be called
+            <literal>templateDetails.xml</literal>. This is completely
+            different than any other extension type!</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>media/templates/site/tpl_something</literal>. Since
+            Joomla! 4.2. The optional media files of the template. Before
+            Joomla! 4.2, and for legacy templates, media files are stored
+            under the template’s main directory. However, legacy templates
+            CANNOT have <link
+            xlink:href="https://docs.joomla.org/J4.x:Child_Templates/en"
+            xmlns:xlink="http://www.w3.org/1999/xlink">child
+            templates</link>.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>language/en-GB/tpl_something.sys.ini</literal>
+            Mandatory. Used to display information about the template, and
+            display its edit (options) page.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>language/en-GB/tpl_something.ini</literal>
+            Optional. Any other language strings the template may need at
+            runtime.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>An <emphasis role="strong">administrator</emphasis> template
+        <literal>tpl_something</literal> installs its files in the following
+        subdirectories:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>administrator/templates/tpl_something</literal>
+            Mandatory. The main files of the template. The template’s XML
+            manifest and installation script (if any) is always stored in here
+            as well. The XML manifest MUST be called
+            <literal>templateDetails.xml</literal>. This is completely
+            different than any other extension type!</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>media/templates/administrator/tpl_something</literal>.
+            Since Joomla! 4.2. The optional media files of the template.
+            Before Joomla! 4.2, and for legacy templates, media files are
+            stored under the template’s main directory. However, legacy
+            templates CANNOT have <link
+            xlink:href="https://docs.joomla.org/J4.x:Child_Templates/en"
+            xmlns:xlink="http://www.w3.org/1999/xlink">child
+            templates</link>.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>administrator/language/en-GB/tpl_something.sys.ini</literal>
+            Mandatory. Used to display information about the template, and
+            display its edit (options) page.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>administrator/language/en-GB/tpl_something.ini</literal>
+            Optional. Any other language strings the template may need at
+            runtime.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+
+      <section xml:id="extension-types-lib">
+        <title>Libraries</title>
+
+        <para>Libraries are collections of common code which can be used
+        across multiple extensions. They are conceptually the same as drivers
+        and DLL files on Windows.</para>
+
+        <para>For example, a third party developer may put all the code which
+        is common across their extensions into a library package. Major
+        developers like Regular Labs do that. We used to do that, too, when we
+        were using our FOF framework for our extensions.</para>
+
+        <para>With the advent of Composer and its major improvements over the
+        years Library packages are becoming less common. Instead of installing
+        a library and manage its different versions and all the mess that
+        comes from different software requiring different versions of the same
+        library it’s more practical to include the code necessary as a
+        privately namespaced Composer dependency within each extension.</para>
+
+        <blockquote>
+          <para>⚠️ Before Joomla! 1.6 there were no Library extensions.
+          Developers included their library code in their extensions, or
+          installed it to the site’s <literal>libraries</literal> folder using
+          custom code. This method was supported during Joomla! 3.x. Ever
+          since Joomla! 3.10 this packaging method <emphasis>will</emphasis>
+          cause problems when updating Joomla to a newer minor or major
+          version, therefore it’s considered a wrong way to package library
+          code.</para>
+        </blockquote>
+
+        <para>Libraries are internally named as
+        <literal>lib_something</literal> where<literal>something</literal> is
+        a unique identifier for this library.</para>
+
+        <para>Libraries are always installed in a subdirectory of the site’s
+        <literal>libraries</literal> directory.</para>
+
+        <para>A library <literal>lib_something</literal> installs its
+        manifests in the <literal>administrator/manifests/libraries</literal>
+        directory. Any installation script is stored in the
+        <literal>administrator/manifests/libraries/something</literal>
+        directory.</para>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>language/en-GB/lib_something.sys.ini</literal>
+            Mandatory. Used to display information about the library.</para>
+          </listitem>
+
+          <listitem>
+            <para><literal>language/en-GB/lib_something.sys</literal>
+            Optional. In case the library needs to load further language
+            strings on-demand.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+
+      <section xml:id="extension-types-file">
+        <title>File</title>
+
+        <para>When there are files that need to be installed in Joomla but
+        fall into none of the previous categories we have File
+        packages.</para>
+
+        <para>These days, File packages are mainly used for installable
+        translations.</para>
+
+        <para>Other common uses for File packages is to install scripts which
+        run outside of Joomla, or JavaScript / CSS libraries which are placed
+        in a subdirectory of the site’s <literal>media</literal>
+        directory.</para>
+
+        <blockquote>
+          <para>⚠️ Before Joomla! 1.6 there were no File extensions. Language
+          packages were a special case, or the files had to be copied
+          manually. These workarounds have been considered the wrong way to
+          package languages since 2012.</para>
+        </blockquote>
+
+        <para>File packages are internally named as
+        <literal>file_something</literal>. In older versions of Joomla they
+        were named <literal>files_something</literal> (note the plural). If
+        you see something using the plural it’s very likely a legacy files
+        package from the early aughts.</para>
+
+        <para>The installation path of files included in the file package is
+        entirely up to the file package itself. That’s their whole point of
+        existence, really.</para>
+
+        <para>A file package <literal>file_something</literal> installs its
+        manifests in the <literal>administrator/manifests/files</literal>
+        directory (note the plural in the directory name). Any installation
+        script is stored in the
+        <literal>administrator/manifests/files/file_something</literal>
+        directory (note the singular in the prefix).</para>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>language/en-GB/files_something.sys.ini</literal>
+            Mandatory. Used to display information about the files
+            package.</para>
+          </listitem>
+        </itemizedlist>
+
+        <para>Note the plural in the name.</para>
+
+        <blockquote>
+          <para>⚠️ The inconsistency between the use of file (singular) and
+          files (plural) in the way Joomla handles file packages is
+          infuriating, arbitrary, and the cause of many mistakes. There’s a
+          reason nobody uses them for anything other than language files
+          anymore!</para>
+        </blockquote>
+      </section>
+
+      <section xml:id="extension-lang-handling">
+        <title>Package</title>
+
+        <para>Package extensions are a special extension type. They contain no
+        code. Instead, they contain a packing list of other extensions
+        (components, modules, plugins, templates, libraries, files) to install
+        on your site.</para>
+
+        <para>Package extensions are the main way of installing non-trivial
+        software for Joomla. Usually, they contain a component, and a number
+        of associated module, plugins, and library files. Sometimes they may
+        only contain closely related modules, or plugins but no
+        component.</para>
+
+        <blockquote>
+          <para>⚠️ Back in Joomla! 1.0 and 1.5 there were no Package
+          extensions. Developers published a component or plugin extension
+          with custom code to install additional extensions such as modules,
+          plugins, etc. This packaging method became obsolete in 2012 with the
+          release Joomla! 2.5. Using this packaging method was still possible,
+          but strongly discouraged, during Joomla! 3.x. Ever since Joomla!
+          3.10 this packaging method <emphasis>will</emphasis> cause problems
+          when updating Joomla to a newer minor or major version, therefore
+          it’s considered a wrong way to package extensions.</para>
+        </blockquote>
+
+        <para>Package extensions are internally named as
+        <literal>pkg_something</literal>.</para>
+
+        <para>Packages do not have files to install per se. For more details
+        about what they do please consult [[How packages work]].</para>
+
+        <para>A package extension <literal>pkg_something</literal> installs
+        its manifests in the
+        <literal>administrator/manifests/packages</literal> directory (note
+        the plural in the directory name). Any installation script is stored
+        in the <literal>administrator/manifests/packages/something</literal>
+        directory.</para>
+
+        <para>Its language files are as follows for the default
+        <literal>en-GB</literal> English (United Kingdom) language:</para>
+
+        <itemizedlist spacing="compact">
+          <listitem>
+            <para><literal>language/en-GB/pkg_something.sys.ini</literal>
+            Mandatory. Used to display information about the package
+            extension.</para>
+          </listitem>
+        </itemizedlist>
+      </section>
+
+      <section xml:id="language-handling">
+        <title>Language handling</title>
+
+        <para>While the <literal>.sys.ini</literal> files are listed are
+        mandatory, it doesn’t mean that all extensions ship with one. It is
+        possible that some extensions, especially package extensions, don’t
+        ship with any language files if they have the name of the extension
+        and its description hardcoded as human-readable text in the XML
+        manifest. This is considered a bad practise, but it does happen
+        frequently especially because product names are hardly ever
+        translatable.</para>
+
+        <para>All <literal>.sys.ini</literal> files are loaded automatically
+        as needed.</para>
+
+        <para>Components’ <literal>.ini</literal> (not
+        <literal>.sys.ini</literal>) files are loaded by default for the
+        current application when the component is accessed,
+        e.g. <literal>language/en-GB/com_something.ini</literal> is loaded
+        automatically when the component is accessed in the frontend. This
+        behaviour <emphasis>can</emphasis> be changed programmatically.</para>
+
+        <para>All other language files are loaded programmatically,
+        <emphasis>hopefully</emphasis> only when they are likely to be needed.
+        We say “hopefully” because that’s up to the developer, and parsing
+        language files does increase the page load time by a few tenthds of a
+        millisecond per file.</para>
+      </section>
+    </section>
+
+    <section xml:id="protected-extensions">
+      <title>Protected extensions</title>
+
+      <para>All extensions in Joomla! have a record in
+      <database>#__extensions</database>. </para>
+
+      <para>One of the man fields on that table is
+      <database>protected</database>. </para>
+
+      <bridgehead>Back in the day </bridgehead>
+
+      <para>Originally, the <database>protected</database> field was meant to
+      designate core Joomla! extensions. When the field was 1 the extension
+      was core Joomla! and not to be touched; the extensions manager would
+      refuse to uninstall, update, enable, or disable it. When the field was 0
+      it was a third party extension and you could do whatever you please
+      (other protections notwithstanding). </para>
+
+      <bridgehead>How it works now </bridgehead>
+
+      <para>Since Joomla! 3.10 the semantics of the protected extension have
+      changed somewhat. </para>
+
+      <para>A Protected (<database>protected</database> = 1) extension cannot
+      be uninstalled or updated. </para>
+
+      <para>An Unprotected (<database>protected</database> = 1) extension can
+      be uninstalled or updated. </para>
+
+      <para>Joomla determines if an extension is core or not by comparing the
+      extension's defining properties (the values of the
+      <database>type</database>, <database>element</database>,
+      <database>folder</database>, and <database>client_id</database> fields)
+      against a hardcoded array in its code. If you are a developer, look at
+      the
+      <methodname>\Joomla\CMS\Extension\ExtensionHelper::checkIfCoreExtension()</methodname>
+      method for further details. </para>
+
+      <para><emphasis role="bold">That said, only core Joomla! extensions
+      should be Protected</emphasis>. Third party extensions do need to be
+      uninstalled and updated, therefore they must have
+      <database>protected</database> = 0. </para>
+
+      <bridgehead>Obsolete core extensions are now a thing… </bridgehead>
+
+      <para>The situation is complicated somewhat by the fact that Joomla!
+      occasionaly drops some core extensions. </para>
+
+      <para>For example, Joomla! no longer provide a CAPTCHA extension. For
+      example, if you had upgraded from Joomla! 4 to 5 your Joomla! 5 site
+      would still have the “CAPTCHA - Invisible reCAPTCHA” plugin installed.
+      This is no longer a core extension, <emphasis>but it's still
+      protected</emphasis>. That is to say, if you used Joomla as it was
+      designed to be used you have ended up with an extension which cannot be
+      uninstalled, or updated, but it's no longer maintained by Joomla!,
+      therefore ending up with a potential security or functional issue in
+      your site. That's bonkers, <emphasis>right</emphasis>? RIGHT?!</para>
+
+      <para>Luckily, you CAN uninstall these obsolete core extensions with
+      Onthos.</para>
+    </section>
+
+    <section xml:id="locked-extensions">
+      <title>Locked extensions</title>
+
+      <para>All extensions in Joomla! have a record in
+      <database>#__extensions</database>.</para>
+
+      <para>One of the man fields on that table is
+      <database>locked</database>.</para>
+
+      <para>When <database>locked</database> = 0 (the default) the extension
+      is Unlocked, and you are allowed to enable and disable the extension as
+      you see fit. A disabled extension will not execute and will not appear
+      in Joomla in places other than the extensions manager. </para>
+
+      <para>When <database>locked</database> = 1 the extension is Locked, and
+      you are NOT allowed to enable or disable the extension. If it's enabled,
+      it stays enabled. If it's disabled, it stays disabled. </para>
+
+      <bridgehead>Why does it exist? </bridgehead>
+
+      <para>There are some core Joomla! extensions which must never be
+      disabled, such as Users, or Categories. If you were able to disable
+      these extensions you might break your site. If you could disable the
+      Installer extension (extensions manager) you would never be able to
+      re-enable it again! This is why locked exists; to prevent you from
+      disabling extensions in a way that would brick your site. </para>
+
+      <para>For this reason, only <emphasis>some</emphasis> core Joomla!
+      extensions should be Locked. Third party extensions should never be
+      Locked. </para>
+
+      <bridgehead>Fun with Locked extensions </bridgehead>
+
+      <para>It is possible that someone messes up –due to a very unfortunate
+      upgrade path, using third party extensions, or editing the database
+      directly– and ends up in a situation with a disabled and Locked
+      extension. Therefore, they can never re-enable that extension. </para>
+
+      <para>If it's a third party extension you'd have to uninstall and
+      reinstall it. If it's a core extension you'd be stuck forever. </para>
+
+      <para>Unless you use Onthos, of course! Onthos will allow you to enable
+      and disable extensions regardless of whether they are Locked or
+      Unlocked. </para>
+
+      <para>But be careful! You <emphasis>can</emphasis> disable and lock any
+      extension, including Onthos itself, putting you into an impossible
+      position. </para>
+    </section>
+
+    <section xml:id="how-packages-work">
+      <title>How packages work</title>
+
+      <para>Package extensions are a special extension type. They contain no
+      code. Instead, they contain a packing list of other extensions
+      (components, modules, plugins, templates, libraries, files) to install
+      on your site. </para>
+
+      <para>When you open a package file's XML manifest you will see a number
+      of lines like these (the following example is from Akeeba Backup
+      Professional 10.0): </para>
+
+      <programlisting>&lt;files&gt;
+    &lt;file type="component" id="com_akeebabackup"&gt;com_akeebabackup-pro.zip&lt;/file&gt;
+
+    &lt;file type="plugin" group="console" id="akeebabackup"&gt;plg_console_akeebabackup.zip&lt;/file&gt;
+
+    &lt;file type="plugin" group="quickicon" id="akeebabackup"&gt;plg_quickicon_akeebabackup.zip&lt;/file&gt;
+
+    &lt;file type="plugin" group="system" id="backuponupdate"&gt;plg_system_backuponupdate.zip&lt;/file&gt;
+
+    &lt;file type="plugin" group="actionlog" id="akeebabackup"&gt;plg_actionlog_akeebabackup.zip&lt;/file&gt;
+
+    &lt;file type="plugin" group="task" id="akeebabackup"&gt;plg_task_akeebabackup.zip&lt;/file&gt;
+
+    &lt;file type="plugin" group="webservices" id="akeebabackup"&gt;plg_webservices_akeebabackup.zip&lt;/file&gt;
+&lt;/files&gt;</programlisting>
+
+      <para>This is the list of extensions to be installed. The files
+      mentioned in those lines (the .zip files in our example) are included in
+      the package archive. The XML manifest lines tell Joomla to install them.
+      </para>
+
+      <para>This is similar to, <emphasis>but not exactly the same</emphasis>,
+      as installing each of these files yourself. The big difference is
+      installing a package will also create a record in the
+      <database>#__extensions</database> table for the package itself, and set
+      the <database>package_id</database> of each installed extension to this
+      package extension record's <database>extension_id</database>. This
+      creates a parent-child relationship between the package and each of its
+      installed extensions. </para>
+
+      <para>The parent-child relationship is very important for two things.
+      </para>
+
+      <para><emphasis role="bold">Extension updates</emphasis>. Instead of
+      each extension having its own update site and being updated
+      independently of each other, the update site belongs to the package
+      extension. When you update the extension, all of its installed
+      extensions are updated at the same time. This is extremely important, as
+      mixing extensions from different versions of a package would most likely
+      cause your site to break. That's the main reason package extensions were
+      introduced in Joomla! 1.6 back in 2011; it was the point in time when
+      non-trivial extensions with inter-dependent components, plugins, modules
+      etc were becoming the norm. </para>
+
+      <para><emphasis role="bold">Joomla updates</emphasis>. Whenever you are
+      updating Joomla to a new minor (e.g. 5.0 to 5.1) or major (e.g. 5.x to
+      6.x) version Joomla needs to check if the extensions on your site are
+      compatible with the new Joomla version. To do that, it reads the update
+      information of the extensions and checks their Joomla and database
+      server compatibility information. When it comes to a package, Joomla
+      will only check the package's update information knowing it applies to
+      all of its child extensions. This saves a lot of time, but will also
+      cause a lot of false “Incompatible” extension warnings if the
+      parent-child relationship between a package and its installed extensions
+      is broken. </para>
+
+      <para><emphasis role="bold">THEREFORE, YOU MUST ALWAYS INSTALL THE
+      PACKAGE EXTENSION'S ZIP FILE ITSELF. DO NOT EXTRACT IT. DO NOT INSTALL
+      THE INCLUDED EXTENSIONS SEPARATELY. IT WILL CAUSE EXTENSION AND JOOMLA
+      UPDATE ISSUES. </emphasis></para>
+
+      <bridgehead>If you are using Safari on a Mac </bridgehead>
+
+      <para>Safari comes with a very unfortunate default configuration: it
+      will always try to open “safe” files upon download. This includes .zip
+      files which are opened with Archive Utility, which extracts them in a
+      subdirectory of your Downloads directory and deletes the original ZIP
+      file. </para>
+
+      <para>This has mislead many a Mac user to install a package's included
+      extensions separately, without installing the package. As noted above,
+      this causes all sorts of update issues. </para>
+
+      <para>If you are a Mac user using Safari as your main browser go to
+      Safari, Settings in the menu bar, click on General and uncheck ‘Open
+      “safe” files after downloading’. </para>
+
+      <note>
+        <para>This is not a dig at Mac users; we had been using macOS.
+        Instead, it is a dig at Apple for providing a perplexing,
+        non-standard, and dangerous default option in Safari few people know
+        exists. Far from being just a nuissance with Joomla packages, this
+        option is also unsafe as the list of “safe” files also includes PDF
+        files and images. Given the security issues concerning these files and
+        Preview (which opens them by default) fixed in the past few years
+        alongside the fact that modern sites can force an automatic download
+        upon visiting a page we can conclude there is no such thing as a
+        “safe” file which should be opened by default. Darn it, Apple, do
+        better! Y'all know better than this. </para>
+      </note>
+    </section>
+
+    <section xml:id="joomla-update-and-extensions">
+      <title>Joomla Update and extensions</title>
+
+      <para>As you know, the Joomla! Update component handles updating the
+      Joomla core CMS files. But did you know that your extensions can have an
+      impact on how you experience it, and whether the information it provides
+      is correct? </para>
+
+      <para>Every time you update Joomla between two major versions (e.g. 4.x
+      to 5.x), or two minor versions (e.g. 5.0 to 5.1) it attempts to perform
+      an extensions compatibility check. You may be surprised to see a lot of
+      extensions seemingly fail that check and wonder what's going on. </para>
+
+      <para><emphasis role="bold">The short story is, Joomla! is lying to you.
+      </emphasis></para>
+
+      <para>A full extension compatibility check would require installing the
+      extension on the new Joomla version and doing a complete evaluation of
+      its features with and without the “Behaviour - Backward Compatibility”
+      plugin enabled. It also needs to be done across different PHP versions,
+      on both clean and updated installations of Joomla, across different web
+      servers and database servers and so on and so forth. This is between
+      impractical and impossible to automate, let alone do it for all of your
+      extensions before you update Joomla. </para>
+
+      <para>As a result, Joomla Update relies on a different set of
+      assumptions to perform a kinda-sorta-but-not-really compatibility check:
+      </para>
+
+      <itemizedlist>
+        <listitem>
+          <para>Every extension must have an update site, or belong to a
+          package which has an update site. </para>
+        </listitem>
+
+        <listitem>
+          <para>Every update site must have entries for the currently
+          installed version of the extension, and any available future
+          versions. </para>
+        </listitem>
+
+        <listitem>
+          <para>Every extension version in the update site must state its
+          supported Joomla versions. </para>
+        </listitem>
+
+        <listitem>
+          <para>Certain plugin types such as <code>system</code> and
+          <code>actionlog</code> <emphasis role="bold">will always be reported
+          as potentially problematic even if their developers have tested them
+          against the new Joomla version and marked them as
+          compatible</emphasis>. Simply unconscionable.</para>
+        </listitem>
+      </itemizedlist>
+
+      <para>As you understand from this set of assumptions, this Pre-update
+      Check has a lot of limitations. </para>
+
+      <para><emphasis role="bold">You must update extensions before trying to
+      update Joomla</emphasis>. Otherwise, it's not guaranteed that your
+      currently installed version will be listed in the update site. </para>
+
+      <para><emphasis role="bold">The check only works if the extension uses
+      the same update site for your current, and your intended updated version
+      of Joomla</emphasis>. For example, if upgrading from Joomla! 3 to 4 the
+      extension MUST use the same update site for both of its Joomla! 3 and
+      Joomla! 4 versions (which might be completely different and incompatible
+      piece of code!), and list both versions of the software in it. This is
+      not always practical, leading to a false incompatibility notice. </para>
+
+      <para><emphasis role="bold">A new version of your extension might work
+      with the new version of Joomla!, but is not installable on your current
+      version of Joomla!</emphasis>. This chicken-and-egg issue is especially
+      prevalent when updating across major versions long past the new x.0
+      release, e.g. from 3.10 to 4.4 (instead of 3.10 to 4.0). The correct
+      approach is to disable the extension, update Joomla!, install the new
+      Joomla! version, and re-enable the extension. </para>
+
+      <para><emphasis role="bold">Extension groups MUST be distributed in
+      packages</emphasis>. If the extension is actually a number of
+      interlinked extensions such as a component and some plugins (e.g. JCE),
+      or a number of interlinked plugins (e.g. Akeeba SocialLogin), etc they
+      MUST be delivered as a Joomla! extension package. Otherwise, they
+      various interlinked extensions would appear as standalone extensions
+      without any update information, and Joomla would consider them
+      incompatible. This is a major problem since the majority of most popular
+      Joomla extensions is still not distributed in packages. As a result, the
+      information you get from Joomla Update's Pre-update Check are useless at
+      best. </para>
+
+      <para><emphasis role="bold">You MUST install the package ZIP file, NOT
+      its contents</emphasis>. If you unzip a package file and install the
+      various extensions it contains (component, plugins, modules, …) they
+      will no longer be linked with a package. As a result, they will appear
+      as standalone extensions without any update information, and Joomla
+      would consider them incompatible. If you have done that, install the
+      package without uninstalling the extensions you already installed.
+      Joomla wil fix most of these orphaned extensions, the rest can be fixed
+      with Onthos. </para>
+
+      <para><emphasis role="bold">The information presented cannot be
+      verified</emphasis>. Joomla cannot possibly verify that an extension
+      claiming to be compatible with a certain Joomla version actually is.
+      Moreover, the way the Pre-update Check works leads us developers to
+      over-promise on the compatibility front to prevent Joomla from
+      misleading you into believing our extensions are not compatible with
+      newer Joomla versions when what it is actually meant to report is if the
+      specific version you have is compatible without giving us developers the
+      chance to tell you what is your update path. </para>
+
+      <para><emphasis role="bold">Many plugins are reported as potentially
+      incompatible which means nothing at all</emphasis>. All system plugins
+      will appear as potentially incompatible. Why? Because an idiot core
+      Joomla maintainer decided that instead of having a simple two-line
+      notice at the top of the page that third party plugins may interfere in
+      the update process (which is technically true) he would rather put a
+      scary, badly worded message telling you that every single third party
+      plugin may break your site. </para>
+
+      <bridgehead>So, what should you do? </bridgehead>
+
+      <para>Never try to satisfy the Pre-Update Check list to upgrade Joomla.
+      It's pointless. It is designed to give both false positives (which scare
+      you away from using third party extensions) and false negatives (which
+      results in broken sites). You should ignore it completely. </para>
+
+      <para>Always check with the extension developers' sites to find out if
+      they support the Joomla version you are upgrading to, and what is the
+      recommended upgrade path. </para>
+
+      <para>If you really want to, you can use Onthos to find extensions
+      without an update site, extensions assigned to no or the wrong package,
+      packages missing their child extensions, and problems with update sites.
+      Fixing those problems will help the Pre-Update Check show slightly
+      better results – but still not to the point where it actually makes
+      practical sense to use for anything other than wry amusement. </para>
+
+      <bridgehead>It's not rainbows and sunshine on the other side of the
+      fence</bridgehead>
+
+      <para>Some people will use what we just explained about how unreliable
+      the compatibility check in Joomla! Update is to make the argument that
+      WordPress does it better.</para>
+
+      <para>This, of course, is nothing but a steaming pile of bovine
+      manure.</para>
+
+      <para>WordPress suffers <emphasis>from exactly the same
+      problem</emphasis>. It has no way whatsoever to test the compatibility
+      of any third party plugin with a newer version of WordPress. You know
+      how it solves this problem? It lets the developers declare which are the
+      supported WordPress versions, and up to which version of WordPress
+      they've tested with. Just like Joomla.</para>
+
+      <para>As for the fabled "forever" WordPress backwards compatibility?
+      It's a fable, alright. It does not exist. It has never existed – at
+      least not to the extent it's relentlessly marketed and mindlessly
+      regurgitated. It's more like how Joomla was throughout the 3.x series.
+      WordPress does make massive changes which break plugins every couple of
+      years, with zero warning (gee, that sounds familiar, doesn't it?). The
+      difference is that the community won't complain that WordPress broke
+      something, but instead crucifies developers for not magically knowing
+      that a last minute change in WordPress would break their plugin in ways
+      they could not predict or have time to react to.</para>
+
+      <bridgehead>So, what SHOULD be done?</bridgehead>
+
+      <para>Not every problem has a technical solution.</para>
+
+      <para>The correct way to approach core updates is for you, the site
+      owner, to a. take backups before an update; b. check the developer's
+      site of each extension to see if there are known issues with the new
+      core version; and c. ideally use a staging-live workflow for
+      updates.</para>
+
+      <para>Still, sites will break. No software update ever can be 100% safe.
+      As I'm typing this in October 2025 the tech world is abuzz with yet
+      another Microsoft Windows update which causes problems to its users.
+      This time, SSDs with a certain controller chip get irreparably wiped out
+      under fairly normal conditions (large volume data writes, like what
+      happens when updating Windows). That's a multi-trillion dollar company
+      with thousands upon thousands of engineers.</para>
+
+      <para>Likewise, Apple –another multi-trillion dollar company– has just
+      released a major update to macOS, iPadOS, and iOS. Guess what? Its users
+      are met with an incredible amount of bugs which would make even an alpha
+      version of a new major Joomla version look terrifyingly stable in
+      comparison. My favourite bug this first week of October 2025 is that a
+      battery optimisation feature in macOS 26 is causing Electron-based apps
+      –therefore, the majority of apps real users use in the real world– chew
+      through battery like crazy because it causes macOS' compositor to redraw
+      the entire application window dozens of times per second.</para>
+
+      <para>Again, <emphasis>these are multi-trillion dollar companies with
+      thousands of engineers</emphasis>. Somehow, us tiny third party
+      extension developer companies with headcounts in the single digits (and
+      rarely anything above 1) do manage to actually do
+      <emphasis>BETTER</emphasis> than these multi-trillion dollar companies
+      when it comes to update quality.</para>
+
+      <para>So, I am asking: do we <emphasis>really</emphasis> need some
+      convoluted compatibility check which overcomplicates things, confuses
+      users, frustrates developers, and doesn't offer any value for issues
+      which are far less serious and far less common than what the average
+      user begrudgingly but otherwise meekly accepts from Big Tech? What is
+      the added value? What is the problem being solved? Just because we can,
+      doesn't mean we should.</para>
+    </section>
+  </chapter>
+
+  <appendix xml:id="gpl">
+    <title><acronym>GNU</acronym> General Public License version 3</title>
+
+    <para>Version 3, 29 June 2007</para>
+
+    <para>Copyright © 2007 Free Software Foundation, Inc. <link
+    xlink:href="http://fsf.org/"
+    xmlns:xlink="http://www.w3.org/1999/xlink">http://fsf.org/</link></para>
+
+    <para>Everyone is permitted to copy and distribute verbatim copies of this
+    license document, but changing it is not allowed.</para>
+
+    <bridgehead renderas="sect1" xml:id="Preamble">Preamble</bridgehead>
+
+    <para>The <acronym>GNU</acronym> General Public License is a free,
+    copyleft license for software and other kinds of works.</para>
+
+    <para>The licenses for most software and other practical works are
+    designed to take away your freedom to share and change the works. By
+    contrast, the <acronym>GNU</acronym> General Public License is intended to
+    guarantee your freedom to share and change all versions of a program—to
+    make sure it remains free software for all its users. We, the Free
+    Software Foundation, use the <acronym>GNU</acronym> General Public License
+    for most of our software; it applies also to any other work released this
+    way by its authors. You can apply it to your programs, too.</para>
+
+    <para>When we speak of free software, we are referring to freedom, not
+    price. Our General Public Licenses are designed to make sure that you have
+    the freedom to distribute copies of free software (and charge for them if
+    you wish), that you receive source code or can get it if you want it, that
+    you can change the software or use pieces of it in new free programs, and
+    that you know you can do these things.</para>
+
+    <para>To protect your rights, we need to prevent others from denying you
+    these rights or asking you to surrender the rights. Therefore, you have
+    certain responsibilities if you distribute copies of the software, or if
+    you modify it: responsibilities to respect the freedom of others.</para>
+
+    <para>For example, if you distribute copies of such a program, whether
+    gratis or for a fee, you must pass on to the recipients the same freedoms
+    that you received. You must make sure that they, too, receive or can get
+    the source code. And you must show them these terms so they know their
+    rights.</para>
+
+    <para>Developers that use the <acronym>GNU</acronym>
+    <acronym>GPL</acronym> protect your rights with two steps: (1) assert
+    copyright on the software, and (2) offer you this License giving you legal
+    permission to copy, distribute and/or modify it.</para>
+
+    <para>For the developers' and authors' protection, the
+    <acronym>GPL</acronym> clearly explains that there is no warranty for this
+    free software. For both users' and authors' sake, the
+    <acronym>GPL</acronym> requires that modified versions be marked as
+    changed, so that their problems will not be attributed erroneously to
+    authors of previous versions.</para>
+
+    <para>Some devices are designed to deny users access to install or run
+    modified versions of the software inside them, although the manufacturer
+    can do so. This is fundamentally incompatible with the aim of protecting
+    users' freedom to change the software. The systematic pattern of such
+    abuse occurs in the area of products for individuals to use, which is
+    precisely where it is most unacceptable. Therefore, we have designed this
+    version of the <acronym>GPL</acronym> to prohibit the practice for those
+    products. If such problems arise substantially in other domains, we stand
+    ready to extend this provision to those domains in future versions of the
+    <acronym>GPL</acronym>, as needed to protect the freedom of users.</para>
+
+    <para>Finally, every program is threatened constantly by software patents.
+    States should not allow patents to restrict development and use of
+    software on general-purpose computers, but in those that do, we wish to
+    avoid the special danger that patents applied to a free program could make
+    it effectively proprietary. To prevent this, the <acronym>GPL</acronym>
+    assures that patents cannot be used to render the program non-free.</para>
+
+    <para>The precise terms and conditions for copying, distribution and
+    modification follow.</para>
+
+    <bridgehead>TERMS AND CONDITIONS</bridgehead>
+
+    <bridgehead renderas="sect1" xml:id="Definitions">0.
+    Definitions.</bridgehead>
+
+    <para>“This License” refers to version 3 of the <acronym>GNU</acronym>
+    General Public License.</para>
+
+    <para>“Copyright” also means copyright-like laws that apply to other kinds
+    of works, such as semiconductor masks.</para>
+
+    <para>“The Program” refers to any copyrightable work licensed under this
+    License. Each licensee is addressed as “you”. “Licensees” and “recipients”
+    may be individuals or organizations.</para>
+
+    <para>To “modify” a work means to copy from or adapt all or part of the
+    work in a fashion requiring copyright permission, other than the making of
+    an exact copy. The resulting work is called a “modified version” of the
+    earlier work or a work “based on” the earlier work.</para>
+
+    <para>A “covered work” means either the unmodified Program or a work based
+    on the Program.</para>
+
+    <para>To “propagate” a work means to do anything with it that, without
+    permission, would make you directly or secondarily liable for infringement
+    under applicable copyright law, except executing it on a computer or
+    modifying a private copy. Propagation includes copying, distribution (with
+    or without modification), making available to the public, and in some
+    countries other activities as well.</para>
+
+    <para>To “convey” a work means any kind of propagation that enables other
+    parties to make or receive copies. Mere interaction with a user through a
+    computer network, with no transfer of a copy, is not conveying.</para>
+
+    <para>An interactive user interface displays “Appropriate Legal Notices”
+    to the extent that it includes a convenient and prominently visible
+    feature that (1) displays an appropriate copyright notice, and (2) tells
+    the user that there is no warranty for the work (except to the extent that
+    warranties are provided), that licensees may convey the work under this
+    License, and how to view a copy of this License. If the interface presents
+    a list of user commands or options, such as a menu, a prominent item in
+    the list meets this criterion.</para>
+
+    <bridgehead renderas="sect1" xml:id="SourceCode">1. Source
+    Code.</bridgehead>
+
+    <para>The “source code” for a work means the preferred form of the work
+    for making modifications to it. “Object code” means any non-source form of
+    a work.</para>
+
+    <para>A “Standard Interface” means an interface that either is an official
+    standard defined by a recognized standards body, or, in the case of
+    interfaces specified for a particular programming language, one that is
+    widely used among developers working in that language.</para>
+
+    <para>The “System Libraries” of an executable work include anything, other
+    than the work as a whole, that (a) is included in the normal form of
+    packaging a Major Component, but which is not part of that Major
+    Component, and (b) serves only to enable use of the work with that Major
+    Component, or to implement a Standard Interface for which an
+    implementation is available to the public in source code form. A “Major
+    Component”, in this context, means a major essential component (kernel,
+    window system, and so on) of the specific operating system (if any) on
+    which the executable work runs, or a compiler used to produce the work, or
+    an object code interpreter used to run it.</para>
+
+    <para>The “Corresponding Source” for a work in object code form means all
+    the source code needed to generate, install, and (for an executable work)
+    run the object code and to modify the work, including scripts to control
+    those activities. However, it does not include the work's System
+    Libraries, or general-purpose tools or generally available free programs
+    which are used unmodified in performing those activities but which are not
+    part of the work. For example, Corresponding Source includes interface
+    definition files associated with source files for the work, and the source
+    code for shared libraries and dynamically linked subprograms that the work
+    is specifically designed to require, such as by intimate data
+    communication or control flow between those subprograms and other parts of
+    the work.</para>
+
+    <para>The Corresponding Source need not include anything that users can
+    regenerate automatically from other parts of the Corresponding
+    Source.</para>
+
+    <para>The Corresponding Source for a work in source code form is that same
+    work.</para>
+
+    <bridgehead renderas="sect1" xml:id="BasicPermissions">2. Basic
+    Permissions.</bridgehead>
+
+    <para>All rights granted under this License are granted for the term of
+    copyright on the Program, and are irrevocable provided the stated
+    conditions are met. This License explicitly affirms your unlimited
+    permission to run the unmodified Program. The output from running a
+    covered work is covered by this License only if the output, given its
+    content, constitutes a covered work. This License acknowledges your rights
+    of fair use or other equivalent, as provided by copyright law.</para>
+
+    <para>You may make, run and propagate covered works that you do not
+    convey, without conditions so long as your license otherwise remains in
+    force. You may convey covered works to others for the sole purpose of
+    having them make modifications exclusively for you, or provide you with
+    facilities for running those works, provided that you comply with the
+    terms of this License in conveying all material for which you do not
+    control copyright. Those thus making or running the covered works for you
+    must do so exclusively on your behalf, under your direction and control,
+    on terms that prohibit them from making any copies of your copyrighted
+    material outside their relationship with you.</para>
+
+    <para>Conveying under any other circumstances is permitted solely under
+    the conditions stated below. Sublicensing is not allowed; section 10 makes
+    it unnecessary.</para>
+
+    <bridgehead renderas="sect1" xml:id="Protecting">3. Protecting Users'
+    Legal Rights From Anti-Circumvention Law.</bridgehead>
+
+    <para>No covered work shall be deemed part of an effective technological
+    measure under any applicable law fulfilling obligations under article 11
+    of the WIPO copyright treaty adopted on 20 December 1996, or similar laws
+    prohibiting or restricting circumvention of such measures.</para>
+
+    <para>When you convey a covered work, you waive any legal power to forbid
+    circumvention of technological measures to the extent such circumvention
+    is effected by exercising rights under this License with respect to the
+    covered work, and you disclaim any intention to limit operation or
+    modification of the work as a means of enforcing, against the work's
+    users, your or third parties' legal rights to forbid circumvention of
+    technological measures.</para>
+
+    <bridgehead renderas="sect1" xml:id="ConveyingVerbatim">4. Conveying
+    Verbatim Copies.</bridgehead>
+
+    <para>You may convey verbatim copies of the Program's source code as you
+    receive it, in any medium, provided that you conspicuously and
+    appropriately publish on each copy an appropriate copyright notice; keep
+    intact all notices stating that this License and any non-permissive terms
+    added in accord with section 7 apply to the code; keep intact all notices
+    of the absence of any warranty; and give all recipients a copy of this
+    License along with the Program.</para>
+
+    <para>You may charge any price or no price for each copy that you convey,
+    and you may offer support or warranty protection for a fee.</para>
+
+    <bridgehead renderas="sect1" xml:id="ConveyingModified">5. Conveying
+    Modified Source Versions.</bridgehead>
+
+    <para>You may convey a work based on the Program, or the modifications to
+    produce it from the Program, in the form of source code under the terms of
+    section 4, provided that you also meet all of these conditions:</para>
+
+    <orderedlist numeration="loweralpha">
+      <listitem>
+        <para>The work must carry prominent notices stating that you modified
+        it, and giving a relevant date.</para>
+      </listitem>
+
+      <listitem>
+        <para>The work must carry prominent notices stating that it is
+        released under this License and any conditions added under section 7.
+        This requirement modifies the requirement in section 4 to “keep intact
+        all notices”.</para>
+      </listitem>
+
+      <listitem>
+        <para>You must license the entire work, as a whole, under this License
+        to anyone who comes into possession of a copy. This License will
+        therefore apply, along with any applicable section 7 additional terms,
+        to the whole of the work, and all its parts, regardless of how they
+        are packaged. This License gives no permission to license the work in
+        any other way, but it does not invalidate such permission if you have
+        separately received it.</para>
+      </listitem>
+
+      <listitem>
+        <para>If the work has interactive user interfaces, each must display
+        Appropriate Legal Notices; however, if the Program has interactive
+        interfaces that do not display Appropriate Legal Notices, your work
+        need not make them do so.</para>
+      </listitem>
+    </orderedlist>
+
+    <para>A compilation of a covered work with other separate and independent
+    works, which are not by their nature extensions of the covered work, and
+    which are not combined with it such as to form a larger program, in or on
+    a volume of a storage or distribution medium, is called an “aggregate” if
+    the compilation and its resulting copyright are not used to limit the
+    access or legal rights of the compilation's users beyond what the
+    individual works permit. Inclusion of a covered work in an aggregate does
+    not cause this License to apply to the other parts of the
+    aggregate.</para>
+
+    <bridgehead renderas="sect1" xml:id="ConveyingNonSource">6. Conveying
+    Non-Source Forms.</bridgehead>
+
+    <para>You may convey a covered work in object code form under the terms of
+    sections 4 and 5, provided that you also convey the machine-readable
+    Corresponding Source under the terms of this License, in one of these
+    ways:</para>
+
+    <orderedlist numeration="loweralpha">
+      <listitem>
+        <para>Convey the object code in, or embodied in, a physical product
+        (including a physical distribution medium), accompanied by the
+        Corresponding Source fixed on a durable physical medium customarily
+        used for software interchange.</para>
+      </listitem>
+
+      <listitem>
+        <para>Convey the object code in, or embodied in, a physical product
+        (including a physical distribution medium), accompanied by a written
+        offer, valid for at least three years and valid for as long as you
+        offer spare parts or customer support for that product model, to give
+        anyone who possesses the object code either (1) a copy of the
+        Corresponding Source for all the software in the product that is
+        covered by this License, on a durable physical medium customarily used
+        for software interchange, for a price no more than your reasonable
+        cost of physically performing this conveying of source, or (2) access
+        to copy the Corresponding Source from a network server at no
+        charge.</para>
+      </listitem>
+
+      <listitem>
+        <para>Convey individual copies of the object code with a copy of the
+        written offer to provide the Corresponding Source. This alternative is
+        allowed only occasionally and noncommercially, and only if you
+        received the object code with such an offer, in accord with subsection
+        6b.</para>
+      </listitem>
+
+      <listitem>
+        <para>Convey the object code by offering access from a designated
+        place (gratis or for a charge), and offer equivalent access to the
+        Corresponding Source in the same way through the same place at no
+        further charge. You need not require recipients to copy the
+        Corresponding Source along with the object code. If the place to copy
+        the object code is a network server, the Corresponding Source may be
+        on a different server (operated by you or a third party) that supports
+        equivalent copying facilities, provided you maintain clear directions
+        next to the object code saying where to find the Corresponding Source.
+        Regardless of what server hosts the Corresponding Source, you remain
+        obligated to ensure that it is available for as long as needed to
+        satisfy these requirements.</para>
+      </listitem>
+
+      <listitem>
+        <para>Convey the object code using peer-to-peer transmission, provided
+        you inform other peers where the object code and Corresponding Source
+        of the work are being offered to the general public at no charge under
+        subsection 6d.</para>
+      </listitem>
+    </orderedlist>
+
+    <para>A separable portion of the object code, whose source code is
+    excluded from the Corresponding Source as a System Library, need not be
+    included in conveying the object code work.</para>
+
+    <para>A “User Product” is either (1) a “consumer product”, which means any
+    tangible personal property which is normally used for personal, family, or
+    household purposes, or (2) anything designed or sold for incorporation
+    into a dwelling. In determining whether a product is a consumer product,
+    doubtful cases shall be resolved in favor of coverage. For a particular
+    product received by a particular user, “normally used” refers to a typical
+    or common use of that class of product, regardless of the status of the
+    particular user or of the way in which the particular user actually uses,
+    or expects or is expected to use, the product. A product is a consumer
+    product regardless of whether the product has substantial commercial,
+    industrial or non-consumer uses, unless such uses represent the only
+    significant mode of use of the product.</para>
+
+    <para>“Installation Information” for a User Product means any methods,
+    procedures, authorization keys, or other information required to install
+    and execute modified versions of a covered work in that User Product from
+    a modified version of its Corresponding Source. The information must
+    suffice to ensure that the continued functioning of the modified object
+    code is in no case prevented or interfered with solely because
+    modification has been made.</para>
+
+    <para>If you convey an object code work under this section in, or with, or
+    specifically for use in, a User Product, and the conveying occurs as part
+    of a transaction in which the right of possession and use of the User
+    Product is transferred to the recipient in perpetuity or for a fixed term
+    (regardless of how the transaction is characterized), the Corresponding
+    Source conveyed under this section must be accompanied by the Installation
+    Information. But this requirement does not apply if neither you nor any
+    third party retains the ability to install modified object code on the
+    User Product (for example, the work has been installed in
+    <acronym>ROM</acronym>).</para>
+
+    <para>The requirement to provide Installation Information does not include
+    a requirement to continue to provide support service, warranty, or updates
+    for a work that has been modified or installed by the recipient, or for
+    the User Product in which it has been modified or installed. Access to a
+    network may be denied when the modification itself materially and
+    adversely affects the operation of the network or violates the rules and
+    protocols for communication across the network.</para>
+
+    <para>Corresponding Source conveyed, and Installation Information
+    provided, in accord with this section must be in a format that is publicly
+    documented (and with an implementation available to the public in source
+    code form), and must require no special password or key for unpacking,
+    reading or copying.</para>
+
+    <bridgehead renderas="sect1" xml:id="AdditionalTerms">7. Additional
+    Terms.</bridgehead>
+
+    <para>“Additional permissions” are terms that supplement the terms of this
+    License by making exceptions from one or more of its conditions.
+    Additional permissions that are applicable to the entire Program shall be
+    treated as though they were included in this License, to the extent that
+    they are valid under applicable law. If additional permissions apply only
+    to part of the Program, that part may be used separately under those
+    permissions, but the entire Program remains governed by this License
+    without regard to the additional permissions.</para>
+
+    <para>When you convey a copy of a covered work, you may at your option
+    remove any additional permissions from that copy, or from any part of it.
+    (Additional permissions may be written to require their own removal in
+    certain cases when you modify the work.) You may place additional
+    permissions on material, added by you to a covered work, for which you
+    have or can give appropriate copyright permission.</para>
+
+    <para>Notwithstanding any other provision of this License, for material
+    you add to a covered work, you may (if authorized by the copyright holders
+    of that material) supplement the terms of this License with terms:</para>
+
+    <orderedlist numeration="loweralpha">
+      <listitem>
+        <para>Disclaiming warranty or limiting liability differently from the
+        terms of sections 15 and 16 of this License; or</para>
+      </listitem>
+
+      <listitem>
+        <para>Requiring preservation of specified reasonable legal notices or
+        author attributions in that material or in the Appropriate Legal
+        Notices displayed by works containing it; or</para>
+      </listitem>
+
+      <listitem>
+        <para>Prohibiting misrepresentation of the origin of that material, or
+        requiring that modified versions of such material be marked in
+        reasonable ways as different from the original version; or</para>
+      </listitem>
+
+      <listitem>
+        <para>Limiting the use for publicity purposes of names of licensors or
+        authors of the material; or</para>
+      </listitem>
+
+      <listitem>
+        <para>Declining to grant rights under trademark law for use of some
+        trade names, trademarks, or service marks; or</para>
+      </listitem>
+
+      <listitem>
+        <para>Requiring indemnification of licensors and authors of that
+        material by anyone who conveys the material (or modified versions of
+        it) with contractual assumptions of liability to the recipient, for
+        any liability that these contractual assumptions directly impose on
+        those licensors and authors.</para>
+      </listitem>
+    </orderedlist>
+
+    <para>All other non-permissive additional terms are considered “further
+    restrictions” within the meaning of section 10. If the Program as you
+    received it, or any part of it, contains a notice stating that it is
+    governed by this License along with a term that is a further restriction,
+    you may remove that term. If a license document contains a further
+    restriction but permits relicensing or conveying under this License, you
+    may add to a covered work material governed by the terms of that license
+    document, provided that the further restriction does not survive such
+    relicensing or conveying.</para>
+
+    <para>If you add terms to a covered work in accord with this section, you
+    must place, in the relevant source files, a statement of the additional
+    terms that apply to those files, or a notice indicating where to find the
+    applicable terms.</para>
+
+    <para>Additional terms, permissive or non-permissive, may be stated in the
+    form of a separately written license, or stated as exceptions; the above
+    requirements apply either way.</para>
+
+    <bridgehead renderas="sect1" xml:id="Termination">8.
+    Termination.</bridgehead>
+
+    <para>You may not propagate or modify a covered work except as expressly
+    provided under this License. Any attempt otherwise to propagate or modify
+    it is void, and will automatically terminate your rights under this
+    License (including any patent licenses granted under the third paragraph
+    of section 11).</para>
+
+    <para>However, if you cease all violation of this License, then your
+    license from a particular copyright holder is reinstated (a)
+    provisionally, unless and until the copyright holder explicitly and
+    finally terminates your license, and (b) permanently, if the copyright
+    holder fails to notify you of the violation by some reasonable means prior
+    to 60 days after the cessation.</para>
+
+    <para>Moreover, your license from a particular copyright holder is
+    reinstated permanently if the copyright holder notifies you of the
+    violation by some reasonable means, this is the first time you have
+    received notice of violation of this License (for any work) from that
+    copyright holder, and you cure the violation prior to 30 days after your
+    receipt of the notice.</para>
+
+    <para>Termination of your rights under this section does not terminate the
+    licenses of parties who have received copies or rights from you under this
+    License. If your rights have been terminated and not permanently
+    reinstated, you do not qualify to receive new licenses for the same
+    material under section 10.</para>
+
+    <bridgehead renderas="sect1" xml:id="AcceptanceNotRequired">9. Acceptance
+    Not Required for Having Copies.</bridgehead>
+
+    <para>You are not required to accept this License in order to receive or
+    run a copy of the Program. Ancillary propagation of a covered work
+    occurring solely as a consequence of using peer-to-peer transmission to
+    receive a copy likewise does not require acceptance. However, nothing
+    other than this License grants you permission to propagate or modify any
+    covered work. These actions infringe copyright if you do not accept this
+    License. Therefore, by modifying or propagating a covered work, you
+    indicate your acceptance of this License to do so.</para>
+
+    <bridgehead renderas="sect1" xml:id="AutomaticDownstream">10. Automatic
+    Licensing of Downstream Recipients.</bridgehead>
+
+    <para>Each time you convey a covered work, the recipient automatically
+    receives a license from the original licensors, to run, modify and
+    propagate that work, subject to this License. You are not responsible for
+    enforcing compliance by third parties with this License.</para>
+
+    <para>An “entity transaction” is a transaction transferring control of an
+    organization, or substantially all assets of one, or subdividing an
+    organization, or merging organizations. If propagation of a covered work
+    results from an entity transaction, each party to that transaction who
+    receives a copy of the work also receives whatever licenses to the work
+    the party's predecessor in interest had or could give under the previous
+    paragraph, plus a right to possession of the Corresponding Source of the
+    work from the predecessor in interest, if the predecessor has it or can
+    get it with reasonable efforts.</para>
+
+    <para>You may not impose any further restrictions on the exercise of the
+    rights granted or affirmed under this License. For example, you may not
+    impose a license fee, royalty, or other charge for exercise of rights
+    granted under this License, and you may not initiate litigation (including
+    a cross-claim or counterclaim in a lawsuit) alleging that any patent claim
+    is infringed by making, using, selling, offering for sale, or importing
+    the Program or any portion of it.</para>
+
+    <bridgehead renderas="sect1" xml:id="Patents">11. Patents.</bridgehead>
+
+    <para>A “contributor” is a copyright holder who authorizes use under this
+    License of the Program or a work on which the Program is based. The work
+    thus licensed is called the contributor's “contributor version”.</para>
+
+    <para>A contributor's “essential patent claims” are all patent claims
+    owned or controlled by the contributor, whether already acquired or
+    hereafter acquired, that would be infringed by some manner, permitted by
+    this License, of making, using, or selling its contributor version, but do
+    not include claims that would be infringed only as a consequence of
+    further modification of the contributor version. For purposes of this
+    definition, “control” includes the right to grant patent sublicenses in a
+    manner consistent with the requirements of this License.</para>
+
+    <para>Each contributor grants you a non-exclusive, worldwide, royalty-free
+    patent license under the contributor's essential patent claims, to make,
+    use, sell, offer for sale, import and otherwise run, modify and propagate
+    the contents of its contributor version.</para>
+
+    <para>In the following three paragraphs, a “patent license” is any express
+    agreement or commitment, however denominated, not to enforce a patent
+    (such as an express permission to practice a patent or covenant not to sue
+    for patent infringement). To “grant” such a patent license to a party
+    means to make such an agreement or commitment not to enforce a patent
+    against the party.</para>
+
+    <para>If you convey a covered work, knowingly relying on a patent license,
+    and the Corresponding Source of the work is not available for anyone to
+    copy, free of charge and under the terms of this License, through a
+    publicly available network server or other readily accessible means, then
+    you must either (1) cause the Corresponding Source to be so available, or
+    (2) arrange to deprive yourself of the benefit of the patent license for
+    this particular work, or (3) arrange, in a manner consistent with the
+    requirements of this License, to extend the patent license to downstream
+    recipients. “Knowingly relying” means you have actual knowledge that, but
+    for the patent license, your conveying the covered work in a country, or
+    your recipient's use of the covered work in a country, would infringe one
+    or more identifiable patents in that country that you have reason to
+    believe are valid.</para>
+
+    <para>If, pursuant to or in connection with a single transaction or
+    arrangement, you convey, or propagate by procuring conveyance of, a
+    covered work, and grant a patent license to some of the parties receiving
+    the covered work authorizing them to use, propagate, modify or convey a
+    specific copy of the covered work, then the patent license you grant is
+    automatically extended to all recipients of the covered work and works
+    based on it.</para>
+
+    <para>A patent license is “discriminatory” if it does not include within
+    the scope of its coverage, prohibits the exercise of, or is conditioned on
+    the non-exercise of one or more of the rights that are specifically
+    granted under this License. You may not convey a covered work if you are a
+    party to an arrangement with a third party that is in the business of
+    distributing software, under which you make payment to the third party
+    based on the extent of your activity of conveying the work, and under
+    which the third party grants, to any of the parties who would receive the
+    covered work from you, a discriminatory patent license (a) in connection
+    with copies of the covered work conveyed by you (or copies made from those
+    copies), or (b) primarily for and in connection with specific products or
+    compilations that contain the covered work, unless you entered into that
+    arrangement, or that patent license was granted, prior to 28 March
+    2007.</para>
+
+    <para>Nothing in this License shall be construed as excluding or limiting
+    any implied license or other defenses to infringement that may otherwise
+    be available to you under applicable patent law.</para>
+
+    <bridgehead renderas="sect1" xml:id="NoSurrender">12. No Surrender of
+    Others' Freedom.</bridgehead>
+
+    <para>If conditions are imposed on you (whether by court order, agreement
+    or otherwise) that contradict the conditions of this License, they do not
+    excuse you from the conditions of this License. If you cannot convey a
+    covered work so as to satisfy simultaneously your obligations under this
+    License and any other pertinent obligations, then as a consequence you may
+    not convey it at all. For example, if you agree to terms that obligate you
+    to collect a royalty for further conveying from those to whom you convey
+    the Program, the only way you could satisfy both those terms and this
+    License would be to refrain entirely from conveying the Program.</para>
+
+    <bridgehead renderas="sect1" xml:id="UsedWithAGPL">13. Use with the
+    <acronym>GNU</acronym> Affero General Public License.</bridgehead>
+
+    <para>Notwithstanding any other provision of this License, you have
+    permission to link or combine any covered work with a work licensed under
+    version 3 of the <acronym>GNU</acronym> Affero General Public License into
+    a single combined work, and to convey the resulting work. The terms of
+    this License will continue to apply to the part which is the covered work,
+    but the special requirements of the <acronym>GNU</acronym> Affero General
+    Public License, section 13, concerning interaction through a network will
+    apply to the combination as such.</para>
+
+    <bridgehead renderas="sect1" xml:id="RevisedVersions">14. Revised Versions
+    of this License.</bridgehead>
+
+    <para>The Free Software Foundation may publish revised and/or new versions
+    of the <acronym>GNU</acronym> General Public License from time to time.
+    Such new versions will be similar in spirit to the present version, but
+    may differ in detail to address new problems or concerns.</para>
+
+    <para>Each version is given a distinguishing version number. If the
+    Program specifies that a certain numbered version of the
+    <acronym>GNU</acronym> General Public License “or any later version”
+    applies to it, you have the option of following the terms and conditions
+    either of that numbered version or of any later version published by the
+    Free Software Foundation. If the Program does not specify a version number
+    of the <acronym>GNU</acronym> General Public License, you may choose any
+    version ever published by the Free Software Foundation.</para>
+
+    <para>If the Program specifies that a proxy can decide which future
+    versions of the <acronym>GNU</acronym> General Public License can be used,
+    that proxy's public statement of acceptance of a version permanently
+    authorizes you to choose that version for the Program.</para>
+
+    <para>Later license versions may give you additional or different
+    permissions. However, no additional obligations are imposed on any author
+    or copyright holder as a result of your choosing to follow a later
+    version.</para>
+
+    <bridgehead renderas="sect1" xml:id="WarrantyDisclaimer">15. Disclaimer of
+    Warranty.</bridgehead>
+
+    <para>THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+    APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+    HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY
+    OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+    THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+    PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+    IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+    ALL NECESSARY SERVICING, REPAIR OR CORRECTION.</para>
+
+    <bridgehead renderas="sect1" xml:id="LiabilityLimitation">16. Limitation
+    of Liability.</bridgehead>
+
+    <para>IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN
+    WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR
+    CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES,
+    INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES
+    ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT
+    LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES
+    SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE
+    WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN
+    ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</para>
+
+    <bridgehead renderas="sect1" xml:id="InterpretationSecs1516">17.
+    Interpretation of Sections 15 and 16.</bridgehead>
+
+    <para>If the disclaimer of warranty and limitation of liability provided
+    above cannot be given local legal effect according to their terms,
+    reviewing courts shall apply local law that most closely approximates an
+    absolute waiver of all civil liability in connection with the Program,
+    unless a warranty or assumption of liability accompanies a copy of the
+    Program in return for a fee.</para>
+
+    <bridgehead>END OF TERMS AND CONDITIONS</bridgehead>
+
+    <bridgehead renderas="sect1" xml:id="HowToApply">How to Apply These Terms
+    to Your New Programs</bridgehead>
+
+    <para>If you develop a new program, and you want it to be of the greatest
+    possible use to the public, the best way to achieve this is to make it
+    free software which everyone can redistribute and change under these
+    terms.</para>
+
+    <para>To do so, attach the following notices to the program. It is safest
+    to attach them to the start of each source file to most effectively state
+    the exclusion of warranty; and each file should have at least the
+    “copyright” line and a pointer to where the full notice is found.</para>
+
+    <screen>
+            <replaceable>one line to give the program's name and a brief idea of what it does.</replaceable>
+            Copyright (C) <replaceable>year</replaceable> <replaceable>name of author</replaceable>
+
+            This program is free software: you can redistribute it and/or modify
+            it under the terms of the <acronym>GNU</acronym> General Public License as published by
+            the Free Software Foundation, either version 3 of the License, or
+            (at your option) any later version.
+
+            This program is distributed in the hope that it will be useful,
+            but WITHOUT ANY WARRANTY; without even the implied warranty of
+            MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+            <acronym>GNU</acronym> General Public License for more details.
+
+            You should have received a copy of the <acronym>GNU</acronym> General Public License
+            along with this program.  If not, see <link
+        xlink:href="http://www.gnu.org/licenses/"
+        xmlns:xlink="http://www.w3.org/1999/xlink">http://www.gnu.org/licenses/</link>.
+        </screen>
+
+    <para>Also add information on how to contact you by electronic and paper
+    mail.</para>
+
+    <para>If the program does terminal interaction, make it output a short
+    notice like this when it starts in an interactive mode:</para>
+
+    <screen>
+            <replaceable>program</replaceable> Copyright (C) <replaceable>year</replaceable> <replaceable>name of author</replaceable>
+            This program comes with ABSOLUTELY NO WARRANTY; for details type '<literal>show w</literal>'.
+            This is free software, and you are welcome to redistribute it
+            under certain conditions; type '<literal>show c</literal>' for details.
+        </screen>
+
+    <para>The hypothetical commands '<literal>show w</literal>' and
+    '<literal>show c</literal>' should show the appropriate parts of the
+    General Public License. Of course, your program's commands might be
+    different; for a GUI interface, you would use an “about box”.</para>
+
+    <para>You should also get your employer (if you work as a programmer) or
+    school, if any, to sign a “copyright disclaimer” for the program, if
+    necessary. For more information on this, and how to apply and follow the
+    <acronym>GNU</acronym> <acronym>GPL</acronym>, see <link
+    xlink:href="http://www.gnu.org/licenses/"
+    xmlns:xlink="http://www.w3.org/1999/xlink">http://www.gnu.org/licenses/</link>.</para>
+
+    <para>The <acronym>GNU</acronym> General Public License does not permit
+    incorporating your program into proprietary programs. If your program is a
+    subroutine library, you may consider it more useful to permit linking
+    proprietary applications with the library. If this is what you want to do,
+    use the <acronym>GNU</acronym> Lesser General Public License instead of
+    this License. But first, please read <link
+    xlink:href="http://www.gnu.org/philosophy/why-not-lgpl.html"
+    xmlns:xlink="http://www.w3.org/1999/xlink">http://www.gnu.org/philosophy/why-not-lgpl.html</link>.</para>
+  </appendix>
+
+  <appendix xml:id="fdl">
+    <title>GNU Free Documentation License</title>
+
+    <simpara>Version 1.3, 3 November 2008</simpara>
+
+    <simpara>Copyright © 2000, 2001, 2002, 2007, 2008 <link
+    xlink:href="http://www.fsf.org/"
+    xmlns:xlink="http://www.w3.org/1999/xlink">Free Software Foundation,
+    Inc.</link></simpara>
+
+    <simpara>Everyone is permitted to copy and distribute verbatim copies of
+    this license document, but changing it is not allowed.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section0">0. PREAMBLE</bridgehead>
+
+    <simpara>The purpose of this License is to make a manual, textbook, or
+    other functional and useful document “free” in the sense of freedom: to
+    assure everyone the effective freedom to copy and redistribute it, with or
+    without modifying it, either commercially or noncommercially. Secondarily,
+    this License preserves for the author and publisher a way to get credit
+    for their work, while not being considered responsible for modifications
+    made by others.</simpara>
+
+    <simpara>This License is a kind of “copyleft”, which means that derivative
+    works of the document must themselves be free in the same sense. It
+    complements the GNU General Public License, which is a copyleft license
+    designed for free software.</simpara>
+
+    <simpara>We have designed this License in order to use it for manuals for
+    free software, because free software needs free documentation: a free
+    program should come with manuals providing the same freedoms that the
+    software does. But this License is not limited to software manuals; it can
+    be used for any textual work, regardless of subject matter or whether it
+    is published as a printed book. We recommend this License principally for
+    works whose purpose is instruction or reference.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section1">1. APPLICABILITY AND
+    DEFINITIONS</bridgehead>
+
+    <simpara>This License applies to any manual or other work, in any medium,
+    that contains a notice placed by the copyright holder saying it can be
+    distributed under the terms of this License. Such a notice grants a
+    world-wide, royalty-free license, unlimited in duration, to use that work
+    under the conditions stated herein. The “Document”, below, refers to any
+    such manual or work. Any member of the public is a licensee, and is
+    addressed as “you”. You accept the license if you copy, modify or
+    distribute the work in a way requiring permission under copyright
+    law.</simpara>
+
+    <simpara>A “Modified Version” of the Document means any work containing
+    the Document or a portion of it, either copied verbatim, or with
+    modifications and/or translated into another language.</simpara>
+
+    <simpara>A “Secondary Section” is a named appendix or a front-matter
+    section of the Document that deals exclusively with the relationship of
+    the publishers or authors of the Document to the Document’s overall
+    subject (or to related matters) and contains nothing that could fall
+    directly within that overall subject. (Thus, if the Document is in part a
+    textbook of mathematics, a Secondary Section may not explain any
+    mathematics.) The relationship could be a matter of historical connection
+    with the subject or with related matters, or of legal, commercial,
+    philosophical, ethical or political position regarding them.</simpara>
+
+    <simpara>The “Invariant Sections” are certain Secondary Sections whose
+    titles are designated, as being those of Invariant Sections, in the notice
+    that says that the Document is released under this License. If a section
+    does not fit the above definition of Secondary then it is not allowed to
+    be designated as Invariant. The Document may contain zero Invariant
+    Sections. If the Document does not identify any Invariant Sections then
+    there are none.</simpara>
+
+    <simpara>The “Cover Texts” are certain short passages of text that are
+    listed, as Front-Cover Texts or Back-Cover Texts, in the notice that says
+    that the Document is released under this License. A Front-Cover Text may
+    be at most 5 words, and a Back-Cover Text may be at most 25
+    words.</simpara>
+
+    <simpara>A “Transparent” copy of the Document means a machine-readable
+    copy, represented in a format whose specification is available to the
+    general public, that is suitable for revising the document
+    straightforwardly with generic text editors or (for images composed of
+    pixels) generic paint programs or (for drawings) some widely available
+    drawing editor, and that is suitable for input to text formatters or for
+    automatic translation to a variety of formats suitable for input to text
+    formatters. A copy made in an otherwise Transparent file format whose
+    markup, or absence of markup, has been arranged to thwart or discourage
+    subsequent modification by readers is not Transparent. An image format is
+    not Transparent if used for any substantial amount of text. A copy that is
+    not “Transparent” is called “Opaque”.</simpara>
+
+    <simpara>Examples of suitable formats for Transparent copies include plain
+    ASCII without markup, Texinfo input format, LaTeX input format, SGML or
+    XML using a publicly available DTD, and standard-conforming simple HTML,
+    PostScript or PDF designed for human modification. Examples of transparent
+    image formats include PNG, XCF and JPG. Opaque formats include proprietary
+    formats that can be read and edited only by proprietary word processors,
+    SGML or XML for which the DTD and/or processing tools are not generally
+    available, and the machine-generated HTML, PostScript or PDF produced by
+    some word processors for output purposes only.</simpara>
+
+    <simpara>The “Title Page” means, for a printed book, the title page
+    itself, plus such following pages as are needed to hold, legibly, the
+    material this License requires to appear in the title page. For works in
+    formats which do not have any title page as such, “Title Page” means the
+    text near the most prominent appearance of the work’s title, preceding the
+    beginning of the body of the text.</simpara>
+
+    <simpara>The “publisher” means any person or entity that distributes
+    copies of the Document to the public.</simpara>
+
+    <simpara>A section “Entitled XYZ” means a named subunit of the Document
+    whose title either is precisely XYZ or contains XYZ in parentheses
+    following text that translates XYZ in another language. (Here XYZ stands
+    for a specific section name mentioned below, such as “Acknowledgements”,
+    “Dedications”, “Endorsements”, or “History”.) To “Preserve the Title” of
+    such a section when you modify the Document means that it remains a
+    section “Entitled XYZ” according to this definition.</simpara>
+
+    <simpara>The Document may include Warranty Disclaimers next to the notice
+    which states that this License applies to the Document. These Warranty
+    Disclaimers are considered to be included by reference in this License,
+    but only as regards disclaiming warranties: any other implication that
+    these Warranty Disclaimers may have is void and has no effect on the
+    meaning of this License.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section2">2. VERBATIM
+    COPYING</bridgehead>
+
+    <simpara>You may copy and distribute the Document in any medium, either
+    commercially or noncommercially, provided that this License, the copyright
+    notices, and the license notice saying this License applies to the
+    Document are reproduced in all copies, and that you add no other
+    conditions whatsoever to those of this License. You may not use technical
+    measures to obstruct or control the reading or further copying of the
+    copies you make or distribute. However, you may accept compensation in
+    exchange for copies. If you distribute a large enough number of copies you
+    must also follow the conditions in section 3.</simpara>
+
+    <simpara>You may also lend copies, under the same conditions stated above,
+    and you may publicly display copies.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section3">3. COPYING IN
+    QUANTITY</bridgehead>
+
+    <simpara>If you publish printed copies (or copies in media that commonly
+    have printed covers) of the Document, numbering more than 100, and the
+    Document’s license notice requires Cover Texts, you must enclose the
+    copies in covers that carry, clearly and legibly, all these Cover Texts:
+    Front-Cover Texts on the front cover, and Back-Cover Texts on the back
+    cover. Both covers must also clearly and legibly identify you as the
+    publisher of these copies. The front cover must present the full title
+    with all words of the title equally prominent and visible. You may add
+    other material on the covers in addition. Copying with changes limited to
+    the covers, as long as they preserve the title of the Document and satisfy
+    these conditions, can be treated as verbatim copying in other
+    respects.</simpara>
+
+    <simpara>If the required texts for either cover are too voluminous to fit
+    legibly, you should put the first ones listed (as many as fit reasonably)
+    on the actual cover, and continue the rest onto adjacent pages.</simpara>
+
+    <simpara>If you publish or distribute Opaque copies of the Document
+    numbering more than 100, you must either include a machine-readable
+    Transparent copy along with each Opaque copy, or state in or with each
+    Opaque copy a computer-network location from which the general
+    network-using public has access to download using public-standard network
+    protocols a complete Transparent copy of the Document, free of added
+    material. If you use the latter option, you must take reasonably prudent
+    steps, when you begin distribution of Opaque copies in quantity, to ensure
+    that this Transparent copy will remain thus accessible at the stated
+    location until at least one year after the last time you distribute an
+    Opaque copy (directly or through your agents or retailers) of that edition
+    to the public.</simpara>
+
+    <simpara>It is requested, but not required, that you contact the authors
+    of the Document well before redistributing any large number of copies, to
+    give them a chance to provide you with an updated version of the
+    Document.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section4">4.
+    MODIFICATIONS</bridgehead>
+
+    <simpara>You may copy and distribute a Modified Version of the Document
+    under the conditions of sections 2 and 3 above, provided that you release
+    the Modified Version under precisely this License, with the Modified
+    Version filling the role of the Document, thus licensing distribution and
+    modification of the Modified Version to whoever possesses a copy of it. In
+    addition, you must do these things in the Modified Version:</simpara>
+
+    <orderedlist numeration="upperalpha">
+      <listitem>
+        <simpara>Use in the Title Page (and on the covers, if any) a title
+        distinct from that of the Document, and from those of previous
+        versions (which should, if there were any, be listed in the History
+        section of the Document). You may use the same title as a previous
+        version if the original publisher of that version gives
+        permission.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>List on the Title Page, as authors, one or more persons or
+        entities responsible for authorship of the modifications in the
+        Modified Version, together with at least five of the principal authors
+        of the Document (all of its principal authors, if it has fewer than
+        five), unless they release you from this requirement.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>State on the Title page the name of the publisher of the
+        Modified Version, as the publisher.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Preserve all the copyright notices of the Document.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Add an appropriate copyright notice for your modifications
+        adjacent to the other copyright notices.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Include, immediately after the copyright notices, a license
+        notice giving the public permission to use the Modified Version under
+        the terms of this License, in the form shown in the Addendum
+        below.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Preserve in that license notice the full lists of Invariant
+        Sections and required Cover Texts given in the Document’s license
+        notice.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Include an unaltered copy of this License.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Preserve the section Entitled “History”, Preserve its Title,
+        and add to it an item stating at least the title, year, new authors,
+        and publisher of the Modified Version as given on the Title Page. If
+        there is no section Entitled “History” in the Document, create one
+        stating the title, year, authors, and publisher of the Document as
+        given on its Title Page, then add an item describing the Modified
+        Version as stated in the previous sentence.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Preserve the network location, if any, given in the Document
+        for public access to a Transparent copy of the Document, and likewise
+        the network locations given in the Document for previous versions it
+        was based on. These may be placed in the “History” section. You may
+        omit a network location for a work that was published at least four
+        years before the Document itself, or if the original publisher of the
+        version it refers to gives permission.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>For any section Entitled “Acknowledgements” or “Dedications”,
+        Preserve the Title of the section, and preserve in the section all the
+        substance and tone of each of the contributor acknowledgements and/or
+        dedications given therein.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Preserve all the Invariant Sections of the Document,
+        unaltered in their text and in their titles. Section numbers or the
+        equivalent are not considered part of the section titles.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Delete any section Entitled “Endorsements”. Such a section
+        may not be included in the Modified Version.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Do not retitle any existing section to be Entitled
+        “Endorsements” or to conflict in title with any Invariant
+        Section.</simpara>
+      </listitem>
+
+      <listitem>
+        <simpara>Preserve any Warranty Disclaimers.</simpara>
+      </listitem>
+    </orderedlist>
+
+    <simpara>If the Modified Version includes new front-matter sections or
+    appendices that qualify as Secondary Sections and contain no material
+    copied from the Document, you may at your option designate some or all of
+    these sections as invariant. To do this, add their titles to the list of
+    Invariant Sections in the Modified Version’s license notice. These titles
+    must be distinct from any other section titles.</simpara>
+
+    <simpara>You may add a section Entitled “Endorsements”, provided it
+    contains nothing but endorsements of your Modified Version by various
+    parties — for example, statements of peer review or that the text has been
+    approved by an organization as the authoritative definition of a
+    standard.</simpara>
+
+    <simpara>You may add a passage of up to five words as a Front-Cover Text,
+    and a passage of up to 25 words as a Back-Cover Text, to the end of the
+    list of Cover Texts in the Modified Version. Only one passage of
+    Front-Cover Text and one of Back-Cover Text may be added by (or through
+    arrangements made by) any one entity. If the Document already includes a
+    cover text for the same cover, previously added by you or by arrangement
+    made by the same entity you are acting on behalf of, you may not add
+    another; but you may replace the old one, on explicit permission from the
+    previous publisher that added the old one.</simpara>
+
+    <simpara>The author(s) and publisher(s) of the Document do not by this
+    License give permission to use their names for publicity for or to assert
+    or imply endorsement of any Modified Version.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section5">5. COMBINING
+    DOCUMENTS</bridgehead>
+
+    <simpara>You may combine the Document with other documents released under
+    this License, under the terms defined in section 4 above for modified
+    versions, provided that you include in the combination all of the
+    Invariant Sections of all of the original documents, unmodified, and list
+    them all as Invariant Sections of your combined work in its license
+    notice, and that you preserve all their Warranty Disclaimers.</simpara>
+
+    <simpara>The combined work need only contain one copy of this License, and
+    multiple identical Invariant Sections may be replaced with a single copy.
+    If there are multiple Invariant Sections with the same name but different
+    contents, make the title of each such section unique by adding at the end
+    of it, in parentheses, the name of the original author or publisher of
+    that section if known, or else a unique number. Make the same adjustment
+    to the section titles in the list of Invariant Sections in the license
+    notice of the combined work.</simpara>
+
+    <simpara>In the combination, you must combine any sections Entitled
+    “History” in the various original documents, forming one section Entitled
+    “History”; likewise combine any sections Entitled “Acknowledgements”, and
+    any sections Entitled “Dedications”. You must delete all sections Entitled
+    “Endorsements”.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section6">6. COLLECTIONS OF
+    DOCUMENTS</bridgehead>
+
+    <simpara>You may make a collection consisting of the Document and other
+    documents released under this License, and replace the individual copies
+    of this License in the various documents with a single copy that is
+    included in the collection, provided that you follow the rules of this
+    License for verbatim copying of each of the documents in all other
+    respects.</simpara>
+
+    <simpara>You may extract a single document from such a collection, and
+    distribute it individually under this License, provided you insert a copy
+    of this License into the extracted document, and follow this License in
+    all other respects regarding verbatim copying of that document.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section7">7. AGGREGATION WITH
+    INDEPENDENT WORKS</bridgehead>
+
+    <simpara>A compilation of the Document or its derivatives with other
+    separate and independent documents or works, in or on a volume of a
+    storage or distribution medium, is called an “aggregate” if the copyright
+    resulting from the compilation is not used to limit the legal rights of
+    the compilation’s users beyond what the individual works permit. When the
+    Document is included in an aggregate, this License does not apply to the
+    other works in the aggregate which are not themselves derivative works of
+    the Document.</simpara>
+
+    <simpara>If the Cover Text requirement of section 3 is applicable to these
+    copies of the Document, then if the Document is less than one half of the
+    entire aggregate, the Document’s Cover Texts may be placed on covers that
+    bracket the Document within the aggregate, or the electronic equivalent of
+    covers if the Document is in electronic form. Otherwise they must appear
+    on printed covers that bracket the whole aggregate.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section8">8. TRANSLATION</bridgehead>
+
+    <simpara>Translation is considered a kind of modification, so you may
+    distribute translations of the Document under the terms of section 4.
+    Replacing Invariant Sections with translations requires special permission
+    from their copyright holders, but you may include translations of some or
+    all Invariant Sections in addition to the original versions of these
+    Invariant Sections. You may include a translation of this License, and all
+    the license notices in the Document, and any Warranty Disclaimers,
+    provided that you also include the original English version of this
+    License and the original versions of those notices and disclaimers. In
+    case of a disagreement between the translation and the original version of
+    this License or a notice or disclaimer, the original version will
+    prevail.</simpara>
+
+    <simpara>If a section in the Document is Entitled “Acknowledgements”,
+    “Dedications”, or “History”, the requirement (section 4) to Preserve its
+    Title (section 1) will typically require changing the actual
+    title.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section9">9. TERMINATION</bridgehead>
+
+    <simpara>You may not copy, modify, sublicense, or distribute the Document
+    except as expressly provided under this License. Any attempt otherwise to
+    copy, modify, sublicense, or distribute it is void, and will automatically
+    terminate your rights under this License.</simpara>
+
+    <simpara>However, if you cease all violation of this License, then your
+    license from a particular copyright holder is reinstated (a)
+    provisionally, unless and until the copyright holder explicitly and
+    finally terminates your license, and (b) permanently, if the copyright
+    holder fails to notify you of the violation by some reasonable means prior
+    to 60 days after the cessation.</simpara>
+
+    <simpara>Moreover, your license from a particular copyright holder is
+    reinstated permanently if the copyright holder notifies you of the
+    violation by some reasonable means, this is the first time you have
+    received notice of violation of this License (for any work) from that
+    copyright holder, and you cure the violation prior to 30 days after your
+    receipt of the notice.</simpara>
+
+    <simpara>Termination of your rights under this section does not terminate
+    the licenses of parties who have received copies or rights from you under
+    this License. If your rights have been terminated and not permanently
+    reinstated, receipt of a copy of some or all of the same material does not
+    give you any rights to use it.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section10">10. FUTURE REVISIONS OF
+    THIS LICENSE</bridgehead>
+
+    <simpara>The Free Software Foundation may publish new, revised versions of
+    the GNU Free Documentation License from time to time. Such new versions
+    will be similar in spirit to the present version, but may differ in detail
+    to address new problems or concerns. See <link
+    xlink:href="http://www.gnu.org/copyleft/"
+    xmlns:xlink="http://www.w3.org/1999/xlink">Copyleft</link>.</simpara>
+
+    <simpara>Each version of the License is given a distinguishing version
+    number. If the Document specifies that a particular numbered version of
+    this License “or any later version” applies to it, you have the option of
+    following the terms and conditions either of that specified version or of
+    any later version that has been published (not as a draft) by the Free
+    Software Foundation. If the Document does not specify a version number of
+    this License, you may choose any version ever published (not as a draft)
+    by the Free Software Foundation. If the Document specifies that a proxy
+    can decide which future versions of this License can be used, that proxy’s
+    public statement of acceptance of a version permanently authorizes you to
+    choose that version for the Document.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="section11">11.
+    RELICENSING</bridgehead>
+
+    <simpara>“Massive Multiauthor Collaboration Site” (or “MMC Site”) means
+    any World Wide Web server that publishes copyrightable works and also
+    provides prominent facilities for anybody to edit those works. A public
+    wiki that anybody can edit is an example of such a server. A “Massive
+    Multiauthor Collaboration” (or “MMC”) contained in the site means any set
+    of copyrightable works thus published on the MMC site.</simpara>
+
+    <simpara>“CC-BY-SA” means the Creative Commons Attribution-Share Alike 3.0
+    license published by Creative Commons Corporation, a not-for-profit
+    corporation with a principal place of business in San Francisco,
+    California, as well as future copyleft versions of that license published
+    by that same organization.</simpara>
+
+    <simpara>“Incorporate” means to publish or republish a Document, in whole
+    or in part, as part of another Document.</simpara>
+
+    <simpara>An MMC is “eligible for relicensing” if it is licensed under this
+    License, and if all works that were first published under this License
+    somewhere other than this MMC, and subsequently incorporated in whole or
+    in part into the MMC, (1) had no cover texts or invariant sections, and
+    (2) were thus incorporated prior to November 1, 2008.</simpara>
+
+    <simpara>The operator of an MMC Site may republish an MMC contained in the
+    site under CC-BY-SA on the same site at any time before August 1, 2009,
+    provided the MMC is eligible for relicensing.</simpara>
+
+    <bridgehead renderas="sect2" xml:id="addendum">ADDENDUM: How to use this
+    License for your documents</bridgehead>
+
+    <simpara>To use this License in a document you have written, include a
+    copy of the License in the document and put the following copyright and
+    license notices just after the title page:</simpara>
+
+    <screen>Copyright © YEAR YOUR NAME
+
+            Permission is granted to copy, distribute and/or modify this document under the
+            terms of the GNU Free Documentation License, Version 1.3 or any later version
+            published by the Free Software Foundation; with no Invariant Sections, no
+            Front-Cover Texts, and no Back-Cover Texts. A copy of the license is included in
+            the section entitled “GNU Free Documentation License”.</screen>
+
+    <simpara>If you have Invariant Sections, Front-Cover Texts and Back-Cover
+    Texts, replace the “with… Texts.” line with this:</simpara>
+
+    <screen>with the Invariant Sections being LIST THEIR TITLES, with the Front-Cover Texts
+            being LIST, and with the Back-Cover Texts being LIST.</screen>
+
+    <simpara>If you have Invariant Sections without Cover Texts, or some other
+    combination of the three, merge those two alternatives to suit the
+    situation.</simpara>
+
+    <simpara>If your document contains nontrivial examples of program code, we
+    recommend releasing these examples in parallel under your choice of free
+    software license, such as the GNU General Public License, to permit their
+    use in free software.</simpara>
+  </appendix>
+</book>
