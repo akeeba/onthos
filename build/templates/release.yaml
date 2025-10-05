@@ -1,0 +1,53 @@
+# Basic release information
+release:
+  version: '%%VERSION%%'
+  date: '%%DATE%%'
+  category: 72
+  access: 27
+  release_notes: '%%DEFAULT_RELEASE_NOTES%%'
+  changelog: '%%DEFAULT_CHANGELOG%%'
+
+# Akeeba Release System API connection
+api:
+  type: 'joomla'
+  endpoint: '%%API.ENDPOINT%%'
+  connector: '%%API.CONNECTOR%%'
+  token: '%%API.TOKEN%%'
+  cacert: '%%CUSTOMCACERT%%'
+
+steps: [%%RELEASESTEPS%%]
+
+# File upload connections
+connections:
+  bunny:
+    type: 'bunny'
+    key: '%%BUNNY.ACCESS%%'
+    zone: '%%BUNNY.ZONE%%'
+    region: '%%BUNNY.REGION%%'
+    cdnhostname: '%%BUNNY.CDNHOSTNAME%%'
+    directory: 'downloads/onthos'
+
+# Release source files configuration.
+files:
+  -
+    title: 'Onthos'
+    connection: sftp
+    directory: '%%SFTP.DIR%%/files/normal/onthos'
+    source: '%%RELEASEDIR%%/pkg_*.zip'
+    access: 27
+  -
+    title: 'Documentation (ePub)'
+    connection: bunny
+    source: '%%RELEASEDIR%%/onthos.epub'
+    access: 1
+
+# Update sources
+updates:
+  -
+    title: 'Onthos updates'
+    connection: bunny
+    directory: 'updates'
+    stream: 53
+    base_name: 'pkgonthos'
+    formats:
+      - 'xml'
