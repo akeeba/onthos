@@ -34,7 +34,11 @@
 		<include name="script.onthos.php" />
 	</fileset>
 
-	<target name="git" description="Makes only packages, not the documentation"
+    <target name="all" description="Makes everything"
+            depends="git,documentation">
+    </target>
+
+    <target name="git" description="Makes only packages, not the documentation"
 			depends="new-release,setup-properties,compile-css,component-packages">
 	</target>
 
@@ -45,5 +49,45 @@
 			<arg value="compressed" />
 		</exec>
 	</target>
+
+    <target name="documentation" description="Creates the documentation packages"
+            depends="doc-epub">
+    </target>
+
+    <target name="doc-epub" description="Documentation for Joomla! in ePub format">
+        <phingcall target="docbook-epub">
+            <property name="docs.input" value="onthos.xml"/>
+        </phingcall>
+    </target>
+
+    <target name="docsdeploy"
+            depends="docsdeploy-onthos">
+        <echo>All of Akeeba Onthos documentation has been uploaded</echo>
+    </target>
+
+    <target name="docsdeploy-onthos">
+        <phingcall target="docbook-zip">
+            <property name="docs.input" value="onthos.xml" />
+        </phingcall>
+
+        <property name="docsdeploy.path.source" value="onthos.zip" />
+        <property name="docsdeploy.path.target" value="onthos" />
+
+        <curlsftp
+                host="${scp.host}"
+                port="${scp.port}"
+                username="${scp.username}"
+                password="${scp.password}"
+                pubkeyfile="${scp.pubkeyfile}"
+                privkeyfile="${scp.privkeyfile}"
+                privkeyfilepassphrase="${scp.privkeyfilepassphrase}"
+                todir="${scp.dir.docs}/${docsdeploy.path.target}"
+                level="debug">
+            <fileset dir="${dirs.release}">
+                <include name="${docsdeploy.path.source}"/>
+            </fileset>
+        </curlsftp>
+    </target>
+
 
 </project>
