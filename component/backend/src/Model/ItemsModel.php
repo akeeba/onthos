@@ -248,17 +248,14 @@ class ItemsModel extends ListModel
 		$refAdapter = new \ReflectionObject($installerAdapter);
 
 		$refProp = $refAdapter->getProperty('element');
-		$refProp->setAccessible(true);
 		$refProp->setValue($installerAdapter, $installerAdapter->getElement());
 
 		// Explicitly remove existing menu items. Otherwise _buildAdminMenus gets confused.
 		$refMethod  = $refAdapter->getMethod('_removeAdminMenus');
-		$refMethod->setAccessible(true);
 		$refMethod->invoke($installerAdapter, $extension->extension_id);
 
 		// Rebuild the menu items.
 		$refMethod  = $refAdapter->getMethod('_buildAdminMenus');
-		$refMethod->setAccessible(true);
 		$refMethod->invoke($installerAdapter, $extension->extension_id);
 	}
 
