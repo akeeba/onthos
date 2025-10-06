@@ -70,7 +70,7 @@
             <property name="docs.input" value="onthos.xml" />
         </phingcall>
 
-        <property name="docsdeploy.path.source" value="onthos.zip" />
+        <property name="docsdeploy.path.source" value="onthos-import.zip" />
         <property name="docsdeploy.path.target" value="onthos" />
 
         <curlsftp
