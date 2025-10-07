@@ -185,7 +185,9 @@ if ($hasClientId) $minRows++;
 
 										<?php if ($subExtension->installed): ?></a><?php endif; ?>
 
-									<small class="text-muted">(#<?= $subExtension->extension->extension_id ?>)</small>
+									<?php if($subExtension?->extension?->extension_id): ?>
+									<small class="text-muted">(#<?= $subExtension?->extension?->extension_id ?>)</small>
+									<?php endif ?>
 
 								</li>
 							<?php endforeach ?>

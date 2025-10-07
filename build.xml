@@ -42,6 +42,12 @@
 			depends="new-release,setup-properties,compile-css,component-packages">
 	</target>
 
+    <target name="update-core-ext">
+        <httpget url="https://raw.githubusercontent.com/nikosdion/joomla_core_extensions/refs/heads/main/extensions.json"
+                 dir="${dirs.component}/backend/src"
+                 filename="joomla_extensions.json"/>
+    </target>
+
 	<target name="compile-css" description="Compile SCSS to minified CSS">
 		<exec executable="sass" dir="${dirs.component}/media/css" checkreturn="true" passthru="true">
 			<arg value="${dirs.component}/media/css:${dirs.component}/media/css" />

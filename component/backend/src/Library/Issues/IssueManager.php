@@ -70,6 +70,7 @@ final class IssueManager
 			MissingLanguage::class,
 			MissingMedia::class,
 			Discovered::class,
+			ObsoleteCore::class,
 		];
 	}
 
