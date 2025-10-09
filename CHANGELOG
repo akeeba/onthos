@@ -1,4 +1,8 @@
 <?php die() ?>
+Onthos 1.0.1
+================================================================================
+# [HIGH] Leftover Library extensions may cause Onthos to throw a PHP error
+
 Onthos 1.0.0
 ================================================================================
 + Initial release.

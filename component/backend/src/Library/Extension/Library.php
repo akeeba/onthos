@@ -19,7 +19,7 @@ class Library extends Extension
 	 */
 	protected function populateDefaultExtensionPaths(): void
 	{
-		$this->directories[] = [
+		$this->directories = [
 			$this->rebaseToRoot(
 				sprintf("%s/%s", JPATH_LIBRARIES, $this->element)
 			)
