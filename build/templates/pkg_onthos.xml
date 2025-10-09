@@ -17,6 +17,7 @@
     <copyright>Copyright (c)2013-2025 Nicholas K. Dionysopoulos / Akeeba Ltd</copyright>
     <license>GNU GPL v3 or later</license>
     <description>PKG_ONTHOS_XML_DESCRIPTION</description>
+    <dlid prefix="dlid=" suffix=""/>
     <blockChildUninstall>true</blockChildUninstall>
 
     <files>
