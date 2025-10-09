@@ -26,6 +26,17 @@ connections:
     region: '%%BUNNY.REGION%%'
     cdnhostname: '%%BUNNY.CDNHOSTNAME%%'
     directory: 'downloads/onthos'
+  sftp:
+    type: '%%PRO.METHOD%%'
+    directory: '%%SFTP.DIR%%'
+    hostname: '%%SFTP.HOST%%'
+    port: '%%SFTP.PORT%%'
+    username: '%%SFTP.USERNAME%%'
+    password: '%%SFTP.PASSWORD%%'
+    public_key: '%%SFTP.PUBKEYFILE%%'
+    private_key: '%%SFTP.PRIVKEYFILE%%'
+    private_key_password: '%%SFTP.PRIVKEYFILE.PASS%%'
+    timeout: 900
 
 # Release source files configuration.
 files:
