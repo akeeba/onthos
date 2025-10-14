@@ -618,7 +618,7 @@ abstract class Extension implements ExtensionInterface
 	 * @return  string|null  The attribute value.
 	 * @since   1.0.0
 	 */
-	protected function getXMLAttribute(SimpleXMLElement $node, string $name, string $default = null): ?string
+	protected function getXMLAttribute(SimpleXMLElement $node, string $name, ?string $default = null): ?string
 	{
 		$attributes = $node->attributes();
 
