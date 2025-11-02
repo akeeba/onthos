@@ -16,6 +16,7 @@ use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseQuery;
 use Joomla\Database\ParameterType;
+use Throwable;
 
 /**
  * Helper class to aid with orphaned extensions adoption
@@ -144,7 +145,14 @@ abstract class AdoptionHelper
 			return null;
 		}
 
-		return Extension::make($extData);
+		try
+		{
+			return Extension::make($extData);
+		}
+		catch (Throwable)
+		{
+			return null;
+		}
 	}
 
 }

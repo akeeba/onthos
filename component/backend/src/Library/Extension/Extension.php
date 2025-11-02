@@ -26,6 +26,7 @@ use Joomla\Registry\Registry;
 use Joomla\Utilities\ArrayHelper;
 use RuntimeException;
 use SimpleXMLElement;
+use Throwable;
 
 defined('_JEXEC') || die;
 
@@ -376,7 +377,14 @@ abstract class Extension implements ExtensionInterface
 			return null;
 		}
 
-		$extension = self::make($extensionInfo);
+		try
+		{
+			$extension = self::make($extensionInfo);
+		}
+		catch (Throwable)
+		{
+			$extension = null;
+		}
 
 		if (!$extension instanceof Package)
 		{
@@ -426,7 +434,7 @@ abstract class Extension implements ExtensionInterface
 				self::$allSchemasExtensions = $db->setQuery($query)->loadColumn();
 				self::$allSchemasExtensions = ArrayHelper::toInteger(self::$allSchemasExtensions);
 			}
-			catch (\Throwable)
+			catch (Throwable)
 			{
 				self::$allSchemasExtensions = [];
 			}
@@ -532,7 +540,7 @@ abstract class Extension implements ExtensionInterface
 				throw new RuntimeException('Invalid XML manifest');
 			}
 		}
-		catch (\Throwable)
+		catch (Throwable)
 		{
 			$this->languageFiles = $this->filterDirectoriesArray($this->languageFiles, true);
 			$this->mediaPaths    = $this->filterDirectoriesArray($this->mediaPaths, true);

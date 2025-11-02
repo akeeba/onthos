@@ -14,6 +14,7 @@ use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseQuery;
 use Joomla\Database\ParameterType;
 use SimpleXMLElement;
+use Throwable;
 
 class Package extends Extension
 {
@@ -307,13 +308,13 @@ class Package extends Extension
 			{
 				return null;
 			}
+
+			return self::make($extensionInfo);
 		}
-		catch (\Exception $e)
+		catch (Throwable)
 		{
 			return null;
 		}
-
-		return self::make($extensionInfo);
 	}
 
 	/**
@@ -347,7 +348,7 @@ class Package extends Extension
 			return [];
 		}
 
-		return array_map([self::class, 'make'], $extensionInfo);
+		return array_filter(array_map([self::class, 'make'], $extensionInfo));
 	}
 
 }
