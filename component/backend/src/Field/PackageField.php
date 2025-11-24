@@ -81,9 +81,7 @@ class PackageField extends ListField
 			$extensions
 		);
 		$arrayValues = array_map(
-			function (object $entry): int {
-				return $entry->extension_id;
-			},
+			fn(object $entry): int => $entry->extension_id,
 			$extensions
 		);
 
