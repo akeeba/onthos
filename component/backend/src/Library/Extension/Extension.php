@@ -191,6 +191,13 @@ abstract class Extension implements ExtensionInterface
 		$type = (new InputFilter())->clean($type, 'cmd');
 		$type = $type ?: 'invalid';
 
+		// Special case: map invalid "files" extension type to "file"
+		$type = match ($type)
+		{
+			'files' => 'file',
+			default => $type
+		};
+
 		$className = __NAMESPACE__ . '\\' . ucfirst($type);
 
 		if (!class_exists($className))
