@@ -553,19 +553,19 @@ abstract class Extension implements ExtensionInterface
 
 		// Extension important directories, from the manifest (certain extension types only)
 		$this->populateExtensionPathsFromManifest($xml);
-		$this->directories = array_map([$this, 'rebaseToRoot'], $this->directories);
-		$this->files       = array_map([$this, 'rebaseToRoot'], $this->files);
+		$this->directories = array_map($this->rebaseToRoot(...), $this->directories);
+		$this->files       = array_map($this->rebaseToRoot(...), $this->files);
 
 		// Language files from the manifest
 		$this->populateLanguagesFromManifest($xml);
 
-		$this->languageFiles = array_map([$this, 'rebaseToRoot'], $this->languageFiles);
+		$this->languageFiles = array_map($this->rebaseToRoot(...), $this->languageFiles);
 		$this->languageFiles = array_unique($this->languageFiles);
 
 		// Media directories from the manifest
 		$this->populateMediaDirectoriesFromManifest($xml);
 
-		$this->mediaPaths = array_map([$this, 'rebaseToRoot'], $this->mediaPaths);
+		$this->mediaPaths = array_map($this->rebaseToRoot(...), $this->mediaPaths);
 		$this->mediaPaths = array_unique($this->mediaPaths);
 
 		// Script file from the manifest

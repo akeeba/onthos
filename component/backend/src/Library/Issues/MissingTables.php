@@ -75,7 +75,7 @@ class MissingTables extends AbstractIssue
 		// Check is all my tables are present
 		/** @var DatabaseDriver $db */
 		$db       = Factory::getContainer()->get('db');
-		$myTables = array_map([$db, 'replacePrefix'], $myTables);
+		$myTables = array_map($db->replacePrefix(...), $myTables);
 
 		try
 		{

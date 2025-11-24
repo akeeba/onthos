@@ -136,7 +136,7 @@ abstract class CoreExtensions
 			$extensions = [];
 		}
 
-		$ids = array_map([self::class, 'getExtId'], $extensions);
+		$ids = array_map(self::getExtId(...), $extensions);
 
 		self::$extensions = array_combine($ids, $extensions);
 		self::$maxVersion = array_reduce(

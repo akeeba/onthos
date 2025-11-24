@@ -134,7 +134,7 @@ trait FilesystemOperationsTrait
 	private function filterFileOrDirArray(array $files, bool $isFile = true, bool $rebase = true): array
 	{
 		$files = array_filter($files);
-		$files = array_map([$this, 'normalisePath'], $files);
+		$files = array_map($this->normalisePath(...), $files);
 		$files = array_unique($files);
 		$files = array_filter(
 			$files,
@@ -154,7 +154,7 @@ trait FilesystemOperationsTrait
 			}
 		);
 
-		return $rebase ? array_map([$this, 'rebaseToRoot'], $files) : $files;
+		return $rebase ? array_map($this->rebaseToRoot(...), $files) : $files;
 	}
 
 	/**
