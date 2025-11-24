@@ -260,7 +260,7 @@ class Package extends Extension
 	 */
 	private function populateSubExtensions(): void
 	{
-		$this->subExtensions ??= array_map($this->criteriaToExtension(...), $this->subExtensionCriteria);
+		$this->subExtensions ??= array_filter(array_map($this->criteriaToExtension(...), $this->subExtensionCriteria));
 	}
 
 	/**
