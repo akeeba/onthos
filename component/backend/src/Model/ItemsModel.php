@@ -579,6 +579,6 @@ class ItemsModel extends ListModel
 			$ids = [];
 		}
 
-		return array_map([$this, 'getExtensionById'], $ids);
+		return array_filter(array_map([$this, 'getExtensionById'], $ids));
 	}
 }
