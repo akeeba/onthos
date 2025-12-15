@@ -35,12 +35,12 @@
 
       <para>Onthos is an advanced, powerful extensions introspection and
       management tool for Joomla!. It is designed for power users, site
-      maintainers, and extension developers. </para>
+      maintainers, and extension developers.</para>
 
       <para>You can see all first and third party extensions installed on your
       Joomla! site, identify and correct issues, uninstall any extension
       Joomla! fails to uninstall, and even remove leftover extension records
-      for extensions whose files are long gone. </para>
+      for extensions whose files are long gone.</para>
 
       <para>In short, it makes it easy to clean up the mess left behind after
       years of maintaining the same real world site.</para>
@@ -50,7 +50,7 @@
       <para>Onthos is <emphasis role="bold">NOT</emphasis> meant to fully
       replace Joomla's Extensions Manager. It is a specialty tool for
       professionals and power users who need to clean up their sites, or get
-      more detailed information about their installed extensions. </para>
+      more detailed information about their installed extensions.</para>
 
       <para>Joomla's Extensions Manager is a great but, by necessity,
       conservative tool. Its target audience is the average, not very
@@ -60,14 +60,14 @@
       extensions, if they so choose. This is all great, but the messiness of
       real world sites mean you eventually end up with half installed
       extensions, phantom extension records, broken update sites and so on and
-      so forth. </para>
+      so forth.</para>
 
-      <para>Onthos is designed to fix these problems. </para>
+      <para>Onthos is designed to fix these problems.</para>
 
       <para>It provides very detailed information about your installed
       extensions such as the extensions included in a package (even if some
       are not currently installed), the list of files and folders which make
-      up the extension, the extension's tables, and more. </para>
+      up the extension, the extension's tables, and more.</para>
 
       <para>Onthos is not content just listing extensions. It analyses them
       and figures out potential issues. Each issue is given an explanation, a
@@ -75,16 +75,16 @@
       the detected problem. Long gone are the days when you had to be a
       developer to understand what is going on with a “zombie” extension, or
       perform database surgery to fix your site. Onthos will handle that for
-      you from its user interface. </para>
+      you from its user interface.</para>
 
       <para>Onthos is your best friend if you want to uninstall an extension
       and Joomla won't let you; for example, when the extension is so old its
       uninstallation causes PHP errors. It has four levels of uninstallation
       going from Joomla's “uninstall in favorable conditions” to Onthos'
       Forced Uninstall which will uninstall that extension, with extreme
-      prejudice. </para>
+      prejudice.</para>
 
-      <bridgehead>With great power comes great responsibility </bridgehead>
+      <bridgehead>With great power comes great responsibility</bridgehead>
 
       <para>Onthos is very powerful, but with great power comes great
       responsibility. It is easy to go too far and break your site. We always
@@ -99,7 +99,7 @@
       <para>Kindly note that Onthos is strictly limited to Super Users. This
       is a check hardwired in the code. It doesn't matter what you choose in
       the Permissions tab of the Options page. This is not a bug, it's a
-      deliberate design choice. </para>
+      deliberate design choice.</para>
     </section>
 
     <section xml:id="about">
@@ -134,22 +134,22 @@
       <bridgehead>What's in a name</bridgehead>
 
       <para>Onthos is pronounced ON-thoss. The "th" sound is the same as in
-      "theory". The stress is on the first syllable. </para>
+      "theory". The stress is on the first syllable.</para>
 
       <para>This is an Ancient Greek word (ὄνθος) which means animal dung,
-      muck. </para>
+      muck.</para>
 
       <para>According to the legend, one of Hercules' feats was cleaning the
       dung from the stables of Augeas. The stables of Augeas were populated by
       immortal cattle which produced copious amounts of dung and had never
-      been cleaned. </para>
+      been cleaned.</para>
 
       <para>This component aims to clean the copious amounts of, well,
       <emphasis>dung</emphasis> accumulating on a site through a lifetime of
       updates, downgrades, and real world complications which are hard to
       imagine and even harder to reproduce in the clean lab environment used
       by Joomla! core maintainers when writing the extensions manager shipped
-      with Joomla! itself. A Herculean task, indeed. </para>
+      with Joomla! itself. A Herculean task, indeed.</para>
     </section>
   </chapter>
 
@@ -159,14 +159,14 @@
     <sect1 xml:id="actions">
       <title>Actions</title>
 
-      <para>Onthos displays six different actions for each extension. </para>
+      <para>Onthos displays six different actions for each extension.</para>
 
       <variablelist>
         <varlistentry>
-          <term>Enable </term>
+          <term>Enable</term>
 
           <listitem>
-            <para>Sets the extension's status to Published. </para>
+            <para>Sets the extension's status to Published.</para>
           </listitem>
         </varlistentry>
 
@@ -174,7 +174,7 @@
           <term>Disable</term>
 
           <listitem>
-            <para>Sets the extension's status to Unpublished. </para>
+            <para>Sets the extension's status to Unpublished.</para>
 
             <tip>
               <para>Unpublished extensions are not loaded by Joomla!; it's as
@@ -183,7 +183,7 @@
               pointing to that component no longer work. Any cross-links to
               that component from other components, modules, plugins, or
               templates will result in an error page stating “Component not
-              found”. </para>
+              found”.</para>
             </tip>
           </listitem>
         </varlistentry>
@@ -193,13 +193,13 @@
 
           <listitem>
             <para>Marks an extension as <link
-            linkend="protected-extensions">protected</link>. </para>
+            linkend="protected-extensions">protected</link>.</para>
 
             <tip>
               <para>Only core Joomla! extensions should be marked as
               Protected. Protected extensions cannot be uninstalled by
               Joomla's Extensions Manager. Onthos does have a feature to
-              unprotect and uninstall these extensions. </para>
+              unprotect and uninstall these extensions.</para>
             </tip>
           </listitem>
         </varlistentry>
@@ -217,7 +217,7 @@
               Uninstalling core extensions can cause stability or security
               issues to your site in the long term. If you want to prevent
               access to a core Joomla extension you should just Disable it
-              instead! </para>
+              instead!</para>
             </warning>
           </listitem>
         </varlistentry>
@@ -227,7 +227,7 @@
 
           <listitem>
             <para>Sets an extension to <link
-            linkend="locked-extensions">Locked</link>. </para>
+            linkend="locked-extensions">Locked</link>.</para>
 
             <warning>
               <para>Locked extensions cannot be enabled or disabled by
@@ -239,13 +239,13 @@
               party extensions to prevent your clients from messing with third
               party extensions critical to their site's operation, but you
               MUST make a note somewhere so future you doesn't get caught out
-              by this non-standard behaviour! </para>
+              by this non-standard behaviour!</para>
             </warning>
           </listitem>
         </varlistentry>
 
         <varlistentry>
-          <term>Unlock </term>
+          <term>Unlock</term>
 
           <listitem>
             <para>Sets an extension to <link
@@ -254,17 +254,17 @@
         </varlistentry>
 
         <varlistentry>
-          <term>Rebuild menus </term>
+          <term>Rebuild menus</term>
 
           <listitem>
-            <para>Only valid for components. </para>
+            <para>Only valid for components.</para>
 
-            <para>Rebuilds the component's administrator menu items. </para>
+            <para>Rebuilds the component's administrator menu items.</para>
 
             <para>This is useful if, for any reason, the installation or
             update of the component failed to install or update the
             administrator menu items for the component. We've seen that
-            happening randomly in a minority of updates. </para>
+            happening randomly in a minority of updates.</para>
 
             <para>It is also invaluable for developers. Typically, developers
             would have to create an installable package and install it on a
@@ -277,7 +277,7 @@
             of testing. With Onthos you only have to deploy your XML manifest
             into the component's admin folder, then use the Rebuild Menus
             feature on the component. We have found that this increases
-            productivity for this use case quite a bit. </para>
+            productivity for this use case quite a bit.</para>
           </listitem>
         </varlistentry>
       </variablelist>
@@ -286,11 +286,11 @@
 
       <para>This drop-down shows you the different <link
       linkend="uninstallation-options">uninstallation options</link>
-      available. </para>
+      available.</para>
 
       <para>It's marked as the “Danger Zone” because uninstalling an extension
       can be dangerous. At the very least, you have to be perfectly sure
-      you're uninstalling the right extension! </para>
+      you're uninstalling the right extension!</para>
     </sect1>
 
     <sect1 xml:id="uninstallation-options">
@@ -556,7 +556,7 @@
       <para>This is a core Joomla! extension which is both Disabled and
       Locked. As a result, you cannot re-enable it from the “Extensions:
       Manage” page. This always indicates that someone or something has messed
-      up the <database>#__extensions</database> table. </para>
+      up the <database>#__extensions</database> table.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -564,23 +564,23 @@
       be Disabled (therefore not running at all) and also <link
       linkend="locked-extensions">Locked</link> (therefore making it
       impossible for the user to enable it). That would be equivalent to
-      Joomla shipping “dead code” which can never run. </para>
+      Joomla shipping “dead code” which can never run.</para>
 
       <para>Core extensions which are meant to be Locked are only those which
       are necessary for the bare minimum operation of the site, therefore they
-      are both Enabled and Locked when Joomla is installed or updated. </para>
+      are both Enabled and Locked when Joomla is installed or updated.</para>
 
       <para>The only way this seemingly impossible situation can take place is
       if someone, or something, has messed up the
-      <database>#__extensions</database> table. </para>
+      <database>#__extensions</database> table.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
-      <para>Use Onthos to enable the extension despite its locked status.
-      </para>
+      <para>Use Onthos to enable the extension despite its locked
+      status.</para>
 
       <para>If you know for sure the user should be able to enable and disable
-      this core extension you should unprotect it instead. </para>
+      this core extension you should unprotect it instead.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -592,7 +592,7 @@
       linkend="protected-extensions">Protected</link> with Locked, therefore
       believing that the change they made by hand or in their extension is
       marking this extension as “core Joomla” (the old semantics of what a
-      Protected extension used to mean before Joomla! 3.10). </para>
+      Protected extension used to mean before Joomla! 3.10).</para>
 
       <para>Remember, the actual meaning of the
       <database>#__extensions</database> database table fields <emphasis>is
@@ -602,38 +602,37 @@
       protected were a single field. Those of us who have been writing
       software for Joomla since its early days still get confused with their
       semantics, which is exactly why we have documented them explicitly in
-      this documentation. </para>
+      this documentation.</para>
     </sect1>
 
     <sect1 xml:id="issue-db-errors">
       <title>Database Errors</title>
 
       <para>Joomla reports that there are errors in the database structure of
-      the extension. </para>
+      the extension.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>In most cases, these problems can cause functionality issues with
-      the extension, or even prevent the extension from running at all.
-      </para>
+      the extension, or even prevent the extension from running at all.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>Ask Joomla to fix the extension. Go to Joomla's System,
       Maintenance, Database page, select the extension, and click on Update
       Structure. Alternatively, click the button in Onthos' interface which
-      calls Joomla's Update Structure for the extension directly. </para>
+      calls Joomla's Update Structure for the extension directly.</para>
 
       <para>If the Update Structure fails to fix all the problems you can go
       to Joomla's System, Maintenance, Database page to see what the problem
       is. Alternatively, click the link in Onthos' interface to be taken
-      directly to that page, with only the extension in question being shown.
-      </para>
+      directly to that page, with only the extension in question being
+      shown.</para>
 
       <bridgehead>Notes</bridgehead>
 
-      <para>Not all database errors reported by Joomla are real, or important.
-      </para>
+      <para>Not all database errors reported by Joomla are real, or
+      important.</para>
 
       <para>Joomla tries to parse the update SQL files of the extension to
       deduce what the database table structure should look like. Because of
@@ -641,19 +640,19 @@
       in SQL, Joomla might not be able to make a correct deduction. Moreover,
       the database itself may decline providing the information Joomla needs
       to deduce whether the current database structure is correct. If trying
-      to fix an issue never seems to work, that's probably the case. </para>
+      to fix an issue never seems to work, that's probably the case.</para>
 
       <para>Furthermore, the errors Joomla reports may vary in importance from
       mere notices (e.g. the collation of a column is off), to something major
       (an entire table is missing). Keep that in mind when you see this issue;
-      it might not be as severe as it looks. </para>
+      it might not be as severe as it looks.</para>
 
       <para>Finally, keep in mind that Joomla can neither test whether the
       database tables are broken / crashed, nor fix them if they are. If you
       need this kind of functionality we strongly recommend using our <link
       xlink:href="https://www.akeeba.com/products/admin-tools.html"
-      xmlns:xlink="http://www.w3.org/1999/xlink">Admin Tools</link> extension.
-      </para>
+      xmlns:xlink="http://www.w3.org/1999/xlink">Admin Tools</link>
+      extension.</para>
     </sect1>
 
     <sect1 xml:id="issue-disabled-update-site">
@@ -662,18 +661,18 @@
       <para>There are update sites for this extension, but they are disabled.
       You are not receiving updates for this extension. This can also cause
       this extension to appear as “incompatible” <link
-      linkend="joomla-update-and-extensions">when updating Joomla!</link>.
-      </para>
+      linkend="joomla-update-and-extensions">when updating
+      Joomla!</link>.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>Extensions with no active update sites cannot be updated. If there
       is a functional or security issue it will nto be fixed, with everything
-      that entails for the functionality and security of your site. </para>
+      that entails for the functionality and security of your site.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
-      <para>Let Onthos enable the disabled update site. </para>
+      <para>Let Onthos enable the disabled update site.</para>
 
       <para>If the update site gets disabled again automatically after
       checking for updates the problem may be that the update site URL is no
@@ -683,14 +682,14 @@
       with the URL of the disabled update site. We have seen a lot of cases
       where a misconfigured transparent proxy for outgoing requests on the
       host's server has been consistently causing update sites from different
-      (but not all!) extensions to become disabled. </para>
+      (but not all!) extensions to become disabled.</para>
     </sect1>
 
     <sect1 xml:id="issue-discovered">
       <title>Discovered</title>
 
       <para>The extension's files are present on your site, but this is not
-      enough for an extension to be installed. </para>
+      enough for an extension to be installed.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -721,12 +720,12 @@
 
       <bridgehead>Notes</bridgehead>
 
-      <para>You should avoid using Discover to install extensions. </para>
+      <para>You should avoid using Discover to install extensions.</para>
 
       <para>The Discover method dates back to the ‘olden days’ of Joomla where
       two things were common: single extensions, and badly configured servers.
       We're talking about the early years, before 2011, back in the Joomla!
-      1.0 and 1.5 times. </para>
+      1.0 and 1.5 times.</para>
 
       <para>It was common to have software for Joomla! which consisted of a
       single extension, e.g. just one component, or just one plugin. These
@@ -734,7 +733,7 @@
       extensions, e.g. a component, and several plugins and modules. The
       Discover page can only install single extensions. This can cause
       problems; for an example see <link
-      linkend="issue-orphaned">Orphaned</link>. </para>
+      linkend="issue-orphaned">Orphaned</link>.</para>
 
       <para>Further to that, the necessity for the Discover page was down to
       badly configured servers which did not allow PHP to write to files on
@@ -747,8 +746,8 @@
       upload extension files manually over FTP to work around these
       restrictions. Therefore, in most cases, you can simply use Joomla's
       extensions installer pages to install extensions without having to
-      upload files manually, making the Discover method a thing of the past.
-      </para>
+      upload files manually, making the Discover method a thing of the
+      past.</para>
 
       <para>As a result, the majority of Discovered extensions nowadays tend
       to be leftovers, therefore extensions with this issue should be treated
@@ -756,7 +755,7 @@
       install the package you suspect contains it twice in a row, without
       uninstalling it before or in between. If the extension continues to
       appear as Discovered chances are it's no longer needed, therefore its
-      files can be removed. </para>
+      files can be removed.</para>
     </sect1>
 
     <sect1 xml:id="issue-leftover">
@@ -764,17 +763,17 @@
 
       <para>This is an extension which appears in the
       <database>#__extensions</database> database table, but its main
-      executable files / directories are no longer present on your site.
-      </para>
+      executable files / directories are no longer present on your
+      site.</para>
 
       <para>Because critical files / directories are missing, Joomla! cannot
       uninstall this extension, therefore it cannot remove the database
-      record. </para>
+      record.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>This is a non-functional extension. It's missing the code files
-      which would make it work. </para>
+      which would make it work.</para>
 
       <para>If it no longer receives updates, you will see this extension
       appearing as incompatible –potentially misleading you away from
@@ -786,14 +785,14 @@
       is a problem, just the fact that you have a leftover record confusing
       you in the list of extensions is reason enough for most people to
       address this issue – that was the impetus to making Onthos in the first
-      place. </para>
+      place.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
-      <para>Uninstall the errant record. </para>
+      <para>Uninstall the errant record.</para>
 
       <para>You can only do so using Onthos' Forced Uninstall feature. Joomla!
-      will be unable to remove the extension record by itself. </para>
+      will be unable to remove the extension record by itself.</para>
     </sect1>
 
     <sect1 xml:id="issue-missing-db-table">
@@ -801,7 +800,7 @@
 
       <para>Some of the tables which are supposed to be created by the
       extension are not present in your database. The extension is very likely
-      broken. </para>
+      broken.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -813,30 +812,30 @@
       <bridgehead>Suggested fix</bridgehead>
 
       <para>First, try using Joomla's Database Fix page which should address
-      this issue. </para>
+      this issue.</para>
 
       <para>If this is not possible, you may have to consult the developer of
       the extension for the best way to uninstall and reinstall the extension
-      without losing data. </para>
+      without losing data.</para>
 
       <bridgehead>Notes</bridgehead>
 
       <para>Onthos determines the database tables belonging to the extension
       by analysing the installation and update SQL files it ships with. There
-      are some caveats with that: </para>
+      are some caveats with that:</para>
 
       <orderedlist>
         <listitem>
           <para>It only works if the extension is using Joomla's built-in
           database schema handling code, with the appropriate
           <code>&lt;install&gt;</code> and <code>&lt;update&gt;</code> tags in
-          the XML manifest. </para>
+          the XML manifest.</para>
         </listitem>
 
         <listitem>
           <para>Only MySQL / MariaDB and PostgreSQL variants of SQL are
           supported. These are the only database servers supported by Joomla!
-          4 and 5, so that should be sufficient. </para>
+          4 and 5, so that should be sufficient.</para>
         </listitem>
 
         <listitem>
@@ -845,7 +844,7 @@
           uses a far better suited lexer / parser to analyze the files instead
           of Joomla's naive, inefficient, and sometimes problematic Regular
           Expressions). If the extension is using some exotic MySQL features
-          to create tables the detection will fail. </para>
+          to create tables the detection will fail.</para>
         </listitem>
 
         <listitem>
@@ -855,7 +854,7 @@
           information, making this problem appear even though the tables
           really do exist. If this happens to you, you will have to give the
           SELECT permission to your database user – which should be the case
-          for Joomla to even work. If unsure, ask your host. </para>
+          for Joomla to even work. If unsure, ask your host.</para>
         </listitem>
       </orderedlist>
     </sect1>
@@ -866,7 +865,7 @@
       <para>The extension's XML manifest indicates it installs a certain
       number of language INI files, but one or more of them are missing. This
       issue can only be resolved by reinstalling the extension (note that you
-      may have to install a different Package extension). </para>
+      may have to install a different Package extension).</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -874,12 +873,12 @@
       <code>COM_EXAMPLE_LBL_HELLO</code>) to human-readable text in the user's
       preferred language (e.g. “Hello, world!”). If the language files are
       missing you may see the raw language keys, or text in the “wrong”
-      language. </para>
+      language.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>Reinstall the extension, <emphasis>without uninstalling it
-      before</emphasis>, to replace the missing language files. </para>
+      before</emphasis>, to replace the missing language files.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -890,45 +889,45 @@
       the extension as “Missing Language Files”. This is the correct and
       expected result. Installing the extension again <emphasis>without
       uninstalling it before</emphasis> will install the missing language
-      files. </para>
+      files.</para>
     </sect1>
 
     <sect1 xml:id="issue-missing-media-files">
-      <title>Missing Media Files </title>
+      <title>Missing Media Files</title>
 
       <para>The extension lists some files that need to be placed under its
       <filename>media</filename> folder subdirectory, but some or all of these
-      files are missing. </para>
+      files are missing.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>The extension's <filename>media</filename> subdirectory usually
       contains the extension's CSS stylesheets and JavaScript files. Without
       these files the extension will not display correctly in a browser, nor
-      will it function properly – or at all. </para>
+      will it function properly – or at all.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>You will need to reinstall the extension to make sure the missing
-      files are installed back into your site. </para>
+      files are installed back into your site.</para>
 
       <para>It is recommended that you install the package which contains the
       extension <emphasis>twice</emphasis> in a row, <emphasis>without
-      uninstalling it before or in between</emphasis>. </para>
+      uninstalling it before or in between</emphasis>.</para>
     </sect1>
 
     <sect1 xml:id="issue-missing-package-children">
-      <title>Missing Package Children </title>
+      <title>Missing Package Children</title>
 
       <para>This is a package extension. Some of the extensions it contains
-      are not installed on your site. </para>
+      are not installed on your site.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>Package extensions are a special extension type. They contain no
       code. Instead, they contain a packing list of other extensions
       (components, modules, plugins, templates, libraries, files) to install
-      on your site. </para>
+      on your site.</para>
 
       <note>
         <para>If you are not a very experienced Joomla! user you are most
@@ -947,20 +946,20 @@
       </note>
 
       <para>These extensions are meant to work in tandem. If one or more of
-      these extensions is missing the package may not work at all. </para>
+      these extensions is missing the package may not work at all.</para>
 
       <para>Moreover, future updates may fail because the developer (not
       incorretly!) assumes that if you are updating their software, their
-      software must be already <emphasis>fully</emphasis> installed. </para>
+      software must be already <emphasis>fully</emphasis> installed.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>You will need to reinstall the package extension to make sure the
-      missing extensions are installed back into your site. </para>
+      missing extensions are installed back into your site.</para>
 
       <para>It is recommended that you install the package which contains the
       extension <emphasis>twice</emphasis> in a row, <emphasis>without
-      uninstalling it before or in between</emphasis>. </para>
+      uninstalling it before or in between</emphasis>.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -968,16 +967,16 @@
       belonging to a package instead of simply disabling it, or by deleting /
       renaming the folder of an extension belonging to the package (a very bad
       practice that used to be recommended in the past for temporarily
-      disabling plugins and modules preventing access to your site). </para>
+      disabling plugins and modules preventing access to your site).</para>
     </sect1>
 
     <sect1 xml:id="issue-no-installation-script">
-      <title>No Installation Script </title>
+      <title>No Installation Script</title>
 
       <para>The extension's XML manifest declares an installation script, but
       the script file is no longer present on your site. This could cause
       fairly minor problems when uninstalling the extension, e.g. leaving
-      leftover database entries or installed extensions. </para>
+      leftover database entries or installed extensions.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -985,69 +984,69 @@
       are installed, updated or uninstalled. For example, they may have to
       remove obsolete code files on update, install content types on
       installation (and remove them on uninstallation), set licensing
-      information to the update site database record etc. </para>
+      information to the update site database record etc.</para>
 
       <para>This is all done using an “installation script” which is a PHP
       file declaring “hook” methods which get called depending on the
       installation action (regular installation, discover &amp; install,
       update, uninstallation). The existence of this file is declared in the
-      extension's XML manifest file. </para>
+      extension's XML manifest file.</para>
 
       <para>This issue is shown when the XML manifest shows that an
       installation script is supposed to exist for this extension but none can
       be found on your site. This may cause update or uninstallation issues
       which can range from mildly annoying (files or database tables left
-      behind after uninstallation) to major (update or uninstallation fails).
-      </para>
+      behind after uninstallation) to major (update or uninstallation
+      fails).</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>You will need to reinstall the extension to make sure the missing
-      files are installed back into your site. </para>
+      files are installed back into your site.</para>
 
       <para>It is recommended that you install the package which contains the
       extension <emphasis>twice</emphasis> in a row, <emphasis>without
-      uninstalling it before or in between</emphasis>. </para>
+      uninstalling it before or in between</emphasis>.</para>
     </sect1>
 
     <sect1 xml:id="issue-no-xml-manifest">
-      <title>No XML Manifest </title>
+      <title>No XML Manifest</title>
 
       <para>The extension's XML manifest file is missing. Joomla! cannot
-      uninstall this extension cleanly. </para>
+      uninstall this extension cleanly.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>Joomla! does not “magically” know which files, folders, and
       database tables an extension consists of. While there are a few items
       which are mandatory, the rest are optional. Some of these items may not
-      even have a standardised name. </para>
+      even have a standardised name.</para>
 
       <para>For this reason, all Joomla! extensions have a <link
       xlink:href="https://manual.joomla.org/docs/building-extensions/install-update/installation/manifest/"
       xmlns:xlink="http://www.w3.org/1999/xlink">manifest</link> file in the
       form of an XML file – that's why it's commonly called the “XML Manifest”
-      of the extension. </para>
+      of the extension.</para>
 
       <para>Joomla needs this manifest file to install, update, or uninstall
-      the extension. If this file is missing, Joomla won't know what to do.
-      </para>
+      the extension. If this file is missing, Joomla won't know what to
+      do.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>You will need to reinstall the extension to make sure the missing
-      files are installed back into your site. </para>
+      files are installed back into your site.</para>
 
       <para>It is recommended that you install the package which contains the
       extension <emphasis>twice</emphasis> in a row, <emphasis>without
-      uninstalling it before or in between</emphasis>. </para>
+      uninstalling it before or in between</emphasis>.</para>
     </sect1>
 
     <sect1 xml:id="issue-orphaned">
       <title>Orphaned</title>
 
       <para>An extension was found which is neither marked as belonging to a
-      package, nor does it have an update site. </para>
+      package, nor does it have an update site.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -1057,18 +1056,18 @@
       that, Joomla checks the update information provided by the extension's
       update site, part of which is compatibility with specific Joomla and
       database versions. If this information is missing Joomla is unsure about
-      the extension's compatibility and will tell you so. </para>
+      the extension's compatibility and will tell you so.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>Onthos will propose one or more of the following solutions,
-      depending on furhter information detected about the extension. </para>
+      depending on furhter information detected about the extension.</para>
 
       <para><emphasis role="bold">Adopt</emphasis>. If a package is installed
       on the site which claims that this extension belongs to it Onthos lets
       you have the package “adopt” the extension. That is to say, the
-      extension's parent package ID will be set to the package's extension ID.
-      </para>
+      extension's parent package ID will be set to the package's extension
+      ID.</para>
 
       <para><emphasis role="bold">Uninstall</emphasis>. You should only do
       that if you suspect this is a leftover extension, e.g. an extension that
@@ -1078,31 +1077,31 @@
       includes them in its manifest. In fact, extension developers have to
       write custom code to uninstall obsolete extensions – something which may
       or may not work out there in the messy real world of mass distributed
-      software. </para>
+      software.</para>
 
       <para><emphasis role="bold">Rebuild update sites</emphasis>. If Onthos
       detects that the XML manifest of the extension declares an update site
       but the update site is not present in Joomla's database it will propose
       having Joomla! rebuild the update sites. This tells Joomla to go through
       the manifests of all installed extensions and install any missing update
-      sites into Joomla's database. </para>
+      sites into Joomla's database.</para>
 
       <para><emphasis role="bold">Reinstall</emphasis>. Reinstall the package
       extension will make sure any orphaned extensions belonging to the
       package will be reassigned to the package. It is recommended that you
       install the package which contains the extension
       <emphasis>twice</emphasis> in a row, <emphasis>without uninstalling it
-      before or in between</emphasis>. </para>
+      before or in between</emphasis>.</para>
 
       <bridgehead>Notes</bridgehead>
 
       <para>Extensions fulfilling these criteria are called “orphans” because
       they neither have a “parent” package extension, nor do they have an
       update site (which would make them emancipated, grown-up extensions, I
-      guess?). </para>
+      guess?).</para>
 
       <para>There are several reasons why you may end up with an orphaned
-      extension: </para>
+      extension:</para>
 
       <orderedlist>
         <listitem>
@@ -1111,19 +1110,19 @@
           update site. This is the least problematic reason for this issue, as
           you already know it's a bespoke extension and have hopefully taken
           the necessary steps to make it compatible with a future version of
-          Joomla before upgrading the site to said version. </para>
+          Joomla before upgrading the site to said version.</para>
         </listitem>
 
         <listitem>
           <para>The extension is no longer included in the package. As
-          explained above discussing the Uninstall option. </para>
+          explained above discussing the Uninstall option.</para>
         </listitem>
 
         <listitem>
           <para>Someone messed with the database. Someone –or a third party
           extension– may have edited the <database>#__extensions</database>
           table directly, unsetting the parent package extension ID of this
-          extension. </para>
+          extension.</para>
         </listitem>
 
         <listitem>
@@ -1142,8 +1141,8 @@
           Safari, click on Safari, Settings in the menu bar, click on General
           and uncheck ‘Open “safe” files after downloading’. Re-download the
           extension's package file. Now you have an installable package ZIP
-          file which you need to install twice in a row as explained above.
-          </para>
+          file which you need to install twice in a row as explained
+          above.</para>
         </listitem>
 
         <listitem>
@@ -1157,7 +1156,7 @@
           If you still see this kind of extension packaging please report it
           to its developer as a priority 1 bug: it ends up giving you
           misleading information when updating your site to a newer Joomla
-          version, and you can't do anything about it. </para>
+          version, and you can't do anything about it.</para>
         </listitem>
 
         <listitem>
@@ -1170,38 +1169,38 @@
           been necessary during the first betas of Joomla! 1.6, these issues
           have been fixed in Joomla! since 2011. There's no reason to break
           Joomla updates by abusing the package extension type like this
-          anymore. </para>
+          anymore.</para>
         </listitem>
       </orderedlist>
     </sect1>
 
     <sect1 xml:id="issue-partially-installed">
-      <title>Partially Installed </title>
+      <title>Partially Installed</title>
 
       <para>One or more of the files and/or directories of the extension, as
-      declared in its XML manifest, are missing. </para>
+      declared in its XML manifest, are missing.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>If some files needed by the extension are missing, the extension
       will malfunction, or may not work at all. In extreme cases it may cause
-      complete inability to access your site. </para>
+      complete inability to access your site.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>You will need to reinstall the extension to make sure the missing
-      files are installed back into your site. </para>
+      files are installed back into your site.</para>
 
       <para>It is recommended that you install the package which contains the
       extension <emphasis>twice</emphasis> in a row, <emphasis>without
-      uninstalling it before or in between</emphasis>. </para>
+      uninstalling it before or in between</emphasis>.</para>
 
       <bridgehead>Notes</bridgehead>
 
       <para>Whether the extension is <emphasis>actually</emphasis> partially
       installed greatly depends on the accuracy of the XML manifest. It is
       possible that someone or something edited the XML manifest in a way that
-      made it no longer accurate. </para>
+      made it no longer accurate.</para>
 
       <para>As to how you could truly end with a partially installed
       extension, the simple explanation is that someone or something deleted
@@ -1217,7 +1216,7 @@
       bidding without causing any visible damage which would lead to discovery
       of their malicious additions to your site. In short: if you think the
       extension is broken because you were hacked, it is extremely unlikely
-      you are right. </para>
+      you are right.</para>
     </sect1>
 
     <sect1 xml:id="issue-3pd-locked">
@@ -1226,7 +1225,7 @@
       <para>This third-party developer extension is locked, preventing it from
       being disabled or enabled. This is usually reserved for core extensions
       which must always be enabled, e.g. the user manager
-      (<code>com_users</code>). </para>
+      (<code>com_users</code>).</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -1235,23 +1234,23 @@
       legitimate reasons for third party extensions to do that (e.g. installer
       plugins which would prevent the extension from being updated when
       disabled, or security extensions requiring their system plugins to be
-      always enabled to provide protection to your site), it is very uncommon.
-      </para>
+      always enabled to provide protection to your site), it is very
+      uncommon.</para>
 
-      <para>There are two problems with a locked extension. </para>
+      <para>There are two problems with a locked extension.</para>
 
       <para>When the extension is disabled you cannot enable it. This is a
       problem with modules and components which will display nothing or an
-      error respectively when they are disabled. </para>
+      error respectively when they are disabled.</para>
 
       <para>When the extension is enabled you cannot enable it. This becomes
       problematic if you have a third party plugin which you suspect somehow
       breaks your site. You cannot even check whether disabling the plugin
-      would fix your issue, thus proving your suspicions. </para>
+      would fix your issue, thus proving your suspicions.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
-      <para>Onthos lets you Unlock the extension. </para>
+      <para>Onthos lets you Unlock the extension.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -1265,22 +1264,22 @@
 
       <para>This third party extension is <link
       linkend="protected-extensions">Protected</link>, meaning it cannot be
-      uninstalled. This is highly unusual, and most likely a mistake. </para>
+      uninstalled. This is highly unusual, and most likely a mistake.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>Protected extensions cannot be uninstalled. This is an attributed
       normally reserved for core Joomla extensions which must never be removed
-      from your site, such as the user manager (<code>com_users</code>).
-      </para>
+      from your site, such as the user manager
+      (<code>com_users</code>).</para>
 
       <para>A third party extension which can never be uninstalled is, by
       definition, a mistake. Third party extensions must always be possible to
-      install, update, and uninstall. </para>
+      install, update, and uninstall.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
-      <para>Onthos lets you unprotect the extension. </para>
+      <para>Onthos lets you unprotect the extension.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -1297,7 +1296,7 @@
       <para>A package claims to have installed this third-party extension, but
       the database does not have that information. These extensions will
       always appear as “Incompatible” whenever you try to update Joomla! to a
-      new version. </para>
+      new version.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
@@ -1306,18 +1305,18 @@
       missing the parent package ID completely the extension lists the wrong
       package ID as its parent. Meanwhile, Onthos has determined that a
       different package knows about this extension, but it's not set as its
-      parent. </para>
+      parent.</para>
 
       <para>Since the package ID mentioned as the extension's parent does not
       know about this extension, when you try to upgrade Joomla to a new minor
-      or major version this extension will appear as “Incompatible”. </para>
+      or major version this extension will appear as “Incompatible”.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>Onthos lets the package on your site which claims that this
       extension belongs to it “adopt” the extension. That is to say, the
       extension's parent package ID will be set to the (correct) package's
-      extension ID. </para>
+      extension ID.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -1330,7 +1329,7 @@
       with a live site. We recommend using Akeeba Backup to take a full backup
       of a development site and restore it on the live site, using Kickstart's
       option to delete all existing files and folders before extracting the
-      backup archive to ensure a clean transfer. </para>
+      backup archive to ensure a clean transfer.</para>
     </sect1>
 
     <sect1 xml:id="issue-wrong-update-site">
@@ -1340,24 +1339,24 @@
       site advertised in the extension's XML Manifest. You might not be
       receiving updates for this extension, or only seeing updates to its
       older versions. This can also cause this extension to appear as
-      “incompatible” when updating Joomla!. </para>
+      “incompatible” when updating Joomla!.</para>
 
       <bridgehead>Why is it a problem?</bridgehead>
 
       <para>The extension's XML manifest contains the definitions of the
       update site(s) known to this extension. However, Joomla's database (the
       <database>#__update_sites</database> table) shows a completely different
-      update site URL for this extension. </para>
+      update site URL for this extension.</para>
 
       <para>This may result in inability to update the extension, or the
       extension showing as “Incompatible” when updating Joomla to a new minor
-      or major version. </para>
+      or major version.</para>
 
       <bridgehead>Suggested fix</bridgehead>
 
       <para>Onthos lets you ask Joomla! to rebuild the updates sites. This
       tells Joomla to go through the manifests of all installed extensions and
-      install any missing update sites into Joomla's database. </para>
+      install any missing update sites into Joomla's database.</para>
 
       <bridgehead>Notes</bridgehead>
 
@@ -1365,14 +1364,13 @@
       When you are updating an extension and its new version defines an update
       site different to the one from its previous version, you'd reasonably
       expect Joomla! to change the update site to the new definition. Oh, my
-      sweet summer child… </para>
+      sweet summer child…</para>
 
       <para>Joomla will try to create a <emphasis>new</emphasis> update site
       with the new update site information, without touching the old update
       site. Sometimes, however, it will fail to do that and just keep the old
       update site. Both behaviours are nonsensical which leads to this problem
-      cropping up a lot despite developers' attempts to work around it.
-      </para>
+      cropping up a lot despite developers' attempts to work around it.</para>
     </sect1>
   </chapter>
 
@@ -1383,7 +1381,7 @@
       <title>Extension Types</title>
 
       <para>There are seven extension types in Joomla!, each one with
-      different uses and purpose. </para>
+      different uses and purpose.</para>
 
       <section xml:id="extension-types-com">
         <title>Components</title>
@@ -1961,30 +1959,30 @@
       <title>Protected extensions</title>
 
       <para>All extensions in Joomla! have a record in
-      <database>#__extensions</database>. </para>
+      <database>#__extensions</database>.</para>
 
       <para>One of the man fields on that table is
-      <database>protected</database>. </para>
+      <database>protected</database>.</para>
 
-      <bridgehead>Back in the day </bridgehead>
+      <bridgehead>Back in the day</bridgehead>
 
       <para>Originally, the <database>protected</database> field was meant to
       designate core Joomla! extensions. When the field was 1 the extension
       was core Joomla! and not to be touched; the extensions manager would
       refuse to uninstall, update, enable, or disable it. When the field was 0
       it was a third party extension and you could do whatever you please
-      (other protections notwithstanding). </para>
+      (other protections notwithstanding).</para>
 
-      <bridgehead>How it works now </bridgehead>
+      <bridgehead>How it works now</bridgehead>
 
       <para>Since Joomla! 3.10 the semantics of the protected extension have
-      changed somewhat. </para>
+      changed somewhat.</para>
 
       <para>A Protected (<database>protected</database> = 1) extension cannot
-      be uninstalled or updated. </para>
+      be uninstalled or updated.</para>
 
-      <para>An Unprotected (<database>protected</database> = 1) extension can
-      be uninstalled or updated. </para>
+      <para>An Unprotected (<database>protected</database> = 0) extension can
+      be uninstalled or updated.</para>
 
       <para>Joomla determines if an extension is core or not by comparing the
       extension's defining properties (the values of the
@@ -1993,17 +1991,17 @@
       against a hardcoded array in its code. If you are a developer, look at
       the
       <methodname>\Joomla\CMS\Extension\ExtensionHelper::checkIfCoreExtension()</methodname>
-      method for further details. </para>
+      method for further details.</para>
 
       <para><emphasis role="bold">That said, only core Joomla! extensions
       should be Protected</emphasis>. Third party extensions do need to be
       uninstalled and updated, therefore they must have
-      <database>protected</database> = 0. </para>
+      <database>protected</database> = 0.</para>
 
-      <bridgehead>Obsolete core extensions are now a thing… </bridgehead>
+      <bridgehead>Obsolete core extensions are now a thing…</bridgehead>
 
       <para>The situation is complicated somewhat by the fact that Joomla!
-      occasionaly drops some core extensions. </para>
+      occasionaly drops some core extensions.</para>
 
       <para>For example, Joomla! no longer provide a CAPTCHA extension. For
       example, if you had upgraded from Joomla! 4 to 5 your Joomla! 5 site
@@ -2031,42 +2029,42 @@
       <para>When <database>locked</database> = 0 (the default) the extension
       is Unlocked, and you are allowed to enable and disable the extension as
       you see fit. A disabled extension will not execute and will not appear
-      in Joomla in places other than the extensions manager. </para>
+      in Joomla in places other than the extensions manager.</para>
 
       <para>When <database>locked</database> = 1 the extension is Locked, and
       you are NOT allowed to enable or disable the extension. If it's enabled,
-      it stays enabled. If it's disabled, it stays disabled. </para>
+      it stays enabled. If it's disabled, it stays disabled.</para>
 
-      <bridgehead>Why does it exist? </bridgehead>
+      <bridgehead>Why does it exist?</bridgehead>
 
       <para>There are some core Joomla! extensions which must never be
       disabled, such as Users, or Categories. If you were able to disable
       these extensions you might break your site. If you could disable the
       Installer extension (extensions manager) you would never be able to
       re-enable it again! This is why locked exists; to prevent you from
-      disabling extensions in a way that would brick your site. </para>
+      disabling extensions in a way that would brick your site.</para>
 
       <para>For this reason, only <emphasis>some</emphasis> core Joomla!
       extensions should be Locked. Third party extensions should never be
-      Locked. </para>
+      Locked.</para>
 
-      <bridgehead>Fun with Locked extensions </bridgehead>
+      <bridgehead>Fun with Locked extensions</bridgehead>
 
       <para>It is possible that someone messes up –due to a very unfortunate
       upgrade path, using third party extensions, or editing the database
       directly– and ends up in a situation with a disabled and Locked
-      extension. Therefore, they can never re-enable that extension. </para>
+      extension. Therefore, they can never re-enable that extension.</para>
 
       <para>If it's a third party extension you'd have to uninstall and
-      reinstall it. If it's a core extension you'd be stuck forever. </para>
+      reinstall it. If it's a core extension you'd be stuck forever.</para>
 
       <para>Unless you use Onthos, of course! Onthos will allow you to enable
       and disable extensions regardless of whether they are Locked or
-      Unlocked. </para>
+      Unlocked.</para>
 
       <para>But be careful! You <emphasis>can</emphasis> disable and lock any
       extension, including Onthos itself, putting you into an impossible
-      position. </para>
+      position.</para>
     </section>
 
     <section xml:id="how-packages-work">
@@ -2075,11 +2073,11 @@
       <para>Package extensions are a special extension type. They contain no
       code. Instead, they contain a packing list of other extensions
       (components, modules, plugins, templates, libraries, files) to install
-      on your site. </para>
+      on your site.</para>
 
       <para>When you open a package file's XML manifest you will see a number
       of lines like these (the following example is from Akeeba Backup
-      Professional 10.0): </para>
+      Professional 10.0):</para>
 
       <programlisting>&lt;files&gt;
     &lt;file type="component" id="com_akeebabackup"&gt;com_akeebabackup-pro.zip&lt;/file&gt;
@@ -2099,8 +2097,8 @@
 
       <para>This is the list of extensions to be installed. The files
       mentioned in those lines (the .zip files in our example) are included in
-      the package archive. The XML manifest lines tell Joomla to install them.
-      </para>
+      the package archive. The XML manifest lines tell Joomla to install
+      them.</para>
 
       <para>This is similar to, <emphasis>but not exactly the same</emphasis>,
       as installing each of these files yourself. The big difference is
@@ -2109,10 +2107,10 @@
       the <database>package_id</database> of each installed extension to this
       package extension record's <database>extension_id</database>. This
       creates a parent-child relationship between the package and each of its
-      installed extensions. </para>
+      installed extensions.</para>
 
-      <para>The parent-child relationship is very important for two things.
-      </para>
+      <para>The parent-child relationship is very important for two
+      things.</para>
 
       <para><emphasis role="bold">Extension updates</emphasis>. Instead of
       each extension having its own update site and being updated
@@ -2123,7 +2121,7 @@
       cause your site to break. That's the main reason package extensions were
       introduced in Joomla! 1.6 back in 2011; it was the point in time when
       non-trivial extensions with inter-dependent components, plugins, modules
-      etc were becoming the norm. </para>
+      etc were becoming the norm.</para>
 
       <para><emphasis role="bold">Joomla updates</emphasis>. Whenever you are
       updating Joomla to a new minor (e.g. 5.0 to 5.1) or major (e.g. 5.x to
@@ -2135,28 +2133,28 @@
       all of its child extensions. This saves a lot of time, but will also
       cause a lot of false “Incompatible” extension warnings if the
       parent-child relationship between a package and its installed extensions
-      is broken. </para>
+      is broken.</para>
 
       <para><emphasis role="bold">THEREFORE, YOU MUST ALWAYS INSTALL THE
       PACKAGE EXTENSION'S ZIP FILE ITSELF. DO NOT EXTRACT IT. DO NOT INSTALL
       THE INCLUDED EXTENSIONS SEPARATELY. IT WILL CAUSE EXTENSION AND JOOMLA
       UPDATE ISSUES. </emphasis></para>
 
-      <bridgehead>If you are using Safari on a Mac </bridgehead>
+      <bridgehead>If you are using Safari on a Mac</bridgehead>
 
       <para>Safari comes with a very unfortunate default configuration: it
       will always try to open “safe” files upon download. This includes .zip
       files which are opened with Archive Utility, which extracts them in a
       subdirectory of your Downloads directory and deletes the original ZIP
-      file. </para>
+      file.</para>
 
       <para>This has mislead many a Mac user to install a package's included
       extensions separately, without installing the package. As noted above,
-      this causes all sorts of update issues. </para>
+      this causes all sorts of update issues.</para>
 
       <para>If you are a Mac user using Safari as your main browser go to
       Safari, Settings in the menu bar, click on General and uncheck ‘Open
-      “safe” files after downloading’. </para>
+      “safe” files after downloading’.</para>
 
       <note>
         <para>This is not a dig at Mac users; we had been using macOS.
@@ -2169,7 +2167,7 @@
         alongside the fact that modern sites can force an automatic download
         upon visiting a page we can conclude there is no such thing as a
         “safe” file which should be opened by default. Darn it, Apple, do
-        better! Y'all know better than this. </para>
+        better! Y'all know better than this.</para>
       </note>
     </section>
 
@@ -2179,12 +2177,12 @@
       <para>As you know, the Joomla! Update component handles updating the
       Joomla core CMS files. But did you know that your extensions can have an
       impact on how you experience it, and whether the information it provides
-      is correct? </para>
+      is correct?</para>
 
       <para>Every time you update Joomla between two major versions (e.g. 4.x
       to 5.x), or two minor versions (e.g. 5.0 to 5.1) it attempts to perform
       an extensions compatibility check. You may be surprised to see a lot of
-      extensions seemingly fail that check and wonder what's going on. </para>
+      extensions seemingly fail that check and wonder what's going on.</para>
 
       <para><emphasis role="bold">The short story is, Joomla! is lying to you.
       </emphasis></para>
@@ -2196,27 +2194,27 @@
       on both clean and updated installations of Joomla, across different web
       servers and database servers and so on and so forth. This is between
       impractical and impossible to automate, let alone do it for all of your
-      extensions before you update Joomla. </para>
+      extensions before you update Joomla.</para>
 
       <para>As a result, Joomla Update relies on a different set of
-      assumptions to perform a kinda-sorta-but-not-really compatibility check:
-      </para>
+      assumptions to perform a kinda-sorta-but-not-really compatibility
+      check:</para>
 
       <itemizedlist>
         <listitem>
           <para>Every extension must have an update site, or belong to a
-          package which has an update site. </para>
+          package which has an update site.</para>
         </listitem>
 
         <listitem>
           <para>Every update site must have entries for the currently
           installed version of the extension, and any available future
-          versions. </para>
+          versions.</para>
         </listitem>
 
         <listitem>
           <para>Every extension version in the update site must state its
-          supported Joomla versions. </para>
+          supported Joomla versions.</para>
         </listitem>
 
         <listitem>
@@ -2229,11 +2227,11 @@
       </itemizedlist>
 
       <para>As you understand from this set of assumptions, this Pre-update
-      Check has a lot of limitations. </para>
+      Check has a lot of limitations.</para>
 
       <para><emphasis role="bold">You must update extensions before trying to
       update Joomla</emphasis>. Otherwise, it's not guaranteed that your
-      currently installed version will be listed in the update site. </para>
+      currently installed version will be listed in the update site.</para>
 
       <para><emphasis role="bold">The check only works if the extension uses
       the same update site for your current, and your intended updated version
@@ -2241,7 +2239,7 @@
       extension MUST use the same update site for both of its Joomla! 3 and
       Joomla! 4 versions (which might be completely different and incompatible
       piece of code!), and list both versions of the software in it. This is
-      not always practical, leading to a false incompatibility notice. </para>
+      not always practical, leading to a false incompatibility notice.</para>
 
       <para><emphasis role="bold">A new version of your extension might work
       with the new version of Joomla!, but is not installable on your current
@@ -2249,7 +2247,7 @@
       prevalent when updating across major versions long past the new x.0
       release, e.g. from 3.10 to 4.4 (instead of 3.10 to 4.0). The correct
       approach is to disable the extension, update Joomla!, install the new
-      Joomla! version, and re-enable the extension. </para>
+      Joomla! version, and re-enable the extension.</para>
 
       <para><emphasis role="bold">Extension groups MUST be distributed in
       packages</emphasis>. If the extension is actually a number of
@@ -2261,7 +2259,7 @@
       incompatible. This is a major problem since the majority of most popular
       Joomla extensions is still not distributed in packages. As a result, the
       information you get from Joomla Update's Pre-update Check are useless at
-      best. </para>
+      best.</para>
 
       <para><emphasis role="bold">You MUST install the package ZIP file, NOT
       its contents</emphasis>. If you unzip a package file and install the
@@ -2271,7 +2269,7 @@
       would consider them incompatible. If you have done that, install the
       package without uninstalling the extensions you already installed.
       Joomla wil fix most of these orphaned extensions, the rest can be fixed
-      with Onthos. </para>
+      with Onthos.</para>
 
       <para><emphasis role="bold">The information presented cannot be
       verified</emphasis>. Joomla cannot possibly verify that an extension
@@ -2281,7 +2279,7 @@
       misleading you into believing our extensions are not compatible with
       newer Joomla versions when what it is actually meant to report is if the
       specific version you have is compatible without giving us developers the
-      chance to tell you what is your update path. </para>
+      chance to tell you what is your update path.</para>
 
       <para><emphasis role="bold">Many plugins are reported as potentially
       incompatible which means nothing at all</emphasis>. All system plugins
@@ -2290,25 +2288,25 @@
       notice at the top of the page that third party plugins may interfere in
       the update process (which is technically true) he would rather put a
       scary, badly worded message telling you that every single third party
-      plugin may break your site. </para>
+      plugin may break your site.</para>
 
-      <bridgehead>So, what should you do? </bridgehead>
+      <bridgehead>So, what should you do?</bridgehead>
 
       <para>Never try to satisfy the Pre-Update Check list to upgrade Joomla.
       It's pointless. It is designed to give both false positives (which scare
       you away from using third party extensions) and false negatives (which
-      results in broken sites). You should ignore it completely. </para>
+      results in broken sites). You should ignore it completely.</para>
 
       <para>Always check with the extension developers' sites to find out if
       they support the Joomla version you are upgrading to, and what is the
-      recommended upgrade path. </para>
+      recommended upgrade path.</para>
 
       <para>If you really want to, you can use Onthos to find extensions
       without an update site, extensions assigned to no or the wrong package,
       packages missing their child extensions, and problems with update sites.
       Fixing those problems will help the Pre-Update Check show slightly
       better results – but still not to the point where it actually makes
-      practical sense to use for anything other than wry amusement. </para>
+      practical sense to use for anything other than wry amusement.</para>
 
       <bridgehead>It's not rainbows and sunshine on the other side of the
       fence</bridgehead>

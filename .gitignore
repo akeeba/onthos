@@ -5,8 +5,11 @@
 /component/backend/onthos.xml
 /release/
 
-## NPM Build Dependencies
+### PhpStorm
+/.idea/laravel-idea.xml
+
+### NPM Build Dependencies
 /node_modules/
 
-## Composer Build Dependencies
+### Composer Build Dependencies
 /component/backend/vendor/
