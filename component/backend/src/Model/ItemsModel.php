@@ -84,7 +84,16 @@ class ItemsModel extends ListModel
 
 			$search = trim($this->getState('filter.search', '') ?: '');
 
-			if (!empty($search))
+			if (str_starts_with($search, 'author:'))
+			{
+				$search = substr($search, 7);
+
+				$this->extensions = array_filter(
+					$this->extensions,
+					fn($extension) => stripos($extension->manifest_cache->get('author'), $search) !== false
+				);
+			}
+			elseif (!empty($search))
 			{
 				$this->extensions = array_filter(
 					$this->extensions,
