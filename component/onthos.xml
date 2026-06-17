@@ -36,6 +36,18 @@
         <languages folder="backend/language">
             <language tag="en-GB">en-GB/com_onthos.ini</language>
             <language tag="en-GB">en-GB/com_onthos.sys.ini</language>
+            <language tag="el-GR">el-GR/com_onthos.ini</language>
+            <language tag="el-GR">el-GR/com_onthos.sys.ini</language>
+            <language tag="fr-FR">fr-FR/com_onthos.ini</language>
+            <language tag="fr-FR">fr-FR/com_onthos.sys.ini</language>
+            <language tag="de-DE">de-DE/com_onthos.ini</language>
+            <language tag="de-DE">de-DE/com_onthos.sys.ini</language>
+            <language tag="es-ES">es-ES/com_onthos.ini</language>
+            <language tag="es-ES">es-ES/com_onthos.sys.ini</language>
+            <language tag="it-IT">it-IT/com_onthos.ini</language>
+            <language tag="it-IT">it-IT/com_onthos.sys.ini</language>
+            <language tag="pt-PT">pt-PT/com_onthos.ini</language>
+            <language tag="pt-PT">pt-PT/com_onthos.sys.ini</language>
         </languages>
 
     </administration>
