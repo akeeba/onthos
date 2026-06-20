@@ -11,6 +11,7 @@ namespace Akeeba\Component\Onthos\Administrator\Library\Issues;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Psr\Log\LogLevel;
 
 defined('_JEXEC') || die;
@@ -74,7 +75,7 @@ class MissingTables extends AbstractIssue
 
 		// Check is all my tables are present
 		/** @var DatabaseDriver $db */
-		$db       = Factory::getContainer()->get('db');
+		$db       = Factory::getContainer()->get(DatabaseInterface::class);
 		$myTables = array_map($db->replacePrefix(...), $myTables);
 
 		try

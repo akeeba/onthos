@@ -14,6 +14,7 @@ use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Package;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\DatabaseQuery;
 use Joomla\Database\ParameterType;
 use Throwable;
@@ -129,7 +130,7 @@ abstract class AdoptionHelper
 	private static function getExtensionById(int $id): ?ExtensionInterface
 	{
 		/** @var DatabaseDriver $db */
-		$db = Factory::getContainer()->get('db');
+		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
 		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
 		$query

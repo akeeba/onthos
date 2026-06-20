@@ -12,6 +12,7 @@ use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Akeeba\Component\Onthos\Administrator\Library\Issues;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Psr\Log\LogLevel;
 
 defined('_JEXEC') || die;
@@ -73,7 +74,7 @@ class DisabledUpdateSite extends Issues\AbstractIssue
 		foreach ($toFix as $updateServer)
 		{
 			/** @var DatabaseDriver $db */
-			$db       = Factory::getContainer()->get('db');
+			$db       = Factory::getContainer()->get(DatabaseInterface::class);
 			$o = (object) [
 				'update_site_id' => $updateServer->update_site_id,
 				'enabled'        => 1,
