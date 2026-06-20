@@ -11,6 +11,7 @@ defined('_JEXEC') || die;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\DatabaseQuery;
 
 /**
@@ -55,7 +56,7 @@ abstract class UpdateSitesHelper
 		}
 
 		/** @var DatabaseDriver $db */
-		$db = Factory::getContainer()->get('db');
+		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
 		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
 		$query->select($db->quoteName('extension_id'))->from($db->quoteName('#__update_sites_extensions'));

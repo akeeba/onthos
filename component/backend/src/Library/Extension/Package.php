@@ -11,6 +11,7 @@ defined('_JEXEC') || die;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\DatabaseQuery;
 use Joomla\Database\ParameterType;
 use SimpleXMLElement;
@@ -276,7 +277,7 @@ class Package extends Extension
 		[$type, $element, $folder, $client] = $criteria;
 
 		/** @var DatabaseDriver $db */
-		$db = Factory::getContainer()->get('db');
+		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
 		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
 		$query->select('*')
@@ -326,7 +327,7 @@ class Package extends Extension
 	private function getChildrenExtensionsInDatabase(): array
 	{
 		/** @var DatabaseDriver $db */
-		$db    = Factory::getContainer()->get('db');
+		$db    = Factory::getContainer()->get(DatabaseInterface::class);
 		$eid   = $this->extension_id;
 		$query = $db->getQuery(true)
 			->select('*')

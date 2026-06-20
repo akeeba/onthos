@@ -19,6 +19,7 @@ use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
 use Joomla\Component\Installer\Administrator\Helper\InstallerHelper;
 use Joomla\Component\Installer\Administrator\Model\DatabaseModel;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\DatabaseQuery;
 use Joomla\Database\ParameterType;
 use Joomla\Filter\InputFilter;
@@ -369,7 +370,7 @@ abstract class Extension implements ExtensionInterface
 		}
 
 		/** @var DatabaseDriver $db */
-		$db = Factory::getContainer()->get('db');
+		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
 		$query     = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
 		$packageId = $this->package_id;
@@ -430,7 +431,7 @@ abstract class Extension implements ExtensionInterface
 		if (!isset(self::$allSchemasExtensions))
 		{
 			/** @var DatabaseDriver $db */
-			$db = Factory::getContainer()->get('db');
+			$db = Factory::getContainer()->get(DatabaseInterface::class);
 			/** @var DatabaseQuery $query */
 			$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
 			$query->select($db->quoteName('extension_id'))
@@ -498,7 +499,7 @@ abstract class Extension implements ExtensionInterface
 
 		// Save and return
 		/** @var DatabaseDriver $db */
-		$db = Factory::getContainer()->get('db');
+		$db = Factory::getContainer()->get(DatabaseInterface::class);
 
 		return $db->updateObject('#__extensions', $this->extensionRow, 'extension_id');
 	}
@@ -895,7 +896,7 @@ abstract class Extension implements ExtensionInterface
 		self::$allUpdateSites = [];
 
 		/** @var DatabaseDriver $db */
-		$db = Factory::getContainer()->get('db');
+		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
 		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
 		$query->select(
