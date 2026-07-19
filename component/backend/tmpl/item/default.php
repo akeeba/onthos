@@ -5,6 +5,8 @@
  * @license   GNU General Public License version 3, or later
  */
 
+defined('_JEXEC') || die;
+
 /**
  * @var  \Akeeba\Component\Onthos\Administrator\View\Item\HtmlView $this
  */
