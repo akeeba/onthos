@@ -15,7 +15,6 @@ use Akeeba\Component\Onthos\Administrator\Library\Extension\Package;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
 $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 
 $minRows     = 2;
@@ -153,7 +152,7 @@ if ($hasClientId) $minRows++;
 											<?= Text::_('COM_ONTHOS_ITEMS_LBL_INSTALLED') ?>:
 										</span>
 									<?php else: ?>
-										<span class="fa <?= $isJoomla5Plus ? 'fa-circle-xmark' : 'fa-times-circle' ?> fa-fw text-danger hasTooltip"
+										<span class="fa fa-circle-xmark fa-fw text-danger hasTooltip"
 											  title="<?= Text::_('COM_ONTHOS_ITEMS_LBL_NOTINSTALLED') ?>"
 											  aria-hidden="true"></span>
 										<span class="visually-hidden">
@@ -202,12 +201,12 @@ if ($hasClientId) $minRows++;
 				<h4><?= Text::_('COM_ONTHOS_ITEMS_FIELD_STATE') ?></h4>
 				<?php if ($this->item?->enabled): ?>
 					<p class="text-success">
-						<span class="fa <?= $isJoomla5Plus ? 'fa-circle-check' : 'fa-check-circle' ?> " aria-hidden="true"></span>
+						<span class="fa fa-circle-check" aria-hidden="true"></span>
 						<strong><?= Text::_('JENABLED') ?></strong>
 					</p>
 				<?php else: ?>
 					<p class="text-danger">
-						<span class="fa <?= $isJoomla5Plus ? 'fa-circle-xmark' : 'fa-times-circle' ?>" aria-hidden="true"></span>
+						<span class="fa fa-circle-xmark" aria-hidden="true"></span>
 						<strong><?= Text::_('JDISABLED') ?></strong>
 					</p>
 				<?php endif ?>
@@ -230,12 +229,12 @@ if ($hasClientId) $minRows++;
 				<h4><?= Text::_('COM_ONTHOS_ITEM_SUBHEAD_PROTECTED') ?></h4>
 				<?php if ($this->item?->protected): ?>
 					<p class="text-danger hasTooltip" title="<?= Text::_('COM_ONTHOS_ITEM_LBL_PROTECTED_TOOLTIP') ?>">
-						<span class="fa <?= version_compare(JVERSION, '4.999.999', 'gt') ? 'fa-shield' : 'fa-door-closed' ?>" aria-hidden="true"></span>
+						<span class="fa fa-shield" aria-hidden="true"></span>
 						<strong><?= Text::_('COM_ONTHOS_ITEM_LBL_PROTECTED') ?></strong>
 					</p>
 				<?php else: ?>
 					<p class="text-success hasTooltip" title="<?= Text::_('COM_ONTHOS_ITEM_LBL_UNPROTECTED_TOOLTIP') ?>">
-						<span class="fa <?= version_compare(JVERSION, '4.999.999', 'gt') ? 'fa-shield-halved' : 'fa-door-open' ?>" data-fa-transform="shrink-6" aria-hidden="true"></span>
+						<span class="fa fa-shield-halved" data-fa-transform="shrink-6" aria-hidden="true"></span>
 						<strong><?= Text::_('COM_ONTHOS_ITEM_LBL_UNPROTECTED') ?></strong>
 					</p>
 				<?php endif ?>

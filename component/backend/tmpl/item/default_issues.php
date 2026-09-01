@@ -13,7 +13,6 @@ defined('_JEXEC') || die;
 
 use Joomla\CMS\Language\Text;
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
 $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 
 $issues = $this->item?->issues?->getIssues() ?? [];

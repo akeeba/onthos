@@ -15,7 +15,6 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\Database\DatabaseInterface;
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
 $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 
 ?>
@@ -37,9 +36,9 @@ $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 							<li>
 								<span class="font-monospace">
 									<?php if ($exists): ?>
-										<span class="fa <?= $isJoomla5Plus ? 'fa-circle-check' : 'fa-check-circle' ?>" aria-hidden="true"></span>
+										<span class="fa fa-circle-check" aria-hidden="true"></span>
 									<?php else: ?>
-										<span class="fa <?= $isJoomla5Plus ? 'fa-circle-xmark' : 'fa-times-circle' ?>  text-danger" aria-hidden="true"></span>
+										<span class="fa fa-circle-xmark text-danger" aria-hidden="true"></span>
 									<?php endif ?>
 									<?= $this->escape($table) ?>
 								</span>

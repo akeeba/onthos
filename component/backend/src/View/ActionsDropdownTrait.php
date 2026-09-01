@@ -50,15 +50,13 @@ trait ActionsDropdownTrait
 			->text('JTOOLBAR_DISABLE')
 			->listCheck($listCheck);
 
-		$icon = version_compare(JVERSION, '4.999.999', 'gt') ? 'fa-shield' : 'fa-door-closed';
 		$childBar->publish('items.protect')
-			->icon('fa ' . $icon)
+			->icon('fa fa-shield')
 			->text('COM_ONTHOS_ITEM_LBL_TOOLBAR_PROTECT')
 			->listCheck($listCheck);
 
-		$icon = version_compare(JVERSION, '4.999.999', 'gt') ? 'fa-shield-halved' : 'fa-door-open';
 		$childBar->publish('items.unprotect')
-			->icon('fa ' . $icon)
+			->icon('fa fa-shield-halved')
 			->text('COM_ONTHOS_ITEM_LBL_TOOLBAR_UNPROTECT')
 			->listCheck($listCheck);
 

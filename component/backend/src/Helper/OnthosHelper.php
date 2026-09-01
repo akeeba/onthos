@@ -78,9 +78,8 @@ abstract class OnthosHelper
 		int $value, int $i, bool $enabled = true, string $checkbox = 'cb', ?string $formId = 'adminForm'
 	): string
 	{
-		$isJoomla5OrLater = version_compare(JVERSION, '4.999.999', 'gt');
-		$iconProtected    = $isJoomla5OrLater ? 'fa-shield' : 'fa-door-closed';
-		$iconUnprotected  = $isJoomla5OrLater ? 'fa-shield-halved' : 'fa-door-open';
+		$iconProtected   = 'fa-shield';
+		$iconUnprotected = 'fa-shield-halved';
 
 		$states = [
 			0 => [

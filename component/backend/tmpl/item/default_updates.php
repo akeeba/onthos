@@ -18,7 +18,6 @@ if (!$this->item->getCanonicalUpdateServers() && !$this->item->getUpdateSites())
 	return;
 }
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
 $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 ?>
 <div class="<?= $this->cardWrapperClass ?>">
@@ -55,12 +54,12 @@ $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 						<?php foreach($this->item?->getUpdateSites() as $updateSite): ?>
 							<li class="<?= $updateSite->enabled ? '' : 'text-danger' ?>">
 								<?php if ($updateSite->enabled): ?>
-									<span class="fa <?= $isJoomla5Plus ? 'fa-circle-check' : 'fa-check-circle' ?> hasTooltip" aria-hidden="true"
+									<span class="fa fa-circle-check hasTooltip" aria-hidden="true"
 										  title="<?= Text::_('JENABLED') ?>"
 									></span>
 									<span class="visually-hidden"><?= Text::_('JENABLED') ?></span>
 								<?php else: ?>
-									<span class="fa <?= $isJoomla5Plus ? 'fa-circle-xmark' : 'fa-times-circle' ?> hasTooltip" aria-hidden="true"
+									<span class="fa fa-circle-xmark hasTooltip" aria-hidden="true"
 										  title="<?= Text::_('JDISABLED') ?>"
 									></span>
 									<span class="visually-hidden"><?= Text::_('JDISABLED') ?></span>

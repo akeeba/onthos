@@ -18,26 +18,25 @@ if (!$this->item?->getManifestPath())
 	return;
 }
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
 $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 
-$getFilePrintable = function ($value) use ($isJoomla5Plus): string {
+$getFilePrintable = function ($value): string {
 	$exists       = @file_exists(JPATH_ROOT . '/' . $value);
 	$reallyExists = $this->item?->fileReallyExists(JPATH_ROOT . '/' . $value);
 
 	if ($reallyExists)
 	{
-		$icon  = $isJoomla5Plus ? 'fa-circle-check' : 'fa-check-circle';
+		$icon  = 'fa-circle-check';
 		$class = 'text-success';
 	}
 	elseif ($exists)
 	{
-		$icon  = $isJoomla5Plus ? 'fa-link-slash' : 'fa-unlink';
+		$icon  = 'fa-link-slash';
 		$class = 'text-warning';
 	}
 	else
 	{
-		$icon  = $isJoomla5Plus ? 'fa-circle-xmark' : 'fa-times-circle';
+		$icon  = 'fa-circle-xmark';
 		$class = 'text-danger';
 	}
 

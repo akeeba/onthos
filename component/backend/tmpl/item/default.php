@@ -20,8 +20,6 @@ use Joomla\Database\DatabaseInterface;
 
 HTMLHelper::_('bootstrap.tooltip', '.hasTooltip');
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
-
 $unknownText = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 
 ?>

@@ -13,20 +13,13 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryInterface;
 
 /**
- * Database query factory, isolating the createQuery() compatibility branch.
+ * Database query factory.
  *
- * `DatabaseDriver::createQuery()` was added in Joomla 5.1. On older versions the equivalent is
- * `getQuery(true)`, which is deprecated on newer ones. Rather than repeat that choice at every
- * call site, every query in this package is built through here.
- *
- * There is a second reason to funnel through one method even once the floor is high enough that
- * the branch below is dead: `createQuery()` is only declared on `DatabaseInterface` from Joomla
- * 6.0. Most callers hold a `DatabaseInterface` — that is the key they resolve from the DI
- * container — so calling it directly is correct at runtime but unprovable to a static analyser on
- * Joomla 5.x. Confining that to one method confines the analyser's complaint to one method.
- *
- * When the minimum supported Joomla version reaches 5.1, this becomes a one-line method. That is
- * the point: raising the floor is then a single edit, not several dozen.
+ * `createQuery()` is only declared on `DatabaseInterface` from Joomla 6.0. On the supported
+ * Joomla 5.x floor it is only present on the concrete `DatabaseDriver`, which every driver
+ * resolved from the DI container actually is at runtime — so calling it here is correct but
+ * unprovable to a static analyser on Joomla 5.x. Funnelling every query through this one method
+ * confines that analyser complaint to one place instead of every call site.
  *
  * @since  1.0.4
  */
@@ -42,6 +35,6 @@ final class DbQuery
 	 */
 	public static function create(DatabaseInterface $db): QueryInterface
 	{
-		return method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		return $db->createQuery();
 	}
 }

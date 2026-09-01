@@ -19,7 +19,6 @@ if (!$this->item?->getManifestPath())
 	return;
 }
 
-$isJoomla5Plus = version_compare(JVERSION, '4.999.999', 'gt');
 $unknownText   = Text::_('COM_ONTHOS_ITEM_APP_UNKNOWN');
 $manifest      = $this->item->getManifest();
 ?>
