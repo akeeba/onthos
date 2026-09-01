@@ -1,4 +1,8 @@
 <?php die() ?>
+Onthos 1.0.4
+================================================================================
+~ Funnel query construction through a single Helper\DbQuery::create() method
+
 Onthos 1.0.3
 ================================================================================
 + Filter by author using the "author:" search prefix

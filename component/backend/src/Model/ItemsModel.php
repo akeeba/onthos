@@ -9,6 +9,7 @@ namespace Akeeba\Component\Onthos\Administrator\Model;
 
 defined('_JEXEC') || die;
 
+use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\FilesystemOperationsTrait;
 use Joomla\CMS\Application\CMSApplication;
@@ -187,7 +188,7 @@ class ItemsModel extends ListModel
 	{
 		$db = $this->getDatabase();
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select('COUNT(*)')
 			->from($db->quoteName('#__extensions'));
@@ -459,7 +460,7 @@ class ItemsModel extends ListModel
 	{
 		$db = $this->getDatabase();
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select($query->quoteName('extension_id'))
 			->from($db->quoteName('#__extensions'));

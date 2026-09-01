@@ -9,6 +9,7 @@ namespace Akeeba\Component\Onthos\Administrator\Helper;
 
 defined('_JEXEC') || die;
 
+use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
@@ -58,7 +59,7 @@ abstract class UpdateSitesHelper
 		/** @var DatabaseDriver $db */
 		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query->select($db->quoteName('extension_id'))->from($db->quoteName('#__update_sites_extensions'));
 
 		try

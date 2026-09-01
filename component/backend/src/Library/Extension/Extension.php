@@ -7,6 +7,7 @@
 
 namespace Akeeba\Component\Onthos\Administrator\Library\Extension;
 
+use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\FilesystemOperationsTrait;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\LanguageHandlingTrait;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\TablesHandlingTrait;
@@ -372,7 +373,7 @@ abstract class Extension implements ExtensionInterface
 		/** @var DatabaseDriver $db */
 		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
-		$query     = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query     = DbQuery::create($db);
 		$packageId = $this->package_id;
 		$query->select('*')->from($db->quoteName('#__extensions'))->where(
 			$db->quoteName('extension_id') . ' = :extension_id'
@@ -433,7 +434,7 @@ abstract class Extension implements ExtensionInterface
 			/** @var DatabaseDriver $db */
 			$db = Factory::getContainer()->get(DatabaseInterface::class);
 			/** @var DatabaseQuery $query */
-			$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+			$query = DbQuery::create($db);
 			$query->select($db->quoteName('extension_id'))
 				->from('#__schemas');
 
@@ -898,7 +899,7 @@ abstract class Extension implements ExtensionInterface
 		/** @var DatabaseDriver $db */
 		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query->select(
 			[
 				$db->quoteName('e.extension_id'),

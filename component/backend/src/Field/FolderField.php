@@ -9,6 +9,7 @@ namespace Akeeba\Component\Onthos\Administrator\Field;
 
 defined('_JEXEC') || die;
 
+use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -47,7 +48,7 @@ class FolderField extends ListField
 	{
 		$db = Factory::getContainer()->get(DatabaseInterface::class);
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select('DISTINCT ' . $db->quoteName('folder'))
 			->from($db->quoteName('#__extensions'))

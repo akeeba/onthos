@@ -7,6 +7,7 @@
 
 namespace Akeeba\Component\Onthos\Administrator\Model;
 
+use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Extension;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Joomla\Database\DatabaseQuery;
@@ -29,7 +30,7 @@ trait GetExtensionByIdTrait
 	{
 		$db = $this->getDatabase();
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select('*')
 			->from($db->quoteName('#__extensions'))

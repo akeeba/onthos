@@ -8,6 +8,7 @@
 namespace Akeeba\Component\Onthos\Administrator\Model;
 
 
+use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Component;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Module;
@@ -327,7 +328,7 @@ trait UninstallTrait
 		$table     = new \Joomla\CMS\Table\Module($db, Factory::getApplication()->getDispatcher());
 		$element   = $extension->element;
 		$client_id = $extension->client_id;
-		$query     = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query     = DbQuery::create($db);
 		$query
 			->select($db->quoteName('id'))
 			->from($db->quoteName('#__modules'))
@@ -364,8 +365,8 @@ trait UninstallTrait
 		 * @var DatabaseQuery $query
 		 * @var DatabaseQuery $subQuery
 		 */
-		$query    = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
-		$subQuery = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query    = DbQuery::create($db);
+		$subQuery = DbQuery::create($db);
 
 		$subQuery->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__fields'))
@@ -389,7 +390,7 @@ trait UninstallTrait
 	private function removeComponentFields(Component $extension): void
 	{
 		$db    = $this->getDatabase();
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__fields'))
@@ -423,7 +424,7 @@ trait UninstallTrait
 	private function removeComponentFieldGroups(Component $extension): void
 	{
 		$db    = $this->getDatabase();
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__fields_groups'))
@@ -460,7 +461,7 @@ trait UninstallTrait
 		$db      = $this->getDatabase();
 		$table   = new \Joomla\CMS\Table\Category($db, Factory::getApplication()->getDispatcher());
 		$element = $extension->element;
-		$query   = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query   = DbQuery::create($db);
 		$query
 			->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__categories'))
@@ -490,7 +491,7 @@ trait UninstallTrait
 		/** @var DatabaseDriver $db */
 		$db    = $this->getDatabase();
 		$table = new \Joomla\CMS\Table\Menu($db, Factory::getApplication()->getDispatcher());
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query
 			->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__menu'))
@@ -754,7 +755,7 @@ trait UninstallTrait
 		$element = $extension->element;
 
 		/** @var DatabaseQuery $query */
-		$query = method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true);
+		$query = DbQuery::create($db);
 		$query->select($db->quoteName('id'))
 			->from($db->quoteName('#__assets'))
 			->where($db->quoteName('name') . ' = :element')
