@@ -20,48 +20,35 @@ class Dispatcher extends ComponentDispatcher
 
 	public function dispatch()
 	{
-		try
+		if (!$this->app->getIdentity()?->authorise('core.admin'))
 		{
-			if (!$this->app->getIdentity()?->authorise('core.admin'))
-			{
-				throw new \RuntimeException($this->app->getLanguage()->_('JERROR_ALERTNOAUTHOR'), 500);
-			}
-
-			// Check the minimum supported PHP version
-			$minPHPVersion = '8.1.0';
-			$softwareName  = 'Onthos';
-
-			if (!version_compare(PHP_VERSION, $minPHPVersion))
-			{
-				throw new \RuntimeException(
-					sprintf(
-						'%s requires PHP %s or later',
-						$softwareName,
-						$minPHPVersion
-					)
-				);
-			}
-
-			$jLang = $this->app->getLanguage();
-			$jLang->load($this->option, JPATH_ADMINISTRATOR, null, true, true);
-			$jLang->load($this->option, JPATH_SITE, null, true, true);
-
-			$this->applyViewAndController();
-
-			$this->loadCommonStaticMedia();
-
-			parent::dispatch();
+			throw new \RuntimeException($this->app->getLanguage()->_('JERROR_ALERTNOAUTHOR'), 500);
 		}
-		catch (Throwable $e)
+
+		// Check the minimum supported PHP version
+		$minPHPVersion = '8.1.0';
+		$softwareName  = 'Onthos';
+
+		if (!version_compare(PHP_VERSION, $minPHPVersion))
 		{
-			$title = 'Onthos';
-			$isPro = false;
-
-			if (!(include_once __DIR__ . '/../../tmpl/commontemplates/errorhandler.php'))
-			{
-				throw $e;
-			}
+			throw new \RuntimeException(
+				sprintf(
+					'%s requires PHP %s or later',
+					$softwareName,
+					$minPHPVersion
+				)
+			);
 		}
+
+		$jLang = $this->app->getLanguage();
+		$jLang->load($this->option, JPATH_ADMINISTRATOR, null, true, true);
+		$jLang->load($this->option, JPATH_SITE, null, true, true);
+
+		$this->applyViewAndController();
+
+		$this->loadCommonStaticMedia();
+
+		parent::dispatch();
 	}
 
 	private function applyViewAndController(): void
