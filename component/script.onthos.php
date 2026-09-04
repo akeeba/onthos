@@ -15,6 +15,8 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 {
 	protected $minimumPhp = '8.1.0';
 
+	protected $maximumPhp = '8.7';
+
 	protected $minimumJoomla = '5.4.0';
 
 	protected $maximumJoomla = '6.3';

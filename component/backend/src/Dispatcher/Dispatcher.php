@@ -9,6 +9,7 @@ namespace Akeeba\Component\Onthos\Administrator\Dispatcher;
 
 defined('_JEXEC') || die;
 
+use Akeeba\Component\Onthos\Administrator\Helper\VersionLimits;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Dispatcher\ComponentDispatcher;
 use Joomla\CMS\Document\HtmlDocument;
@@ -25,20 +26,8 @@ class Dispatcher extends ComponentDispatcher
 			throw new \RuntimeException($this->app->getLanguage()->_('JERROR_ALERTNOAUTHOR'), 500);
 		}
 
-		// Check the minimum supported PHP version
-		$minPHPVersion = '8.1.0';
-		$softwareName  = 'Onthos';
-
-		if (!version_compare(PHP_VERSION, $minPHPVersion))
-		{
-			throw new \RuntimeException(
-				sprintf(
-					'%s requires PHP %s or later',
-					$softwareName,
-					$minPHPVersion
-				)
-			);
-		}
+		// Check the supported PHP and Joomla version limits
+		VersionLimits::throwIfVersionsIncompatible();
 
 		$jLang = $this->app->getLanguage();
 		$jLang->load($this->option, JPATH_ADMINISTRATOR, null, true, true);
