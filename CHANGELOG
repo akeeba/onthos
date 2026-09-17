@@ -6,6 +6,7 @@ Onthos 1.1.0
 ~ Funnel query construction through a single Helper\DbQuery::create() method
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
+# [MEDIUM] The layout URL parameter could make a page include a PHP file from outside the templates folder
 
 Onthos 1.0.3
 ================================================================================
