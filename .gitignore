@@ -19,3 +19,9 @@
 # at release time and deleted afterwards. An aborted release leaves them behind.
 /release.yaml
 /release.json
+
+### Tests
+# PHPUnit's result cache (unit suite)
+/.phpunit.result.cache
+# Issues found while writing the tests; a local working list, not part of the repository
+/known-issues.md

@@ -1,0 +1,188 @@
+<?php
+/**
+ * @package   onthos
+ * @copyright Copyright (c) 2024-2026 Nicholas K. Dionysopoulos / Akeeba Ltd
+ * @license   GNU General Public License version 3, or later
+ */
+
+namespace Akeeba\Onthos\IntegrationTest\Tests;
+
+defined('_JEXEC') || die;
+
+use Akeeba\Onthos\IntegrationTest\AbstractE2ETestCase;
+
+/**
+ * Forced Uninstall: the last resort, which deletes an extension's files, folders, media, language
+ * files, tables and database records by itself, without Joomla's installer.
+ *
+ * Two things matter equally: everything the extension owns goes, and nothing it does not own does.
+ */
+class ForcedUninstallTest extends AbstractE2ETestCase
+{
+	/**
+	 * Every test here destroys what it acts on, and several act on the same fixture: each one starts
+	 * from freshly provisioned fixtures.
+	 */
+	protected function setUp(): void
+	{
+		parent::setUp();
+
+		static::$fixtures->provisionIfConsumed();
+		$this->consumesFixtures();
+	}
+
+	public function testALeftoverRowIsRemoved(): void
+	{
+		$id = $this->fixtureId('e2eleftover');
+
+		$landing = $this->runListTask($this->superUser(), 'items.forced', [$id]);
+
+		$this->assertNull($this->extensionRow($id));
+		$this->assertContains($this->languageString('COM_ONTHOS_ITEMS_LBL_UNINSTALLED_N_1'), $this->allSystemMessages($landing));
+		$this->assertNoNewOnthosPhpErrors();
+	}
+
+	public function testADiscoveredExtensionIsRemovedWithItsFiles(): void
+	{
+		$id = $this->fixtureId('e2ediscovered');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$id]);
+
+		$this->assertNull($this->extensionRow($id));
+		$this->assertDirectoryDoesNotExist(static::$config->getSiteRoot() . '/plugins/system/e2ediscovered');
+	}
+
+	public function testAComponentIsRemovedWithEverythingItOwnsInTheDatabase(): void
+	{
+		$id       = $this->fixtureId('com_e2eforced');
+		$manifest = static::$fixtures->getManifest();
+
+		$this->assertTableExists('#__e2eforced_items');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$id]);
+
+		$this->assertNull($this->extensionRow($id), 'The #__extensions row is still there.');
+		$this->assertTableDoesNotExist('#__e2eforced_items');
+		$this->assertSame(0, (int) $this->db()->value("SELECT COUNT(*) FROM `#__assets` WHERE `name` = 'com_e2eforced'"), 'The asset is still there.');
+		$this->assertSame(0, (int) $this->db()->value("SELECT COUNT(*) FROM `#__menu` WHERE `link` LIKE 'index.php?option=com_e2eforced%'"), 'Its admin menu items are still there.');
+		$this->assertSame(0, (int) $this->db()->value('SELECT COUNT(*) FROM `#__fields_values` WHERE `field_id` = :id', ['id' => $manifest['fieldId']]), "Its custom field's values are still there.");
+	}
+
+	/**
+	 * The category and the custom field were created through Joomla's own Tables, so each has an asset,
+	 * exactly like real ones.
+	 */
+	public function testAComponentIsRemovedWithItsCustomFields(): void
+	{
+		$manifest = static::$fixtures->getManifest();
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('com_e2eforced')]);
+
+		$this->assertNull($this->db()->row('SELECT `id` FROM `#__fields` WHERE `id` = :id', ['id' => $manifest['fieldId']]), 'Its custom field is still there.');
+		$this->assertSame(0, (int) $this->db()->value("SELECT COUNT(*) FROM `#__assets` WHERE `name` LIKE 'com_e2eforced.%'"), 'Assets of its categories or fields are still there.');
+	}
+
+	public function testAComponentIsRemovedWithItsCategories(): void
+	{
+		$this->knownBug('forced-uninstall-leaves-categories');
+
+		$manifest = static::$fixtures->getManifest();
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('com_e2eforced')]);
+
+		$this->assertNull($this->db()->row('SELECT `id` FROM `#__categories` WHERE `id` = :id', ['id' => $manifest['categoryId']]), 'Its category is still there.');
+	}
+
+	public function testAComponentIsRemovedWithItsFolders(): void
+	{
+		$root = static::$config->getSiteRoot();
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('com_e2eforced')]);
+
+		$this->assertDirectoryDoesNotExist($root . '/administrator/components/com_e2eforced');
+		$this->assertDirectoryDoesNotExist($root . '/components/com_e2eforced');
+	}
+
+	/**
+	 * Joomla creates api/components/com_x for every component, and a stale one makes the next
+	 * installation of that component an "update" that silently skips its install SQL. So after a
+	 * Forced Uninstall — the tool for cleaning up exactly this kind of mess — it must be gone too.
+	 */
+	public function testAComponentsApiFolderIsRemovedToo(): void
+	{
+		$this->knownBug('forced-uninstall-leaves-api-folder');
+
+		$root = static::$config->getSiteRoot();
+
+		$this->assertDirectoryExists($root . '/api/components/com_e2eforced', 'The fixture has no API folder; this test proves nothing.');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('com_e2eforced')]);
+
+		$this->assertDirectoryDoesNotExist($root . '/api/components/com_e2eforced');
+	}
+
+	public function testAModuleIsRemovedWithEveryInstanceOfIt(): void
+	{
+		$id = $this->fixtureId('mod_e2emod');
+
+		// Two placed by the provisioner, plus whatever instance Joomla's installer creates itself.
+		$this->assertGreaterThanOrEqual(2, (int) $this->db()->value("SELECT COUNT(*) FROM `#__modules` WHERE `module` = 'mod_e2emod'"));
+
+		$this->runListTask($this->superUser(), 'items.forced', [$id]);
+
+		$this->assertNull($this->extensionRow($id));
+		$this->assertSame(0, (int) $this->db()->value("SELECT COUNT(*) FROM `#__modules` WHERE `module` = 'mod_e2emod'"), 'Module instances are still there.');
+		$this->assertDirectoryDoesNotExist(static::$config->getSiteRoot() . '/modules/mod_e2emod');
+	}
+
+	public function testAPackageIsRemovedWithItsChildren(): void
+	{
+		$package = $this->fixtureId('pkg_e2eother');
+		$child   = $this->fixtureId('e2eotherchild');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$package]);
+
+		$this->assertNull($this->extensionRow($package), 'The package row is still there.');
+		$this->assertNull($this->extensionRow($child), "The package's child is still there.");
+		$this->assertFileDoesNotExist(static::$config->getSiteRoot() . '/administrator/manifests/packages/pkg_e2eother.xml');
+	}
+
+	/**
+	 * files_e2ecoredir's manifest names a folder of its own (e2e_owned) and a CORE folder (images).
+	 * ItemsModel::isCoreJoomlaDirectory() exists so that Forced Uninstall never deletes a core folder —
+	 * and with it everything the administrator ever uploaded there.
+	 */
+	public function testAFileExtensionIsRemovedWithoutTouchingTheCoreFolderItNames(): void
+	{
+		// Skipped up front: while the bug stands, the Forced Uninstall below empties images/.
+		$this->knownBug('core-directory-guard-never-matches');
+
+		$root   = static::$config->getSiteRoot();
+		$upload = $root . '/images/e2e-site-content.txt';
+
+		$this->assertFileExists($upload);
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('files_e2ecoredir')]);
+
+		$this->assertNull($this->extensionRow($this->fixtureId('files_e2ecoredir')));
+		$this->assertDirectoryDoesNotExist($root . '/e2e_owned', "The extension's own folder is still there.");
+		$this->assertFileExists($upload, "Forced Uninstall deleted the site's own content from images/.");
+	}
+
+	private function assertTableExists(string $table): void
+	{
+		$this->assertTrue($this->tableExists($table), "Table $table does not exist.");
+	}
+
+	private function assertTableDoesNotExist(string $table): void
+	{
+		$this->assertFalse($this->tableExists($table), "Table $table still exists.");
+	}
+
+	private function tableExists(string $table): bool
+	{
+		$name = $this->db()->prefix($table);
+
+		return \in_array($name, $this->db()->column('SHOW TABLES'), true);
+	}
+}

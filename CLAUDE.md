@@ -13,7 +13,9 @@ Build uses **Phing** with shared build infrastructure imported from `../buildfil
 phing update-core-ext  # Regenerate src/joomla_extensions.json (canonical core extension list — generated, do not hand-edit)
 ```
 
-There are no automated tests or linting tools configured for this project.
+## Tests
+
+See `tests/README.md`. Unit tests: `phpunit` (config `phpunit.xml`, tests in `UnitTest/`, no Joomla needed). End-to-end tests against a disposable Dockerized Joomla site: `tests/integration/docker/run.sh` (add `--matrix` before a release; details in `tests/integration/README.md`). PHPUnit 11 is installed globally, never as a project dependency. There are no linting tools configured.
 
 ## Key conventions
 

@@ -1,0 +1,63 @@
+# Dockerized throwaway AMP stack for the Onthos end-to-end tests.
+#
+# All versions are configurable through the .env file (see env.dist):
+#   JOOMLA_VERSION, PHP_VERSION, APACHE_VERSION, MYSQL_VERSION.
+#
+# Do not run this by hand. Use ./run.sh, which scrubs, provisions and tests in
+# one shot. This file only describes the services.
+#
+# There is deliberately no mail sink: Onthos sends no mail, and run.sh switches
+# Joomla's mailer off so nothing else tries to.
+
+name: onthos-e2e
+
+services:
+  db:
+    image: "mysql:${MYSQL_VERSION:-8.4}"
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root}"
+      MYSQL_DATABASE: "${DB_NAME:-onthose2e}"
+      MYSQL_USER: "${DB_USER:-onthose2e}"
+      MYSQL_PASSWORD: "${DB_PASSWORD:-onthose2e}"
+    command:
+      - "--sql-mode="
+    ports:
+      # Published so the host-side PHPUnit process can seed and inspect fixtures.
+      - "${DB_PORT:-33313}:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+      args:
+        PHP_VERSION: "${PHP_VERSION:-8.5}"
+        PUID: "${PUID:-1000}"
+        PGID: "${PGID:-1000}"
+    volumes:
+      - ./www:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        APACHE_VERSION: "${APACHE_VERSION:-2.4}"
+    ports:
+      - "${HTTP_PORT:-8150}:80"
+    volumes:
+      - ./www:/var/www/html
+    depends_on:
+      - php
+
+volumes:
+  dbdata:
