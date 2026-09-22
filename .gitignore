@@ -25,3 +25,5 @@
 /.phpunit.result.cache
 # Issues found while writing the tests; a local working list, not part of the repository
 /known-issues.md
+# Security audit report; a local working document
+/security.md
