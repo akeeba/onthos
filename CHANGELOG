@@ -39,6 +39,7 @@ Onthos 1.1.0
 # [LOW] Plugin and module sub-folders named by the manifest were never tracked
 # [LOW] The “Invalid Package Children” issue could never be reported
 # [LOW] The “Remove Script and Uninstall” error message left out the file name
+# [LOW] VersionLimits::getSoftwareName() had its defined() check inverted
 # [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped
 # [LOW] Exception messages went into the message queue unescaped
 # [LOW] The dead error handler template would have dumped cookies, session and server details

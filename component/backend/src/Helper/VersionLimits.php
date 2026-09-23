@@ -248,7 +248,8 @@ class VersionLimits
 	{
 		$ret = self::$softwareName;
 
-		if (!self::$supportsProCore || defined(self::$proCoreConstant))
+		// !defined(): the check was inverted, so constant() was called exactly when the constant did NOT exist.
+		if (!self::$supportsProCore || !defined(self::$proCoreConstant))
 		{
 			return $ret;
 		}
