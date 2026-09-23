@@ -27,3 +27,6 @@
 /known-issues.md
 # Security audit report; a local working document
 /security.md
+
+# Claude Code: per-machine settings. The docs under .claude/docs/ ARE committed.
+/.claude/settings.local.json
