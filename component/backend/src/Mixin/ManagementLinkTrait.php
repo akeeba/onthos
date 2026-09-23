@@ -69,7 +69,7 @@ trait ManagementLinkTrait
 			$ret['deepMenusSite'] = new ManagementLink(
 				sprintf(
 					'index.php?option=com_menus&view=items&client_id=0&menutype=&filter[search]&filter[published]=&filter[access]&filter[language]=&filter[level]=&filter[parent_id]=&filter[componentName]=%s',
-					$extension->element
+					urlencode($extension->element)
 				),
 				'COM_ONTHOS_ITEM_LBL_LINK_MENUS_SITE',
 				'fa fa-list'
@@ -84,7 +84,7 @@ trait ManagementLinkTrait
 //			$ret['deepMenusAdmin'] = new ManagementLink(
 //				sprintf(
 //					'index.php?option=com_menus&view=items&client_id=1&menutype=&filter[search]&filter[published]=&filter[access]&filter[language]=&filter[level]=&filter[parent_id]=&filter[componentName]=%s',
-//					$extension->element
+//					urlencode($extension->element)
 //				),
 //				'COM_ONTHOS_ITEM_LBL_LINK_MENUS_ADMINISTRATOR',
 //				'fa fa-list-alt'
@@ -110,7 +110,7 @@ trait ManagementLinkTrait
 			$ret['deepModuleSite'] = new ManagementLink(
 				sprintf(
 					'option=com_modules&view=modules&client_id=0&filter[search]=&filter[status]=&filter[position]=&filter[module]=%s&filter[menuitem]=&filter[access]=&filter[language]=',
-					$extension->element
+					urlencode($extension->element)
 				),
 				'COM_ONTHOS_ITEM_LBL_LINK_MODULE',
 				'fa fa-cube'
@@ -123,7 +123,7 @@ trait ManagementLinkTrait
 			$ret['deepModuleAdmin'] = new ManagementLink(
 				sprintf(
 					'option=com_modules&view=modules&client_id=1&filter[search]=&filter[status]=&filter[position]=&filter[module]=%s&filter[menuitem]=&filter[access]=&filter[language]=',
-					ltrim($extension->element, 'a')
+					urlencode(ltrim($extension->element, 'a'))
 				),
 				'COM_ONTHOS_ITEM_LBL_LINK_MODULE',
 				'fa fa-cube'
@@ -149,7 +149,7 @@ trait ManagementLinkTrait
 			$ret['deepTemplateStyleSite'] = new ManagementLink(
 				sprintf(
 					'index.php?option=com_templates&view=styles&client_id=0&filter[search]=&filter[menuitem]=&filter[template]=%s',
-					$extension->element
+					urlencode($extension->element)
 				),
 				'COM_ONTHOS_ITEM_LBL_LINK_TEMPLATE_STYLES',
 				'fa fa-paintbrush'
@@ -175,7 +175,7 @@ trait ManagementLinkTrait
 			$ret['deepTemplateStyleAdmin'] = new ManagementLink(
 				sprintf(
 					'index.php?option=com_templates&view=styles&client_id=1&filter[search]=&filter[menuitem]=&filter[template]=%s',
-					$extension->element
+					urlencode($extension->element)
 				),
 				'COM_ONTHOS_ITEM_LBL_LINK_TEMPLATE_STYLES',
 				'fa fa-paintbrush'
@@ -188,7 +188,7 @@ trait ManagementLinkTrait
 			$ret['deepContentLanguage'] = new ManagementLink(
 				sprintf(
 					'index.php?option=com_languages&view=languages&filter[published]=&filter[access]=%s',
-					$extension->element
+					urlencode($extension->element)
 				),
 				'COM_ONTHOS_ITEM_LBL_LINK_CONTENT_LANGUAGES',
 				'fa fa-comment'
