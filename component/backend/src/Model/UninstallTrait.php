@@ -558,12 +558,53 @@ trait UninstallTrait
 			->order($db->quoteName('lft') . ' DESC')
 			->bind(':element', $element, ParameterType::STRING);
 
-		$categoryIDs = $db->setQuery($query)->loadColumn();
+		$categoryIDs = $db->setQuery($query)->loadColumn() ?: [];
+		$failed      = [];
 
 		foreach ($categoryIDs as $id)
 		{
-			$table->delete($id);
+			/**
+			 * Load the row before deleting it. This is NOT optional.
+			 *
+			 * Category is a nested table which tracks assets, and Nested::delete() removes the asset first,
+			 * working its name out of the row loaded in the table object: `<extension>.category.<id>`. On a
+			 * table which was never loaded that is `.category.0`; Asset::loadByName() finds nothing, and
+			 * delete() gives up and returns false before touching the category at all.
+			 *
+			 * A row which is no longer there is not a failure: it was a descendant of a category we have
+			 * already deleted, since Nested::delete() takes the whole subtree with it.
+			 */
+			if (!$table->load($id))
+			{
+				continue;
+			}
+
+			$title = $table->title ?: $id;
+
+			if (!$table->delete($id))
+			{
+				$failed[] = $title;
+			}
 		}
+
+		if (empty($failed))
+		{
+			return;
+		}
+
+		/**
+		 * Say so. A category we could not delete outlives the component's asset tree, which is removed right
+		 * after this method runs — leaving a category row with neither an asset nor an owning extension, which
+		 * is exactly the kind of mess Onthos exists to clean up.
+		 */
+		Factory::getApplication()->enqueueMessage(
+			Text::sprintf(
+				'COM_ONTHOS_ITEM_WARN_LEFTOVER_CATEGORIES',
+				htmlspecialchars($extension->getName(), ENT_COMPAT, 'UTF-8'),
+				htmlspecialchars(implode(', ', $failed), ENT_COMPAT, 'UTF-8')
+			),
+			CMSApplication::MSG_WARNING
+		);
 	}
 
 	/**

@@ -84,8 +84,6 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 
 	public function testAComponentIsRemovedWithItsCategories(): void
 	{
-		$this->knownBug('forced-uninstall-leaves-categories');
-
 		$manifest = static::$fixtures->getManifest();
 
 		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('com_e2eforced')]);

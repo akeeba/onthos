@@ -65,11 +65,6 @@ abstract class AbstractE2ETestCase extends TestCase
 			. 'api/components/com_x only when the manifest has an <api><files> section. Joomla creates that folder '
 			. 'for every component, and a stale one makes the next installation of the component an "update" that '
 			. 'silently skips its install SQL.',
-		'forced-uninstall-leaves-categories' => 'UninstallTrait::removeComponentCategories() calls $table->delete($id) on '
-			. 'a Category Table that was never load()ed. Category tracks assets and computes the asset name from the '
-			. "loaded row ('.category.0'), Asset::loadByName() finds nothing, and delete() returns false. The return "
-			. "value is ignored. The category's asset is then removed along with the component's, leaving an "
-			. 'orphaned category row behind while the uninstall reports success.',
 		'list-limit-all-shows-five'    => 'ItemsModel::getItems() paginates with `max(list.limit, 5)`. Choosing "All" '
 			. '(limit 0) in the list limit drop-down therefore shows only the first 5 extensions, while the pagination '
 			. 'footer claims every extension is on the page.',
