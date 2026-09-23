@@ -13,6 +13,7 @@ use Akeeba\Component\Onthos\Administrator\Helper\VersionLimits;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Dispatcher\ComponentDispatcher;
 use Joomla\CMS\Document\HtmlDocument;
+use Joomla\CMS\Access\Exception\NotAllowed;
 use Throwable;
 
 class Dispatcher extends ComponentDispatcher
@@ -23,7 +24,12 @@ class Dispatcher extends ComponentDispatcher
 	{
 		if (!$this->app->getIdentity()?->authorise('core.admin'))
 		{
-			throw new \RuntimeException($this->app->getLanguage()->_('JERROR_ALERTNOAUTHOR'), 500);
+			/**
+			 * 403, not 500. A permission refusal is not a server error: reporting it as one puts every
+			 * non-Super User who clicks the menu item into the error logs and the monitoring alerts, and
+			 * buries the real 500s among them.
+			 */
+			throw new NotAllowed($this->app->getLanguage()->_('JERROR_ALERTNOAUTHOR'), 403);
 		}
 
 		// Check the supported PHP and Joomla version limits

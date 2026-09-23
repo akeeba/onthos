@@ -77,6 +77,17 @@ class AccessControlTest extends AbstractE2ETestCase
 	}
 
 	/**
+	 * A permission refusal is not a server error. Reporting it as a 500 puts every non-Super User who
+	 * clicks the menu item into the error logs and the monitoring alerts, and buries the real 500s among
+	 * them. Security audit finding L15; known issue #18.
+	 */
+	public function testAPermissionRefusalIsA403AndNotA500(): void
+	{
+		$this->assertSame(403, $this->manager()->get($this->adminUrl())->code);
+		$this->assertSame(403, $this->manager()->get($this->itemUrl($this->fixtureId('e2etoggle')))->code);
+	}
+
+	/**
 	 * Each task, what it would change, and how to read that back.
 	 *
 	 * @return array<string, array{0: string, 1: string, 2: array, 3: string}>
