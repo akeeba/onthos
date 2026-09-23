@@ -7,6 +7,7 @@ Onthos 1.1.0
 ~ Funnel query construction through a single Helper\DbQuery::create() method
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
+# [LOW] Exception messages went into the message queue unescaped
 # [HIGH] Stored XSS: an extension's manifest values and a package child's name were printed unescaped
 # [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped
 ~ A package's contents list no longer truncates or mismatches when one of its children is not installed

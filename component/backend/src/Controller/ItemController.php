@@ -25,6 +25,7 @@ use RuntimeException;
 class ItemController extends BaseController
 {
 	use GetRedirectionTrait;
+	use ExceptionMessageTrait;
 
 	/**
 	 * @inheritdoc
@@ -114,7 +115,7 @@ class ItemController extends BaseController
 		}
 		catch (\Throwable $e)
 		{
-			$message     = $e->getMessage();
+			$message     = $this->getSafeExceptionMessage($e);
 			$messageType = 'error';
 		}
 		finally

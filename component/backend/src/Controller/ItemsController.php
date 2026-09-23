@@ -27,6 +27,7 @@ use RuntimeException;
 class ItemsController extends BaseController
 {
 	use GetRedirectionTrait;
+	use ExceptionMessageTrait;
 
 	/**
 	 * @inheritdoc
@@ -214,7 +215,7 @@ class ItemsController extends BaseController
 		}
 		catch (\Throwable $e)
 		{
-			$message     = Text::sprintf('COM_ONTHOS_ITEMS_ERR_REBUILD_MENU_FAILED', $e->getMessage());
+			$message     = Text::sprintf('COM_ONTHOS_ITEMS_ERR_REBUILD_MENU_FAILED', $this->getSafeExceptionMessage($e));
 			$messageType = 'error';
 		}
 		finally
@@ -266,7 +267,7 @@ class ItemsController extends BaseController
 		}
 		catch (\Throwable $e)
 		{
-			$message     = Text::sprintf('COM_ONTHOS_ITEMS_UNINSTALLATION_FAILED', $e->getMessage());
+			$message     = Text::sprintf('COM_ONTHOS_ITEMS_UNINSTALLATION_FAILED', $this->getSafeExceptionMessage($e));
 			$messageType = 'error';
 		}
 		finally
@@ -320,7 +321,7 @@ class ItemsController extends BaseController
 		}
 		catch (\Throwable $e)
 		{
-			$message     = $e->getMessage();
+			$message     = $this->getSafeExceptionMessage($e);
 			$messageType = 'error';
 		}
 		finally
