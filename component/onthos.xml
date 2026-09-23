@@ -29,8 +29,10 @@
             <folder>tmpl</folder>
             <folder>vendor</folder>
 
+            <filename>.htaccess</filename>
             <filename>access.xml</filename>
             <filename>config.xml</filename>
+            <filename>web.config</filename>
         </files>
 
         <languages folder="backend/language">
