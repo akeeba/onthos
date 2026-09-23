@@ -101,8 +101,13 @@ class Library extends Extension
 
 			foreach ($siteLangContainer->children() as $node)
 			{
-				$tag          = $this->getXMLAttribute($node, 'tag', 'en-GB');
+				$tag          = $this->getSafeLanguageTag($node);
 				$relativePath = (string) $node;
+
+				if ($tag === null)
+				{
+					continue;
+				}
 
 				$this->addAlternativeLanguageFiles(
 					'site',

@@ -129,8 +129,13 @@ class Component extends Extension
 
 			foreach ($adminLangContainer->children() as $node)
 			{
-				$tag          = $this->getXMLAttribute($node, 'tag', 'en-GB');
+				$tag          = $this->getSafeLanguageTag($node);
 				$relativePath = (string) $node;
+
+				if ($tag === null)
+				{
+					continue;
+				}
 
 				$this->addAlternativeLanguageFiles(
 					'administrator',
@@ -156,8 +161,13 @@ class Component extends Extension
 
 			foreach ($apiLangContainer->children() as $node)
 			{
-				$tag          = $this->getXMLAttribute($node, 'tag', 'en-GB');
+				$tag          = $this->getSafeLanguageTag($node);
 				$relativePath = (string) $node;
+
+				if ($tag === null)
+				{
+					continue;
+				}
 
 				$this->addAlternativeLanguageFiles(
 					'api',
@@ -181,8 +191,13 @@ class Component extends Extension
 
 			foreach ($siteLangContainer->children() as $node)
 			{
-				$tag          = $this->getXMLAttribute($node, 'tag', 'en-GB');
+				$tag          = $this->getSafeLanguageTag($node);
 				$relativePath = (string) $node;
+
+				if ($tag === null)
+				{
+					continue;
+				}
 
 				$this->addAlternativeLanguageFiles(
 					'site',

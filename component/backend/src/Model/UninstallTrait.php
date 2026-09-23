@@ -33,6 +33,23 @@ defined('_JEXEC') || die;
 trait UninstallTrait
 {
 	/**
+	 * Paths a Forced Uninstall refused to delete, collected so the user can be told about them.
+	 *
+	 * @var   array<string>
+	 * @since 1.1.0
+	 */
+	private array $refusedDeletionTargets = [];
+
+	/**
+	 * How deep into uninstallForced() we are. A package recurses into its children, and the refusals of the
+	 * whole operation belong in ONE message, not one per child.
+	 *
+	 * @var   int
+	 * @since 1.1.0
+	 */
+	private int $forcedUninstallDepth = 0;
+
+	/**
 	 * Regular Joomla! extension uninstallation.
 	 *
 	 * @param   ExtensionInterface  $extension
@@ -162,6 +179,34 @@ trait UninstallTrait
 	 * @since   1.0.0
 	 */
 	public function uninstallForced(ExtensionInterface $extension): void
+	{
+		$this->forcedUninstallDepth++;
+
+		try
+		{
+			$this->doUninstallForced($extension);
+		}
+		finally
+		{
+			$this->forcedUninstallDepth--;
+		}
+
+		if ($this->forcedUninstallDepth === 0)
+		{
+			$this->reportRefusedDeletionTargets($extension);
+		}
+	}
+
+	/**
+	 * The body of uninstallForced(), which recurses into a package's children.
+	 *
+	 * @param   ExtensionInterface  $extension
+	 *
+	 * @return  void
+	 * @throws  Exception
+	 * @since   1.1.0
+	 */
+	private function doUninstallForced(ExtensionInterface $extension): void
 	{
 		// Packages are special. We first need to remove their contained extensions, then the package itself.
 		if ($extension instanceof Package)
@@ -694,6 +739,10 @@ trait UninstallTrait
 	 * This is especially important for symlinks! You want to delete a directory symlink, not recursively delete the
 	 * directory symlink's contents like Joomla! does in Folder::delete().
 	 *
+	 * Every path goes through resolveDeletionTarget() first, and it is the CANONICAL path it returns which is
+	 * deleted — not the string we were handed. A refused path is recorded so the user is told about it, and
+	 * reported as a success, because there is nothing left for the caller to do about it.
+	 *
 	 * @param   string  $fileOrDir
 	 *
 	 * @return  bool
@@ -701,38 +750,42 @@ trait UninstallTrait
 	 */
 	private function safeRecursiveUnlink(string $fileOrDir): bool
 	{
-		// Make sure we are not removing a core Joomla! path, or anything outside the site's root.
-		if ($this->isProtectedPath($fileOrDir))
+		$target = $this->resolveDeletionTarget($fileOrDir);
+
+		// A core Joomla! path, something outside the site's root, or something we cannot place at all.
+		if ($target === null)
 		{
+			$this->refusedDeletionTargets[] = $this->rebaseToRoot($this->normalisePath($fileOrDir));
+
 			return true;
 		}
 
 		// Handle symlinks gracefully. Especially important for DIRECTORY symlinks!
-		if (@is_link($fileOrDir))
+		if (@is_link($target))
 		{
-			return @unlink($fileOrDir);
+			return @unlink($target);
 		}
 
 		// Fake success for non-existent files
-		if (!@file_exists($fileOrDir))
+		if (!@file_exists($target))
 		{
 			return true;
 		}
 
 		// Delete regular files
-		if (@is_file($fileOrDir))
+		if (@is_file($target))
 		{
-			return @unlink($fileOrDir);
+			return @unlink($target);
 		}
 
 		// WTF is it if not a link, file, or folder? An alien?!
-		if (!@is_dir($fileOrDir))
+		if (!@is_dir($target))
 		{
 			return false;
 		}
 
 		// Directories are removed recursively
-		foreach (new \DirectoryIterator($fileOrDir) as $fileInfo)
+		foreach (new \DirectoryIterator($target) as $fileInfo)
 		{
 			// Skip . and .. to avoid tragic screw-ups.
 			if ($fileInfo->isDot())
@@ -747,8 +800,39 @@ trait UninstallTrait
 			}
 		}
 
-		// Finally, delete the folder we started with.
-		return rmdir($fileOrDir);
+		return rmdir($target);
+	}
+
+	/**
+	 * Tell the user which paths a Forced Uninstall refused to delete, and forget them.
+	 *
+	 * A Forced Uninstall which quietly skipped something is worse than one which failed: the administrator is
+	 * left believing the site was cleaned up when it was not.
+	 *
+	 * @param   ExtensionInterface  $extension  The extension we were working on.
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	private function reportRefusedDeletionTargets(ExtensionInterface $extension): void
+	{
+		$refused = array_values(array_unique(array_filter($this->refusedDeletionTargets)));
+
+		$this->refusedDeletionTargets = [];
+
+		if (empty($refused))
+		{
+			return;
+		}
+
+		Factory::getApplication()->enqueueMessage(
+			Text::sprintf(
+				'COM_ONTHOS_ITEM_WARN_REFUSED_PATHS',
+				htmlspecialchars($extension->getName(), ENT_COMPAT, 'UTF-8'),
+				htmlspecialchars(implode(', ', $refused), ENT_COMPAT, 'UTF-8')
+			),
+			CMSApplication::MSG_WARNING
+		);
 	}
 
 	/**

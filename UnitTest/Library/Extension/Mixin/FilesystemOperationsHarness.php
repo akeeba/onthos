@@ -24,6 +24,8 @@ final class FilesystemOperationsHarness
 		canonicalisePath as private traitCanonicalisePath;
 		isPathInside as private traitIsPathInside;
 		isProtectedPath as private traitIsProtectedPath;
+		resolveDeletionTarget as private traitResolveDeletionTarget;
+		isSafePathSegment as private traitIsSafePathSegment;
 	}
 
 	public function callNormalisePath(string $path): string
@@ -59,5 +61,15 @@ final class FilesystemOperationsHarness
 	public function callIsProtectedPath(string $path): bool
 	{
 		return $this->traitIsProtectedPath($path);
+	}
+
+	public function callResolveDeletionTarget(string $path): ?string
+	{
+		return $this->traitResolveDeletionTarget($path);
+	}
+
+	public function callIsSafePathSegment(string $segment): bool
+	{
+		return $this->traitIsSafePathSegment($segment);
 	}
 }

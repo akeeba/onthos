@@ -88,12 +88,13 @@ class FilesystemOperationsTraitTest extends TestCase
 	 */
 	public function testASiblingFolderSharingTheRootsNamePrefixIsNotInsideTheRoot(): void
 	{
-		$this->knownBug(
-			'FilesystemOperationsTrait::rebaseToRoot() compares against JPATH_ROOT without a trailing '
-			. 'slash, so "' . JPATH_ROOT . '2/x" is rebased to "/x" instead of being left alone.'
-		);
-
 		$this->assertSame(JPATH_ROOT . '2/x', $this->harness->callRebaseToRoot(JPATH_ROOT . '2/x'));
+	}
+
+	public function testTheRootItselfRebasesToTheEmptyString(): void
+	{
+		$this->assertSame('', $this->harness->callRebaseToRoot(JPATH_ROOT));
+		$this->assertSame('', $this->harness->callRebaseToRoot(JPATH_ROOT . '/'));
 	}
 
 	public function testAPlainFileReallyExists(): void
@@ -320,6 +321,90 @@ class FilesystemOperationsTraitTest extends TestCase
 	{
 		$this->assertTrue($this->harness->callIsProtectedPath(''));
 		$this->assertTrue($this->harness->callIsProtectedPath($this->site->absolute('nope/nope/x')));
+	}
+
+	public function testADeletionTargetInsideTheRootResolvesToItsCanonicalPath(): void
+	{
+		$file = $this->site->absolute('a.txt');
+		$this->site->file('a.txt');
+
+		$this->assertSame(realpath($file), $this->harness->callResolveDeletionTarget($file));
+	}
+
+	/**
+	 * What was checked has to be what is acted on, so the gate hands back the CANONICAL path rather than the
+	 * string it was given.
+	 */
+	public function testADeletionTargetIsReturnedCanonicalised(): void
+	{
+		$this->site->file('sub/a.txt');
+
+		$this->assertSame(
+			realpath($this->site->absolute('sub/a.txt')),
+			$this->harness->callResolveDeletionTarget($this->site->absolute('sub/./../sub/a.txt'))
+		);
+	}
+
+	/**
+	 * @return array<string, array{0: string}>
+	 */
+	public static function provideRefusedDeletionTargets(): array
+	{
+		return [
+			'the site root'       => [JPATH_ROOT],
+			'a core directory'    => [JPATH_ROOT . '/media'],
+			'a core file'         => [JPATH_ROOT . '/configuration.php'],
+			'traversal out'       => [JPATH_ROOT . '/../..'],
+			'traversal mid-path'  => [JPATH_ROOT . '/media/../../etc'],
+			'outside the root'    => ['/etc'],
+			'sibling prefix'      => [JPATH_ROOT . '2/x'],
+			'php stream wrapper'  => ['php://filter/resource=x'],
+			'phar stream wrapper' => ['phar:///tmp/x.phar/y'],
+			'http stream wrapper' => ['https://example.com/x'],
+			'empty'               => [''],
+		];
+	}
+
+	#[DataProvider('provideRefusedDeletionTargets')]
+	public function testDeletionTargetsWhichMustBeRefused(string $path): void
+	{
+		@mkdir(JPATH_ROOT . '/media', 0777, true);
+
+		$this->assertNull($this->harness->callResolveDeletionTarget($path));
+	}
+
+	public function testAPathWithANulByteIsRefused(): void
+	{
+		$this->assertNull($this->harness->callResolveDeletionTarget(JPATH_ROOT . "/media\0/x"));
+	}
+
+	/**
+	 * @return array<string, array{0: string, 1: bool}>
+	 */
+	public static function providePathSegments(): array
+	{
+		return [
+			'a component'        => ['com_example', true],
+			'a plugin folder'    => ['system', true],
+			'a language tag'     => ['en-GB', true],
+			'a dotted name'      => ['files_joomla.v6', true],
+			'parent traversal'   => ['..', false],
+			'embedded traversal' => ['../../images/uploads', false],
+			'dot dot inside'     => ['a..b', false],
+			'current directory'  => ['.', false],
+			'a separator'        => ['a/b', false],
+			'a backslash'        => ['a\\b', false],
+			'empty'              => ['', false],
+			'a NUL byte'         => ["a\0b", false],
+			'a newline'          => ["en-GB\n", false],
+			'a stream wrapper'   => ['php://x', false],
+		];
+	}
+
+	#[DataProvider('providePathSegments')]
+	public function testPathSegmentsFromUntrustedSourcesAreValidated(string $segment, bool $expected): void
+	{
+		$this->assertSame($expected, $this->harness->callIsSafePathSegment($segment));
 	}
 
 	private function relativeToScratch(string $pathRelativeToRoot): string

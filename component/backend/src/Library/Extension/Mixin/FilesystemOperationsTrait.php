@@ -111,7 +111,17 @@ trait FilesystemOperationsTrait
 		$path = $this->normalisePath($path);
 		$root = $this->normalisePath(JPATH_ROOT);
 
-		if (!str_starts_with($path, $root))
+		if ($this->pathsAreEqual($path, $root))
+		{
+			return '';
+		}
+
+		/**
+		 * Boundary-aware on purpose. A plain string prefix test has no idea where a path segment ends, so a
+		 * SIBLING folder sharing the root's name — `<root>2/x` against `<root>` — used to be rebased to `/x`,
+		 * which the deletion sinks then resolved back to `<root>/x`: a file the extension does not own.
+		 */
+		if (!$this->isPathInside($path, $root))
 		{
 			return $path;
 		}
@@ -200,6 +210,66 @@ trait FilesystemOperationsTrait
 	}
 
 	/**
+	 * Resolve a path Forced Uninstall is about to delete, or refuse it outright.
+	 *
+	 * This is the single gate every deletion goes through. Joomla's own Folder::delete() and File::delete() run
+	 * Path::check() for the same reason; Onthos does not use them, because it has to be able to remove a
+	 * directory SYMLINK without following it, so it needs an equivalent of its own.
+	 *
+	 * A path is refused when it is a stream wrapper, when it cannot be canonicalised, when it resolves outside
+	 * the site's root, or when it is a core Joomla! path. Otherwise the CANONICAL path is returned, and that —
+	 * not the caller's string — is what gets deleted, so that what was checked is what is acted on.
+	 *
+	 * @param   string  $path  The path the caller wants to delete.
+	 *
+	 * @return  string|null  The canonical path to delete, or NULL if it must be refused.
+	 * @since   1.1.0
+	 */
+	private function resolveDeletionTarget(string $path): ?string
+	{
+		/**
+		 * A stream wrapper is never something we installed. realpath() already fails on `phar://` and friends,
+		 * so this is belt and braces — but it is the kind of belt worth having in front of a recursive delete.
+		 */
+		if (preg_match('#^[a-z][a-z0-9+.\-]+://#i', $this->normalisePath($path)) === 1)
+		{
+			return null;
+		}
+
+		$target = $this->canonicalisePath($path);
+
+		if ($target === null || $this->isProtectedCanonicalPath($target))
+		{
+			return null;
+		}
+
+		return $target;
+	}
+
+	/**
+	 * Is this a single path segment we are willing to build a filesystem path out of?
+	 *
+	 * Used on the values Onthos does not control — an extension's `element` and `folder` columns, and a
+	 * manifest's language `tag` — before they are interpolated into a path which a Forced Uninstall may later
+	 * delete. Refusing them here catches what the deletion gate cannot: a crafted `element` such as
+	 * `../../images/uploads` resolves to a path which IS inside the site root, so containment alone says yes.
+	 *
+	 * @param   string  $segment  The value to check.
+	 *
+	 * @return  bool
+	 * @since   1.1.0
+	 */
+	private function isSafePathSegment(string $segment): bool
+	{
+		if ($segment === '' || $segment === '.' || str_contains($segment, '..'))
+		{
+			return false;
+		}
+
+		return preg_match('/^[A-Za-z0-9_.\-]+$/D', $segment) === 1;
+	}
+
+	/**
 	 * Is the path provided one which Forced Uninstall must never delete?
 	 *
 	 * A path is protected when it is the site's root, one of the known Joomla! core directories, one of the core
@@ -213,6 +283,25 @@ trait FilesystemOperationsTrait
 	 * @since   1.1.0
 	 */
 	private function isProtectedPath(string $fileOrDir): bool
+	{
+		$target = $this->canonicalisePath($fileOrDir);
+
+		// We could not work out where this path really is. Refuse it.
+		if ($target === null)
+		{
+			return true;
+		}
+
+		return $this->isProtectedCanonicalPath($target);
+	}
+
+	/**
+	 * The site root, the core directories and the core files, all canonical.
+	 *
+	 * @return  array{0: array<string>, 1: array<string>, 2: array<string>}
+	 * @since   1.1.0
+	 */
+	private function getProtectedPaths(): array
 	{
 		static $roots;
 		static $coreDirs;
@@ -277,13 +366,23 @@ trait FilesystemOperationsTrait
 			$coreFiles = $this->canonicaliseAll($candidates);
 		}
 
-		$target = $this->canonicalisePath($fileOrDir);
+		return [$roots, $coreDirs, $coreFiles];
+	}
 
-		// We could not work out where this path really is. Refuse it.
-		if ($target === null)
-		{
-			return true;
-		}
+	/**
+	 * The body of isProtectedPath(), for a path which has ALREADY been canonicalised.
+	 *
+	 * Split out so that resolveDeletionTarget() can canonicalise once instead of twice: a Forced Uninstall
+	 * walks every file of an extension, and realpath() is a syscall.
+	 *
+	 * @param   string  $target  The canonical path to test.
+	 *
+	 * @return  bool  TRUE if the path must not be deleted.
+	 * @since   1.1.0
+	 */
+	private function isProtectedCanonicalPath(string $target): bool
+	{
+		[$roots, $coreDirs, $coreFiles] = $this->getProtectedPaths();
 
 		$isInsideRoot = false;
 

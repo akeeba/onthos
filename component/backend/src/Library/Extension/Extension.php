@@ -518,6 +518,21 @@ abstract class Extension implements ExtensionInterface
 			return;
 		}
 
+		/**
+		 * `element` and `folder` come straight out of `#__extensions`, and every path this object reports is
+		 * built by interpolating them. A crafted value such as `../../images/uploads` would produce a path which
+		 * IS inside the site root, so the deletion gate's containment check would wave it through. We therefore
+		 * refuse to work out any path at all for a row we cannot trust, which leaves the extension listed but
+		 * with nothing for a Forced Uninstall to delete.
+		 */
+		if (
+			!$this->isSafePathSegment((string) $this->element)
+			|| (!empty($this->folder) && !$this->isSafePathSegment((string) $this->folder))
+		)
+		{
+			return;
+		}
+
 		// Extension important directories, autodetected
 		$this->populateDefaultExtensionPaths();
 
@@ -856,6 +871,25 @@ abstract class Extension implements ExtensionInterface
 	 * @return  void
 	 * @since   1.0.0
 	 */
+	/**
+	 * Read a manifest node's `tag` attribute, and refuse it if it is not a plain language tag.
+	 *
+	 * The tag is interpolated straight into a language file path which a Forced Uninstall may delete, so
+	 * `tag="en-GB/../.."` would walk out of the language folder. Containment alone does not catch it: the
+	 * result still lands inside the site root.
+	 *
+	 * @param   SimpleXMLElement  $node  The manifest node to read.
+	 *
+	 * @return  string|null  The language tag, or NULL if the caller should skip this node.
+	 * @since   1.1.0
+	 */
+	final protected function getSafeLanguageTag(SimpleXMLElement $node): ?string
+	{
+		$tag = $this->getXMLAttribute($node, 'tag', 'en-GB');
+
+		return $this->isSafePathSegment((string) $tag) ? (string) $tag : null;
+	}
+
 	final protected function addAlternativeLanguageFiles(string $client, string ...$files): void
 	{
 		// Automatically remove language files for not installed languages (these files are NOT copied on installation)

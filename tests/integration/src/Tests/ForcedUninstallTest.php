@@ -159,11 +159,18 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 
 		$this->assertFileExists($upload);
 
-		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('files_e2ecoredir')]);
+		$landing = $this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('files_e2ecoredir')]);
 
 		$this->assertNull($this->extensionRow($this->fixtureId('files_e2ecoredir')));
 		$this->assertDirectoryDoesNotExist($root . '/e2e_owned', "The extension's own folder is still there.");
 		$this->assertFileExists($upload, "Forced Uninstall deleted the site's own content from images/.");
+
+		// A Forced Uninstall which quietly skipped something is worse than one which failed.
+		$messages = implode("\n", $this->allSystemMessages($landing));
+		$warning  = strstr($this->languageString('COM_ONTHOS_ITEM_WARN_REFUSED_PATHS'), '%', true);
+
+		$this->assertStringContainsString($warning, $messages, 'The refusal was not reported at all.');
+		$this->assertStringContainsString('images', $messages, 'The refusal did not name images/.');
 	}
 
 	/**
