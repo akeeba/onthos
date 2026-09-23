@@ -105,8 +105,6 @@ class IssueDetectionTest extends AbstractE2ETestCase
 	 */
 	public function testAnExtensionWhoseManifestWasDeletedIsReportedAsHavingNoManifest(): void
 	{
-		$this->knownBug('noxmlmanifest-never-reported');
-
 		$this->assertContains('noxmlmanifest', $this->reportedIssues($this->fixtureId('e2enomanifest')));
 	}
 

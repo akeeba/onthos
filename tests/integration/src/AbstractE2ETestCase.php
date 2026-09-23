@@ -43,9 +43,6 @@ abstract class AbstractE2ETestCase extends TestCase
 	 * Every diagnosis was confirmed against a real site, not inferred.
 	 */
 	protected const KNOWN_BUGS = [
-		'noxmlmanifest-never-reported' => 'Extension::init() sets $manifestPath from getManifestXMLPath(), which returns '
-			. 'NULL when the manifest file does not exist; NoXMLManifest::doTest() returns false whenever the path is '
-			. 'NULL. So the one situation the issue exists for — the manifest is gone — can never be reported.',
 		'wrongparent-never-reported'   => "WrongParent::doTest() returns false unless the extension's type IS 'package' "
 			. "(`type !== 'package'` looks inverted), but AdoptionHelper::hasWrongPackageId() is only ever true for a "
 			. 'package\'s CHILDREN. The `isCore() === null` half of the guard can never be true either (isCore() '

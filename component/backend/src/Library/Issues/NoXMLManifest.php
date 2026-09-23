@@ -40,14 +40,30 @@ class NoXMLManifest extends AbstractIssue implements IssueInterface
 	 */
 	public function doTest(): bool
 	{
-		$manifestPath = $this->extension->getManifestPath();
-
-		if ($manifestPath === null)
+		/**
+		 * A Leftover extension — a row whose files are not on the site at all — has no manifest either, by
+		 * definition. Reporting that as a separate CRITICAL issue tells the user nothing they are not already
+		 * being told, and Leftover is the issue which describes the situation and offers the fix. Deferring
+		 * to that class, rather than re-deriving "nothing is installed" here, keeps the two from drifting.
+		 */
+		if ((new Leftover($this->extension))->doTest())
 		{
 			return false;
 		}
 
-		return !$this->extension->fileReallyExists(JPATH_ROOT . '/' . $manifestPath);
+		/**
+		 * Ask for the manifest itself, not for its path.
+		 *
+		 * getManifestPath() is NULL exactly when no manifest was found where Joomla! looks for one — which is
+		 * the situation this issue exists to report. Treating that as "nothing to test here" made the issue
+		 * unreportable, so an extension whose XML had been deleted was only ever flagged as Orphaned.
+		 *
+		 * getManifest() answers the question the user actually has: is there a manifest Joomla! can use? It
+		 * is NULL when the file is missing, unreadable, not valid XML, or not an `<extension>` document. The
+		 * advice is the same in every one of those cases, and it is what this issue's template says:
+		 * reinstall the extension.
+		 */
+		return $this->extension->getManifest() === null;
 	}
 
 	/**
