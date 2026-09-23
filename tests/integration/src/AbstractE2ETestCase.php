@@ -50,11 +50,6 @@ abstract class AbstractE2ETestCase extends TestCase
 			. "(`type !== 'package'` looks inverted), but AdoptionHelper::hasWrongPackageId() is only ever true for a "
 			. 'package\'s CHILDREN. The `isCore() === null` half of the guard can never be true either (isCore() '
 			. 'returns bool). An extension claimed by one package but assigned to another is never reported.',
-		'blockchilduninstall-not-removed' => 'UninstallTrait::unblockChildUninstallInPackage() reads '
-			. '$package->getManifestPath(), which Extension::init() has rebased to a path RELATIVE to JPATH_ROOT '
-			. '(administrator/manifests/packages/…). @is_file() resolves it against the working directory '
-			. '(administrator/ in a back-end request), finds nothing, and returns silently. The <blockChildUninstall> '
-			. 'tag stays, and Joomla still refuses to uninstall the child.',
 		'forced-uninstall-leaves-api-folder' => "Component::populateExtensionPathsFromManifest() replaces the default "
 			. 'folder list (which includes api/components/com_x) with folders read from the manifest, and adds '
 			. 'api/components/com_x only when the manifest has an <api><files> section. Joomla creates that folder '

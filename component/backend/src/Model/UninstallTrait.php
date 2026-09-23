@@ -351,6 +351,23 @@ trait UninstallTrait
 	{
 		$filePath = $package->getManifestPath();
 
+		if (empty($filePath))
+		{
+			return;
+		}
+
+		/**
+		 * Resolve the manifest path against the site's root, the way Extension::getManifest() and the rest of
+		 * this trait do.
+		 *
+		 * Extension::init() rebases the value to a path RELATIVE to JPATH_ROOT
+		 * (administrator/manifests/packages/…). Passed to @is_file() as it stands, PHP resolved it against the
+		 * process' working directory — administrator/ during a back-end request — found nothing, and this
+		 * method returned having done nothing at all. The tag stayed in the manifest and Joomla! went on
+		 * refusing to uninstall the child: exactly the case "Unprotect and Uninstall" exists for.
+		 */
+		$filePath = JPATH_ROOT . '/' . ltrim($filePath, '/');
+
 		if (!@is_file($filePath) || !@is_readable($filePath))
 		{
 			return;

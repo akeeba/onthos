@@ -125,8 +125,6 @@ class UninstallTest extends AbstractE2ETestCase
 	 */
 	public function testUnprotectAndUninstallLiftsBlockChildUninstall(): void
 	{
-		$this->knownBug('blockchilduninstall-not-removed');
-
 		$id       = $this->fixtureId('e2eblocked');
 		$manifest = static::$config->getSiteRoot() . '/administrator/manifests/packages/pkg_e2eblock.xml';
 
