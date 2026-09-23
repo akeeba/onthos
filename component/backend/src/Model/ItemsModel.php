@@ -45,6 +45,35 @@ class ItemsModel extends ListModel
 	private array $extensions;
 
 	/**
+	 * The columns this list may be ordered by.
+	 *
+	 * Joomla's ListModel validates `list.ordering` against `filter_fields`, and `filter_fields` legitimately
+	 * contains things which are not columns — `search`, `isCore` and `issues` are filters computed in PHP.
+	 * Ordering by one of those produced `ORDER BY \`issues\``, whose SQL error was swallowed by the try/catch
+	 * around the query, leaving the administrator staring at an empty list with no explanation.
+	 *
+	 * `name` is here although the database ordering is not used for it: getItems() sorts by the TRANSLATED
+	 * name in PHP afterwards.
+	 *
+	 * @var   string[]
+	 * @since 1.1.0
+	 */
+	private const ORDERING_COLUMNS = [
+		'extension_id',
+		'name',
+		'package_id',
+		'type',
+		'element',
+		'folder',
+		'client_id',
+		'enabled',
+		'access',
+		'protected',
+		'locked',
+		'state',
+	];
+
+	/**
 	 * @inheritdoc
 	 * @since 1.0.0
 	 */
@@ -134,10 +163,8 @@ class ItemsModel extends ListModel
 		$this->total = count($this->extensions);
 
 		// Apply ordering in some special cases where the DB ordering does not work.
-		$ordering  = $this->getState('list.ordering') ?? 'extension_id';
-		$direction = $this->getState('list.direction') ?? 'ASC';
-		$direction = is_string($direction) ? strtoupper($direction) : 'ASC';
-		$direction = in_array($direction, ['ASC', 'DESC']) ? $direction : 'ASC';
+		$ordering  = $this->getOrderingColumn();
+		$direction = $this->getOrderingDirection();
 
 		if ($ordering === 'name')
 		{
@@ -355,6 +382,33 @@ class ItemsModel extends ListModel
 	}
 
 	/**
+	 * The column to order the list by: whatever was asked for, if we are allowed to order by it.
+	 *
+	 * @return  string
+	 * @since   1.1.0
+	 */
+	private function getOrderingColumn(): string
+	{
+		$ordering = $this->getState('list.ordering') ?? 'extension_id';
+
+		return \in_array($ordering, self::ORDERING_COLUMNS, true) ? $ordering : 'extension_id';
+	}
+
+	/**
+	 * The direction to order the list in.
+	 *
+	 * @return  string
+	 * @since   1.1.0
+	 */
+	private function getOrderingDirection(): string
+	{
+		$direction = $this->getState('list.direction') ?? 'ASC';
+		$direction = is_string($direction) ? strtoupper($direction) : 'ASC';
+
+		return \in_array($direction, ['ASC', 'DESC'], true) ? $direction : 'ASC';
+	}
+
+	/**
 	 * Clear out the Joomla Installer's object Singleton cache.
 	 *
 	 * This is VERY important when uninstalling multiple extensions. We have discovered that when uninstalling multiple
@@ -399,12 +453,17 @@ class ItemsModel extends ListModel
 		// Filter: Package ID
 		$package_id = $this->getState('filter.package_id', '');
 
-		if ($package_id === '0')
+		/**
+		 * `=== 0`, not `=== '0'`. populateState() casts this to an int, so the string comparison never matched
+		 * and "no package" could not be filtered for — which hid the fact that the SQL below it was missing
+		 * its closing parenthesis and would have failed had it ever run.
+		 */
+		if ($package_id === 0)
 		{
 			$query->where(
 				'(' .
 				$db->quoteName('package_id') . ' IS NULL OR ' .
-				$db->quoteName('package_id') . ' = 0'
+				$db->quoteName('package_id') . ' = 0)'
 			);
 		}
 		elseif ($package_id !== '')
@@ -443,7 +502,9 @@ class ItemsModel extends ListModel
 		// Filter: client_id
 		$client_id = $this->getState('filter.client_id', '');
 
-		if (!empty($client_id))
+		// `!== ''`, not `!empty()`: client 0 is the SITE, and empty() is true for it, so choosing "Site" in
+		// the filter used to do nothing at all.
+		if ($client_id !== '')
 		{
 			$query->where($db->quoteName('client_id') . ' = :client_id')
 				->bind(':client_id', $client_id, ParameterType::INTEGER);
@@ -495,10 +556,8 @@ class ItemsModel extends ListModel
 		}
 
 		// Apply the order
-		$ordering  = $this->getState('list.ordering') ?? 'extension_id';
-		$direction = $this->getState('list.direction') ?? 'ASC';
-		$direction = is_string($direction) ? strtoupper($direction) : 'ASC';
-		$direction = in_array($direction, ['ASC', 'DESC']) ? $direction : 'ASC';
+		$ordering  = $this->getOrderingColumn();
+		$direction = $this->getOrderingDirection();
 
 		$query->order($db->quoteName($ordering) . ' ' . $direction);
 

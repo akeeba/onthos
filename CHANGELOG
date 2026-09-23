@@ -7,6 +7,8 @@ Onthos 1.1.0
 ~ Funnel query construction through a single Helper\DbQuery::create() method
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
+~ Ordering the list by Issues, Core or Search no longer empties it
+~ The Site option of the Application filter, and the No Package option of the Package filter, now work
 # [LOW] A permission refusal returned HTTP 500 instead of 403
 # [LOW] Custom field and menu item clean-up matched more rows than intended, because of LIKE wildcards
 ~ The shipped third party parser keeps its own BSD headers and matches composer.lock again

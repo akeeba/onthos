@@ -38,11 +38,12 @@ trait GetRedirectionTrait
 		}
 
 		$redirect = $this->input->getBase64('redirect', base64_encode($referrer));
-		try
-		{
-			$redirect = @base64_decode($redirect);
-		}
-		catch (\Exception)
+
+		// Strict decoding. base64_decode() does not throw, so the try/catch which used to be here could never
+		// fire; in non-strict mode it silently discards anything it does not recognise and returns a string.
+		$redirect = base64_decode($redirect, true);
+
+		if ($redirect === false)
 		{
 			$redirect = $referrer;
 		}
