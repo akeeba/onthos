@@ -188,23 +188,15 @@ class FilesystemOperationsTraitTest extends TestCase
 	}
 
 	/**
-	 * The docblock of filterFileOrDirArray() promises: "Symlinks will be reported if they exist, even if
-	 * they point to a non-existent location", and its closure says broken links are left for
-	 * fileReallyExists() to judge. But the closure's FIRST check is file_exists(), which follows the link
-	 * and returns false for a dangling one, so the link is dropped before the is_link() branch is reached.
+	 * filterFileOrDirArray() promises: "Symlinks will be reported if they exist, even if they point to a
+	 * non-existent location", and leaves judging the target to fileReallyExists().
 	 *
-	 * Effect: a File extension whose manifest-listed folder is now a dangling symlink loses that entry
-	 * from getDirectories(), so a Forced Uninstall leaves the dangling link behind and the leftover checks
-	 * never see it.
+	 * It matters because a File extension whose manifest-listed folder is now a dangling symlink would
+	 * otherwise lose that entry from getDirectories(): the leftover checks never see the dangling link, and
+	 * a Forced Uninstall — the one thing that could clean it up — leaves it behind.
 	 */
 	public function testABrokenSymlinkIsKeptSoThatItCanBeCleanedUp(): void
 	{
-		$this->knownBug(
-			'FilesystemOperationsTrait::filterFileOrDirArray() tests file_exists() before is_link(); '
-			. 'file_exists() is false for a dangling symlink, so broken links are dropped, contrary to the method\'s '
-			. 'documented contract.'
-		);
-
 		$link = $this->site->symlink($this->site->absolute('gone'), 'dangling');
 
 		$this->assertSame([$link], array_values($this->harness->callFilterDirectoriesArray([JPATH_ROOT . '/' . $link])));

@@ -149,15 +149,24 @@ trait FilesystemOperationsTrait
 		$files = array_filter(
 			$files,
 			function ($file) use ($isFile): bool {
-				if (!@file_exists($file))
-				{
-					return false;
-				}
-
-				// Symlinks are not tested here. Use self::fileReallyExists() to test if they are broken.
+				/**
+				 * Link first, existence second.
+				 *
+				 * file_exists() FOLLOWS a symlink, so it is false for a dangling one. Asking it first
+				 * dropped exactly the broken links this filter promises to keep — and a leftover made of
+				 * dangling links was then invisible to the issue detectors and untouched by a Forced
+				 * Uninstall, which is the one thing that could have cleaned it up.
+				 *
+				 * A link is kept whatever it points at. Use fileReallyExists() to judge that.
+				 */
 				if (@is_link($file))
 				{
 					return true;
+				}
+
+				if (!@file_exists($file))
+				{
+					return false;
 				}
 
 				return $isFile ? @is_file($file) : @is_dir($file);
