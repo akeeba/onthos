@@ -7,6 +7,8 @@ Onthos 1.1.0
 ~ Funnel query construction through a single Helper\DbQuery::create() method
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
+# [LOW] The author URL from an extension's manifest was linked without a scheme allow-list
+# Author e-mail addresses were linked with a bogus "email:" scheme instead of "mailto:"
 # [LOW] Removed a dead error handler template which would have dumped cookies, session and server details
 + The installer now removes obsolete files left behind by older versions
 # [LOW] Exception messages went into the message queue unescaped

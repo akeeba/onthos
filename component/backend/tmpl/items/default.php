@@ -100,6 +100,14 @@ $i         = 0;
 					$author        = $item->manifest_cache->get('author');
 					$authorEmail   = $item->manifest_cache->get('authorEmail');
 					$authorUrl     = $item->manifest_cache->get('authorUrl');
+
+					/**
+					 * The author URL comes out of another extension's manifest. Escaping it stops it breaking
+					 * out of the attribute, but `javascript:` and `data:` survive escaping intact — whether
+					 * they then run is up to the browser, and that is not a bet worth taking on a Super User's
+					 * session. Only http and https are linked; anything else is shown as plain text.
+					 */
+					$authorUrl     = preg_match('#^https?://#i', (string) $authorUrl) === 1 ? $authorUrl : null;
 					$description   = $item->manifest_cache->get('description');
 					?>
 				<tr class="row<?= $i++ % 2; ?>">
@@ -188,12 +196,13 @@ $i         = 0;
 								<?php if (!empty($author) && !empty($authorUrl)): ?>
 									<a href="<?= $this->escape($authorUrl) ?>"
 									   target="_blank"
+									   rel="noopener noreferrer"
 									   class="link-secondary"
 									>
 										<?= $this->escape($author) ?: Text::_('COM_ONTHOS_ITEM_LBL_NOT_APPLICABLE') ?>
 									</a>
 								<?php elseif (!empty($author) && !empty($authorEmail)): ?>
-									<a href="email:<?= $this->escape($authorEmail) ?>"
+									<a href="mailto:<?= $this->escape($authorEmail) ?>"
 									   class="link-secondary"
 									>
 										<?= $this->escape($author) ?: Text::_('COM_ONTHOS_ITEM_LBL_NOT_APPLICABLE') ?>
