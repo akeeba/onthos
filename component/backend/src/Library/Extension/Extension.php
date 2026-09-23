@@ -219,7 +219,16 @@ abstract class Extension implements ExtensionInterface
 
 		$className = __NAMESPACE__ . '\\' . ucfirst($type);
 
-		if (!class_exists($className))
+		/**
+		 * is_subclass_of(), not class_exists().
+		 *
+		 * A row with `type` = "extension" resolved to THIS class, which class_exists() happily confirms, and
+		 * then `new` on an abstract class raised an Error rather than the InvalidArgumentException every other
+		 * unsupported type gets. is_subclass_of() is false for a class against itself, so the base class is
+		 * refused without being named — and so is anything else in this namespace which is not an extension
+		 * type. No list to keep in step with the classes.
+		 */
+		if (!is_subclass_of($className, self::class))
 		{
 			throw new InvalidArgumentException(sprintf('Extension type %s is not supported', $type));
 		}

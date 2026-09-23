@@ -206,3 +206,26 @@ namespace Joomla\CMS\MVC\Model {
 	}
 }
 
+namespace Joomla\Filter {
+	/**
+	 * Only the CMD filter is provided, copied from Joomla's InputFilter::clean(): strip anything which is
+	 * not a letter, digit, underscore, dot or dash, then strip leading dots. Extension::make() uses it to
+	 * sanitise an extension `type` before turning it into a class name, so the exact character set matters.
+	 */
+	if (!class_exists(InputFilter::class, false))
+	{
+		class InputFilter
+		{
+			public function clean($source, $type = 'string')
+			{
+				if (strtoupper($type) !== 'CMD')
+				{
+					return $source;
+				}
+
+				return ltrim((string) preg_replace('/[^A-Z0-9_\.-]/i', '', (string) $source), '.');
+			}
+		}
+	}
+}
+
