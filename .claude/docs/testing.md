@@ -54,6 +54,16 @@ nothing.
 To iterate on component code, re-run `run.sh --keep-containers`. To iterate on *test* code only, the
 bare `phpunit` call is correct and much faster.
 
+### PHP's stat cache is the other one
+
+The site is changed by the web server, in another process and another container. PHP's stat cache in the
+*test* process knows nothing about that, so a test which looks at a path **before** a request — the usual
+"is the fixture really there?" guard — goes on seeing that answer afterwards, and reports a file the
+request deleted as still being there. It reads exactly like a product bug, and it cost an afternoon once.
+
+`Engine\Surfer::send()` calls `clearstatcache(true)` after every request, so this is handled. Anything
+which reaches the site by another route must do the same.
+
 ### Fixtures
 
 `tests/integration/assets/e2e-provision.php` builds every fixture extension and then damages it in one

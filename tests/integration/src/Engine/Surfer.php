@@ -169,7 +169,7 @@ class Surfer
 			$request->setParameter($key, $value);
 		}
 
-		return $this->lastResponse = $request->getResponse();
+		return $this->send($request);
 	}
 
 	/**
@@ -187,7 +187,7 @@ class Surfer
 		$request       = $this->makeRequest('POST', $url, $headers);
 		$request->data = $data;
 
-		return $this->lastResponse = $request->getResponse();
+		return $this->send($request);
 	}
 
 	/**
@@ -205,7 +205,7 @@ class Surfer
 		$request       = $this->makeRequest($verb, $url, $headers);
 		$request->data = $data;
 
-		return $this->lastResponse = $request->getResponse();
+		return $this->send($request);
 	}
 
 	/**
@@ -350,6 +350,29 @@ class Surfer
 	 *
 	 * @return  Request
 	 */
+	/**
+	 * Send a prepared request, remember the response, and forget everything PHP thinks it knows about the
+	 * site's files.
+	 *
+	 * The site is changed by the web server, in another process and another container. PHP's stat cache in
+	 * THIS process knows nothing about that: a test which looks at a path BEFORE the request — as an "is the
+	 * fixture really there?" guard does — keeps seeing that stale answer afterwards, and reports a file the
+	 * request deleted as still being there. It reads exactly like a product bug, and it cost an afternoon
+	 * once already.
+	 *
+	 * @param   Request  $request  The prepared request.
+	 *
+	 * @return  Response
+	 */
+	private function send(Request $request): Response
+	{
+		$response = $request->getResponse();
+
+		clearstatcache(true);
+
+		return $this->lastResponse = $response;
+	}
+
 	protected function makeRequest(string $verb, string $url, array $headers = []): Request
 	{
 		$request                 = new Request($verb, $this->cookieJar, $this->absoluteUrl($url));
