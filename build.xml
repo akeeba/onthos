@@ -46,6 +46,9 @@
         <httpget url="https://raw.githubusercontent.com/nikosdion/joomla_core_extensions/refs/heads/main/extensions.json"
                  dir="${dirs.component}/backend/src"
                  filename="joomla_extensions.json"/>
+        <httpget url="https://raw.githubusercontent.com/nikosdion/joomla_core_extensions/refs/heads/main/tables.json"
+                 dir="${dirs.component}/backend/src"
+                 filename="joomla_tables.json"/>
     </target>
 
 	<target name="compile-css" description="Compile SCSS to minified CSS">

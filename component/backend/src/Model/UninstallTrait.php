@@ -626,6 +626,19 @@ trait UninstallTrait
 	/**
 	 * Uninstalls an extension's database tables.
 	 *
+	 * Only tables the extension can plausibly own get this far: TablesHandlingTrait refuses names qualified with
+	 * another database, and Joomla!'s own core tables, as it reads them. Whatever Onthos lists for an extension is
+	 * therefore exactly what this method drops.
+	 *
+	 * Note on PostgreSQL: the CASCADE is deliberate. PostgreSQL has no session-scoped equivalent of MySQL's
+	 * FOREIGN_KEY_CHECKS. The nearest thing, `SET session_replication_role = 'replica'`, suppresses ALL user
+	 * triggers rather than just the referential-integrity ones, needs superuser rights which a typical shared
+	 * host does not grant, and leaks to later work on the connection if an error stops it being reset. CASCADE
+	 * is the lesser evil: it is per-statement, needs no special rights, and drops only the objects which depend
+	 * on the table being removed. The cost is that a view or another table's foreign key constraint built on top
+	 * of the extension's table goes with it, silently. That is an accepted trade-off for an operation whose whole
+	 * purpose is to remove an extension Joomla! itself cannot.
+	 *
 	 * @param   ExtensionInterface  $extension  The extension we are working with.
 	 *
 	 * @return  void

@@ -9,6 +9,7 @@ namespace Akeeba\Onthos\UnitTest\Library\Extension\Mixin;
 
 defined('_JEXEC') || die;
 
+use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\FilesystemOperationsTrait;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\TablesHandlingTrait;
 use SimpleXMLElement;
 
@@ -22,9 +23,36 @@ use SimpleXMLElement;
 final class TablesHandlingHarness
 {
 	use TablesHandlingTrait;
+	use FilesystemOperationsTrait;
 
-	public function __construct(public string $type = 'component', public string $element = 'com_e2etest')
+	public function __construct(
+		public string $type = 'component',
+		public string $element = 'com_e2etest',
+		public ?string $folder = null,
+		public int $client_id = 1,
+		private bool $isCore = false,
+		private string $prefix = 'jos_'
+	) {}
+
+	/**
+	 * Provided by the real Extension class.
+	 */
+	public function isCore(): bool
 	{
+		return $this->isCore;
+	}
+
+	/**
+	 * There is no Joomla! application in the unit suite, so the prefix is injected instead.
+	 */
+	protected function getTablePrefix(): string
+	{
+		return $this->prefix;
+	}
+
+	public function callGetExtensionBasePath(): ?string
+	{
+		return $this->getExtensionBasePath();
 	}
 
 	public function parseSqlFile(string $file): void

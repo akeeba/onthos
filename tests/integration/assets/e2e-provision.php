@@ -424,6 +424,7 @@ $fixturePlugins = [
 	'e2eblocked',
 ];
 $fixtureComponents = ['com_e2ecomp', 'com_e2eforced'];
+$fixtureGreedy     = 'com_e2egreedy';
 $fixtureModules    = ['mod_e2emod'];
 $fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock'];
 $fixtureFiles      = ['files_e2ecoredir'];
@@ -484,7 +485,7 @@ foreach ($fixturePlugins as $element)
 	@unlink(JPATH_ADMINISTRATOR . '/language/en-GB/plg_system_' . $element . '.sys.ini');
 }
 
-foreach ($fixtureComponents as $element)
+foreach (array_merge($fixtureComponents, [$fixtureGreedy]) as $element)
 {
 	rrmdir(JPATH_ADMINISTRATOR . '/components/' . $element);
 	rrmdir(JPATH_ROOT . '/components/' . $element);
@@ -606,6 +607,50 @@ foreach ($fixtureComponents as $element)
 	}
 }
 
+// A component whose install SQL also names a CORE Joomla table (#__users), a table in ANOTHER
+// database, and whose manifest points a <schemapath> at a different component's sql folder. Forced
+// Uninstall must drop only #__e2egreedy_items. Security audit finding H2.
+$dir = "$stageDir/$fixtureGreedy";
+writeTree(
+	$dir,
+	[
+		'admin/sql/install.mysql.utf8.sql'   => "CREATE TABLE IF NOT EXISTS `#__e2egreedy_items` (\n  `id` int NOT NULL AUTO_INCREMENT,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\nCREATE TABLE IF NOT EXISTS `#__users` (\n  `id` int NOT NULL\n);\n\nCREATE TABLE IF NOT EXISTS #__e2egreedy_bare (\n  `id` int NOT NULL\n);\n",
+		'admin/sql/uninstall.mysql.utf8.sql' => "DROP TABLE IF EXISTS `#__e2egreedy_items`;\n",
+		'admin/e2egreedy.php'                => "<?php\ndefined('_JEXEC') || die;\necho 'E2E component';\n",
+		'site/e2egreedy.php'                 => "<?php\ndefined('_JEXEC') || die;\necho 'E2E component';\n",
+		'e2egreedy.xml'                      => <<<XML
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+	<name>com_e2egreedy</name>
+	<author>Onthos E2E</author>
+	<creationDate>2026-01-01</creationDate>
+	<version>1.0.0</version>
+	<description>Onthos end-to-end fixture</description>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<update>
+		<schemas>
+			<schemapath type="mysql">../com_e2eforced/sql</schemapath>
+		</schemas>
+	</update>
+	<files folder="site">
+		<filename>e2egreedy.php</filename>
+	</files>
+	<administration>
+		<files folder="admin">
+			<filename>e2egreedy.php</filename>
+			<folder>sql</folder>
+		</files>
+	</administration>
+</extension>
+XML,
+	]
+);
+installFromDirectory($dir);
+
 // A site module, with two instances of it placed by hand below.
 $dir = "$stageDir/mod_e2emod";
 writeTree($dir, moduleSource('mod_e2emod'));
@@ -655,7 +700,7 @@ foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchi
 	$ids[$element] = extensionId('plugin', $element, 'system');
 }
 
-foreach (array_merge($fixtureComponents, $fixtureModules, $fixturePackages) as $element)
+foreach (array_merge($fixtureComponents, [$fixtureGreedy], $fixtureModules, $fixturePackages) as $element)
 {
 	$ids[$element] = extensionId(str_starts_with($element, 'com_') ? 'component' : (str_starts_with($element, 'mod_') ? 'module' : 'package'), $element);
 }

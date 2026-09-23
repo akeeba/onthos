@@ -10,7 +10,7 @@
 Build uses **Phing** with shared build infrastructure imported from `../buildfiles/phing/common.xml`, so the `buildfiles` repository must be checked out as a sibling directory.
 
 ```bash
-phing update-core-ext  # Regenerate src/joomla_extensions.json (canonical core extension list — generated, do not hand-edit)
+phing update-core-ext  # Regenerate src/joomla_extensions.json and src/joomla_tables.json (canonical core extension and core table lists — generated, do not hand-edit)
 ```
 
 ## Tests

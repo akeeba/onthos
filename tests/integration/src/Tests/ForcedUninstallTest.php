@@ -166,6 +166,46 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 		$this->assertFileExists($upload, "Forced Uninstall deleted the site's own content from images/.");
 	}
 
+	/**
+	 * com_e2egreedy's install SQL names `#__users` and an unquoted `#__e2egreedy_bare` alongside its own
+	 * table, and its manifest points a <schemapath> at com_e2eforced's sql folder. A Forced Uninstall must
+	 * drop what the extension owns and nothing else — dropping #__users would take every user account on
+	 * the site with it, irreversibly. Security audit finding H2.
+	 */
+	public function testForcedUninstallDropsOnlyTheExtensionsOwnTables(): void
+	{
+		$id = $this->fixtureId('com_e2egreedy');
+
+		$this->assertTableExists('#__e2egreedy_items');
+		$this->assertTableExists('#__e2eforced_items');
+
+		$userCount = (int) $this->db()->value('SELECT COUNT(*) FROM `#__users`');
+
+		$this->assertGreaterThan(0, $userCount, 'The fixture site has no users; this test proves nothing.');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$id]);
+
+		$this->assertNull($this->extensionRow($id), 'The #__extensions row is still there.');
+		$this->assertTableDoesNotExist('#__e2egreedy_items');
+		$this->assertTableExists('#__users');
+		$this->assertSame($userCount, (int) $this->db()->value('SELECT COUNT(*) FROM `#__users`'), 'User accounts were lost.');
+		$this->assertTableExists('#__e2eforced_items');
+		$this->assertNotNull($this->extensionRow($this->fixtureId('com_e2eforced')), 'The other component was harmed.');
+	}
+
+	/**
+	 * `#` starts a comment in MySQL, so an unquoted `CREATE TABLE #__name (` used to be parsed as the table
+	 * name `#__name (`. Its real table was therefore never dropped. Known issue #5.
+	 */
+	public function testAnUnquotedTableNameIsStillTheExtensionsOwnTable(): void
+	{
+		$this->assertTableExists('#__e2egreedy_bare');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('com_e2egreedy')]);
+
+		$this->assertTableDoesNotExist('#__e2egreedy_bare');
+	}
+
 	private function assertTableExists(string $table): void
 	{
 		$this->assertTrue($this->tableExists($table), "Table $table does not exist.");
