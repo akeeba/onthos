@@ -198,4 +198,244 @@ trait FilesystemOperationsTrait
 
 		return rtrim($path, '/\\');
 	}
+
+	/**
+	 * Is the path provided one which Forced Uninstall must never delete?
+	 *
+	 * A path is protected when it is the site's root, one of the known Joomla! core directories, one of the core
+	 * files which live in a root folder, or — crucially — anything we cannot prove to be inside the site's root.
+	 * Refusing the unprovable is deliberate: a manifest entry such as `../../x` or a path we cannot canonicalise
+	 * has no business being recursively deleted.
+	 *
+	 * @param   string  $fileOrDir  The path to test.
+	 *
+	 * @return  bool  TRUE if the path must not be deleted.
+	 * @since   1.1.0
+	 */
+	private function isProtectedPath(string $fileOrDir): bool
+	{
+		static $roots;
+		static $coreDirs;
+		static $coreFiles;
+
+		$roots ??= $this->canonicaliseAll(
+			[
+				JPATH_ROOT,
+				defined('JPATH_PUBLIC') ? JPATH_PUBLIC : JPATH_ROOT,
+			]
+		);
+
+		$coreDirs ??= $this->canonicaliseAll(
+			[
+				defined('JPATH_PUBLIC') ? JPATH_PUBLIC : JPATH_ROOT,
+				JPATH_CONFIGURATION,
+				JPATH_ADMINISTRATOR,
+				JPATH_LIBRARIES,
+				JPATH_PLUGINS,
+				JPATH_THEMES,
+				JPATH_CACHE,
+				JPATH_MANIFESTS,
+				JPATH_API,
+				JPATH_CLI,
+				JPATH_ROOT . '/api',
+				JPATH_ROOT . '/cli',
+				JPATH_ROOT . '/components',
+				JPATH_ROOT . '/images',
+				JPATH_ROOT . '/includes',
+				JPATH_ROOT . '/language',
+				JPATH_ROOT . '/layouts',
+				JPATH_ROOT . '/libraries',
+				JPATH_ROOT . '/media',
+				JPATH_ROOT . '/modules',
+				JPATH_ROOT . '/plugins',
+				JPATH_ROOT . '/templates',
+				JPATH_ROOT . '/tmp',
+				JPATH_ADMINISTRATOR . '/cache',
+				JPATH_ADMINISTRATOR . '/components',
+				JPATH_ADMINISTRATOR . '/help',
+				JPATH_ADMINISTRATOR . '/includes',
+				JPATH_ADMINISTRATOR . '/language',
+				JPATH_ADMINISTRATOR . '/logs',
+				JPATH_ADMINISTRATOR . '/manifests',
+				JPATH_ADMINISTRATOR . '/modules',
+				JPATH_ADMINISTRATOR . '/templates',
+			]
+		);
+
+		if ($coreFiles === null)
+		{
+			$candidates = [JPATH_CONFIGURATION . '/configuration.php'];
+
+			foreach ([JPATH_ROOT, defined('JPATH_PUBLIC') ? JPATH_PUBLIC : JPATH_ROOT, JPATH_ADMINISTRATOR, JPATH_API] as $folder)
+			{
+				foreach (['index.php', '.htaccess', 'htaccess.txt', 'web.config', 'web.config.txt'] as $file)
+				{
+					$candidates[] = $folder . '/' . $file;
+				}
+			}
+
+			$coreFiles = $this->canonicaliseAll($candidates);
+		}
+
+		$target = $this->canonicalisePath($fileOrDir);
+
+		// We could not work out where this path really is. Refuse it.
+		if ($target === null)
+		{
+			return true;
+		}
+
+		$isInsideRoot = false;
+
+		foreach ($roots as $root)
+		{
+			// The site's root itself. Immediate TRUE, so that it does not fall through the containment test.
+			if ($this->pathsAreEqual($target, $root))
+			{
+				return true;
+			}
+
+			$isInsideRoot = $isInsideRoot || $this->isPathInside($target, $root);
+		}
+
+		// Anything outside the site's root is refused, whether or not it is a core path.
+		if (!$isInsideRoot)
+		{
+			return true;
+		}
+
+		foreach (array_merge($coreDirs, $coreFiles) as $protected)
+		{
+			if ($this->pathsAreEqual($target, $protected))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Canonicalise a list of paths, dropping duplicates and anything which cannot be resolved.
+	 *
+	 * @param   array<string>  $paths  The paths to canonicalise.
+	 *
+	 * @return  array<string>
+	 * @since   1.1.0
+	 */
+	private function canonicaliseAll(array $paths): array
+	{
+		return array_values(
+			array_unique(
+				array_filter(
+					array_map($this->canonicalisePath(...), $paths),
+					fn(?string $x) => $x !== null && $x !== ''
+				)
+			)
+		);
+	}
+
+	/**
+	 * Canonicalise a path, resolving `.`, `..` and symlinked parent directories.
+	 *
+	 * The last path segment is deliberately NOT resolved when it is a symlink. This keeps the "delete the link, not
+	 * what it points to" semantics of safeRecursiveUnlink() intact, while still making sure the directory the link
+	 * lives in is a real, unambiguous location.
+	 *
+	 * @param   string  $path  The path to canonicalise.
+	 *
+	 * @return  string|null  The canonical path, or NULL if it cannot be resolved.
+	 * @since   1.1.0
+	 */
+	private function canonicalisePath(string $path): ?string
+	{
+		$path = $this->normalisePath($path);
+
+		if ($path === '' || str_contains($path, "\0"))
+		{
+			return null;
+		}
+
+		// A symlink is resolved as "canonical parent" + "own name", so that the link itself remains the target.
+		if (!@is_link($path))
+		{
+			$real = @realpath($path);
+
+			if ($real !== false)
+			{
+				return $this->normalisePath($real);
+			}
+		}
+
+		$parent = \dirname($path);
+
+		// dirname() is idempotent on filesystem roots; there is nothing left to resolve.
+		if ($parent === $path)
+		{
+			return $path;
+		}
+
+		$realParent = @realpath($parent);
+
+		// The parent does not exist. We cannot prove where this path really is, so we refuse to guess.
+		if ($realParent === false)
+		{
+			return null;
+		}
+
+		return $this->normalisePath($realParent) . '/' . basename($path);
+	}
+
+	/**
+	 * Do two canonical paths refer to the same location?
+	 *
+	 * The comparison is case-insensitive on filesystems which are themselves case-insensitive.
+	 *
+	 * @param   string  $a  The first path.
+	 * @param   string  $b  The second path.
+	 *
+	 * @return  bool
+	 * @since   1.1.0
+	 */
+	private function pathsAreEqual(string $a, string $b): bool
+	{
+		return $this->isCaseInsensitiveFilesystem() ? strcasecmp($a, $b) === 0 : $a === $b;
+	}
+
+	/**
+	 * Is the canonical path $path a descendant of the canonical path $root?
+	 *
+	 * Unlike rebaseToRoot()'s plain string prefix test this is boundary-aware: `/var/www2/x` is not inside
+	 * `/var/www`. A path equal to the root is NOT a descendant of it.
+	 *
+	 * @param   string  $path  The path to test.
+	 * @param   string  $root  The root it should be under.
+	 *
+	 * @return  bool
+	 * @since   1.1.0
+	 */
+	private function isPathInside(string $path, string $root): bool
+	{
+		if ($root === '')
+		{
+			return false;
+		}
+
+		$prefix = rtrim($root, '/') . '/';
+
+		return $this->isCaseInsensitiveFilesystem()
+			? strncasecmp($path, $prefix, \strlen($prefix)) === 0
+			: str_starts_with($path, $prefix);
+	}
+
+	/**
+	 * Is the filesystem we are running on case-insensitive?
+	 *
+	 * @return  bool
+	 * @since   1.1.0
+	 */
+	private function isCaseInsensitiveFilesystem(): bool
+	{
+		return \in_array(PHP_OS_FAMILY, ['Windows', 'Darwin'], true);
+	}
 }

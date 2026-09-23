@@ -688,8 +688,8 @@ trait UninstallTrait
 	 */
 	private function safeRecursiveUnlink(string $fileOrDir): bool
 	{
-		// Make sure we are not removing a core Joomla! directory (trust me, there's a reason!)
-		if ($this->isCoreJoomlaDirectory($fileOrDir))
+		// Make sure we are not removing a core Joomla! path, or anything outside the site's root.
+		if ($this->isProtectedPath($fileOrDir))
 		{
 			return true;
 		}

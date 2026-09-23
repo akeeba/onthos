@@ -613,7 +613,7 @@ installFromDirectory($dir);
 
 // A "file" extension that claims a CORE Joomla folder (images) alongside a folder of its own
 // (e2e_owned). Forced Uninstall must remove e2e_owned and must never touch images/: that is exactly
-// what ItemsModel::isCoreJoomlaDirectory() exists to prevent.
+// what FilesystemOperationsTrait::isProtectedPath() exists to prevent.
 $dir = "$stageDir/files_e2ecoredir";
 writeTree(
 	$dir,

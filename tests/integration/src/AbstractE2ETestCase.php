@@ -70,13 +70,6 @@ abstract class AbstractE2ETestCase extends TestCase
 			. "loaded row ('.category.0'), Asset::loadByName() finds nothing, and delete() returns false. The return "
 			. "value is ignored. The category's asset is then removed along with the component's, leaving an "
 			. 'orphaned category row behind while the uninstall reports success.',
-		'core-directory-guard-never-matches' => 'ItemsModel::isCoreJoomlaDirectory() returns false for EVERY directory: '
-			. '`!@file_exists($f) || !@is_file($f)` is true for any directory (the comment says "or is a file"; '
-			. 'the negation of is_file is inverted). Were that fixed, `$root` is built as rtrim(normalised root . '
-			. "'/') — a whitespace rtrim that keeps the slash — so `\$fileOrDir === \$root` and "
-			. "str_starts_with(\$fileOrDir, \$root . '/') can never match either. Forced Uninstall of an "
-			. 'extension whose manifest names a core folder (images, media, administrator…) deletes that whole '
-			. "folder, including the site's own content in it.",
 		'list-limit-all-shows-five'    => 'ItemsModel::getItems() paginates with `max(list.limit, 5)`. Choosing "All" '
 			. '(limit 0) in the list limit drop-down therefore shows only the first 5 extensions, while the pagination '
 			. 'footer claims every extension is on the page.',

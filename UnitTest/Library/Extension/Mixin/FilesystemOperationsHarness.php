@@ -21,6 +21,9 @@ final class FilesystemOperationsHarness
 		rebaseToRoot as private traitRebaseToRoot;
 		filterFilesArray as private traitFilterFilesArray;
 		filterDirectoriesArray as private traitFilterDirectoriesArray;
+		canonicalisePath as private traitCanonicalisePath;
+		isPathInside as private traitIsPathInside;
+		isProtectedPath as private traitIsProtectedPath;
 	}
 
 	public function callNormalisePath(string $path): string
@@ -41,5 +44,20 @@ final class FilesystemOperationsHarness
 	public function callFilterDirectoriesArray(array $dirs, bool $rebase = true): array
 	{
 		return $this->traitFilterDirectoriesArray($dirs, $rebase);
+	}
+
+	public function callCanonicalisePath(string $path): ?string
+	{
+		return $this->traitCanonicalisePath($path);
+	}
+
+	public function callIsPathInside(string $path, string $root): bool
+	{
+		return $this->traitIsPathInside($path, $root);
+	}
+
+	public function callIsProtectedPath(string $path): bool
+	{
+		return $this->traitIsProtectedPath($path);
 	}
 }

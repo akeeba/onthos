@@ -209,6 +209,119 @@ class FilesystemOperationsTraitTest extends TestCase
 		$this->assertSame([$link], array_values($this->harness->callFilterDirectoriesArray([JPATH_ROOT . '/' . $link])));
 	}
 
+	public function testAnExistingPathIsCanonicalised(): void
+	{
+		$file = $this->site->absolute('a.txt');
+		$this->site->file('a.txt');
+
+		$this->assertSame(realpath($file), $this->harness->callCanonicalisePath($file));
+	}
+
+	public function testRelativeSegmentsAreResolvedAway(): void
+	{
+		$this->site->file('sub/a.txt');
+
+		$this->assertSame(
+			realpath($this->site->absolute('sub/a.txt')),
+			$this->harness->callCanonicalisePath($this->site->absolute('sub/./../sub/a.txt'))
+		);
+	}
+
+	/**
+	 * Forced Uninstall deletes paths which may not exist yet (or any more). A missing leaf whose parent is
+	 * real must still resolve, or nothing could ever be deleted; a missing parent must NOT, because we
+	 * cannot then prove where the path really is.
+	 */
+	public function testAMissingLeafResolvesAgainstItsRealParent(): void
+	{
+		$this->site->dir('sub');
+
+		$this->assertSame(
+			realpath($this->site->absolute('sub')) . '/gone.txt',
+			$this->harness->callCanonicalisePath($this->site->absolute('sub/gone.txt'))
+		);
+	}
+
+	public function testAPathWhoseParentIsMissingCannotBeCanonicalised(): void
+	{
+		$this->assertNull($this->harness->callCanonicalisePath($this->site->absolute('nope/nope/a.txt')));
+	}
+
+	/**
+	 * safeRecursiveUnlink() deletes a symlink itself rather than what it points to, so canonicalising must
+	 * not follow the final link — otherwise the guard would judge the link's target instead of the link.
+	 */
+	public function testTheFinalSymlinkIsNotFollowed(): void
+	{
+		$this->site->file('target.txt');
+		$link = $this->site->absolute('link.txt');
+		$this->site->symlink($this->site->absolute('target.txt'), 'link.txt');
+
+		$this->assertSame(
+			realpath($this->site->absolute('.')) . '/link.txt',
+			$this->harness->callCanonicalisePath($link)
+		);
+	}
+
+	public function testContainmentIsBoundaryAware(): void
+	{
+		$this->assertTrue($this->harness->callIsPathInside('/var/www/html/x', '/var/www/html'));
+		$this->assertFalse($this->harness->callIsPathInside('/var/www/html2/x', '/var/www/html'));
+		$this->assertFalse($this->harness->callIsPathInside('/var/www/html', '/var/www/html'), 'A path is not inside itself.');
+		$this->assertFalse($this->harness->callIsPathInside('/var/www/html/x', ''));
+	}
+
+	/**
+	 * The guard which stands between Forced Uninstall and the site. It used to match nothing at all, so a
+	 * `file` extension whose manifest named <folder>images</folder> had that whole folder — uploads and all
+	 * — deleted. See known-issues.md #1.
+	 */
+	public function testTheSiteRootAndTheCoreFoldersAreProtected(): void
+	{
+		foreach ([JPATH_ROOT, JPATH_ROOT . '/images', JPATH_ROOT . '/media', JPATH_ADMINISTRATOR, JPATH_LIBRARIES] as $path)
+		{
+			@mkdir($path, 0777, true);
+
+			$this->assertTrue($this->harness->callIsProtectedPath($path), "$path must be protected.");
+		}
+	}
+
+	public function testCoreFilesInTheRootFoldersAreProtected(): void
+	{
+		foreach ([JPATH_ROOT . '/configuration.php', JPATH_ROOT . '/index.php', JPATH_ROOT . '/.htaccess', JPATH_ROOT . '/web.config'] as $path)
+		{
+			$this->assertTrue($this->harness->callIsProtectedPath($path), "$path must be protected.");
+		}
+	}
+
+	public function testAnExtensionsOwnFolderIsNotProtected(): void
+	{
+		@mkdir(JPATH_ROOT . '/media', 0777, true);
+		@mkdir(JPATH_ADMINISTRATOR . '/components', 0777, true);
+
+		$this->assertFalse($this->harness->callIsProtectedPath(JPATH_ROOT . '/' . $this->site->dir('e2e_owned')));
+		$this->assertFalse($this->harness->callIsProtectedPath(JPATH_ROOT . '/media/com_example'));
+		$this->assertFalse($this->harness->callIsProtectedPath(JPATH_ADMINISTRATOR . '/components/com_example'));
+	}
+
+	/**
+	 * A manifest entry of `../../x`, or anything else resolving outside the site, is refused rather than
+	 * deleted. The old guard answered "not a core directory, go ahead" for every one of them.
+	 */
+	public function testAnythingOutsideTheSiteRootIsProtected(): void
+	{
+		$this->assertTrue($this->harness->callIsProtectedPath(JPATH_ROOT . '/../..'));
+		$this->assertTrue($this->harness->callIsProtectedPath(JPATH_ROOT . '/media/../../etc'));
+		$this->assertTrue($this->harness->callIsProtectedPath('/etc'));
+		$this->assertTrue($this->harness->callIsProtectedPath(JPATH_ROOT . '2/x'), 'A sibling sharing the root name prefix is outside the root.');
+	}
+
+	public function testAPathWhichCannotBeResolvedIsProtected(): void
+	{
+		$this->assertTrue($this->harness->callIsProtectedPath(''));
+		$this->assertTrue($this->harness->callIsProtectedPath($this->site->absolute('nope/nope/x')));
+	}
+
 	private function relativeToScratch(string $pathRelativeToRoot): string
 	{
 		return substr($pathRelativeToRoot, \strlen($this->site->base()) + 1);

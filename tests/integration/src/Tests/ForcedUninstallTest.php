@@ -149,14 +149,11 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 
 	/**
 	 * files_e2ecoredir's manifest names a folder of its own (e2e_owned) and a CORE folder (images).
-	 * ItemsModel::isCoreJoomlaDirectory() exists so that Forced Uninstall never deletes a core folder —
-	 * and with it everything the administrator ever uploaded there.
+	 * FilesystemOperationsTrait::isProtectedPath() exists so that Forced Uninstall never deletes a core
+	 * folder — and with it everything the administrator ever uploaded there.
 	 */
 	public function testAFileExtensionIsRemovedWithoutTouchingTheCoreFolderItNames(): void
 	{
-		// Skipped up front: while the bug stands, the Forced Uninstall below empties images/.
-		$this->knownBug('core-directory-guard-never-matches');
-
 		$root   = static::$config->getSiteRoot();
 		$upload = $root . '/images/e2e-site-content.txt';
 
