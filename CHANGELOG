@@ -1,41 +1,41 @@
 <?php die() ?>
 Onthos 1.1.0
 ================================================================================
-~ Declare the core.options permission so it can be granted per user group
 ! PHP and Joomla minimum and maximum version compatibility is now enforced
++ Destructive actions are recorded in Joomla's User Actions Log
++ Forced Uninstall reports the paths it refused to delete instead of skipping them silently
++ The installer removes obsolete files from older versions, and adopts the component into its package
 - Removed legacy error handler
-~ Funnel query construction through a single Helper\DbQuery::create() method
+~ Declare the core.options permission so it can be granted per user group
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
-# [MEDIUM] The bundled SQL parser's tests, examples and tooling were installed in a web-reachable folder
-~ Updated greenlion/php-sql-parser to 5.0.0, which is free of the PHP 8.4+ deprecation notices
-+ Destructive actions are now recorded in Joomla's User Actions Log
-~ Ordering the list by Issues, Core or Search no longer empties it
-~ The Site option of the Application filter, and the No Package option of the Package filter, now work
-# [LOW] A permission refusal returned HTTP 500 instead of 403
-# [LOW] Custom field and menu item clean-up matched more rows than intended, because of LIKE wildcards
-~ The shipped third party parser keeps its own BSD headers and matches composer.lock again
-# [LOW] Restored the deny-all .htaccess and web.config in the administrator component folder
-# [LOW] Management toolbar URLs were built from an extension's element without URL-encoding
-# [LOW] The author URL from an extension's manifest was linked without a scheme allow-list
-# Author e-mail addresses were linked with a bogus "email:" scheme instead of "mailto:"
-# [LOW] Removed a dead error handler template which would have dumped cookies, session and server details
-+ The installer now removes obsolete files left behind by older versions, and adopts the component into its package
-# [LOW] Exception messages went into the message queue unescaped
-# [HIGH] Stored XSS: an extension's manifest values and a package child's name were printed unescaped
-# [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped
-~ A package's contents list no longer truncates or mismatches when one of its children is not installed
+~ Funnel query construction through a single Helper\DbQuery::create() method
+~ Updated greenlion/php-sql-parser to 5.0.0, free of the PHP 8.4+ deprecation notices
+~ The bundled parser keeps its own BSD headers and matches composer.lock again
+# [HIGH] Stored XSS: manifest values and a package child's name were printed unescaped
 # [HIGH] Forced Uninstall could delete core Joomla! folders, and everything the site keeps in them
 # [HIGH] Forced Uninstall could drop core Joomla! tables, and tables in other databases
 # [HIGH] Forced Uninstall of a library could delete the Joomla! framework in libraries/src
-# [MEDIUM] Forced Uninstall ignored a file extension's <files target="…"> destination
-# [MEDIUM] A package's Forced Uninstall could resolve a site extension to its administrator namesake
-~ A package's Forced Uninstall no longer cascades into core Joomla! extensions its manifest claims
+# [MEDIUM] The layout URL parameter could include a PHP file from outside the templates folder
+# [MEDIUM] The bundled parser's tests, examples and tooling were installed in a web-reachable folder
+# [MEDIUM] Forced Uninstall ignored a file extension's <files target="..."> destination
 # [MEDIUM] Forced Uninstall deletion paths were not canonicalised or contained at a single gate
-+ Forced Uninstall now tells you which paths it refused to delete, instead of skipping them silently
-~ Forced Uninstall now finds the tables of extensions whose SQL does not quote its table names
-~ Manifest-declared SQL paths are now resolved per extension type, and cannot escape the extension's folder
-# [MEDIUM] The layout URL parameter could make a page include a PHP file from outside the templates folder
+# [MEDIUM] Forced Uninstall cascaded into core Joomla! extensions a package's manifest claimed
+# [MEDIUM] A package's Forced Uninstall could resolve a site extension to its administrator namesake
+# [MEDIUM] Forced Uninstall missed the tables of extensions whose SQL does not quote table names
+# [MEDIUM] Manifest SQL paths were resolved under the component path for every extension type
+# [MEDIUM] A package's contents list truncated when one of its children was not installed
+# [MEDIUM] Ordering the extensions list by Issues, Core or Search returned an empty list
+# [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped
+# [LOW] Exception messages went into the message queue unescaped
+# [LOW] The dead error handler template would have dumped cookies, session and server details
+# [LOW] The author URL from an extension's manifest was linked without a scheme allow-list
+# [LOW] Author e-mail addresses were linked with a bogus "email:" scheme instead of "mailto:"
+# [LOW] Management toolbar URLs were built from an extension's element without URL-encoding
+# [LOW] The administrator component folder had no deny-all .htaccess or web.config
+# [LOW] Custom field and menu item clean-up matched more rows than intended, due to LIKE wildcards
+# [LOW] The Site and No Package options of the list filters did nothing
+# [LOW] A permission refusal returned HTTP 500 instead of 403
 
 Onthos 1.0.3
 ================================================================================
