@@ -36,6 +36,7 @@ Onthos 1.1.0
 # [MEDIUM] Ordering the extensions list by Issues, Core or Search returned an empty list
 # [LOW] IssueManager accepted any class implementing any interface as an issue
 # [LOW] “Partially Installed” was not reported when every declared file, or every folder, was missing
+# [LOW] Plugin and module sub-folders named by the manifest were never tracked
 # [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped
 # [LOW] Exception messages went into the message queue unescaped
 # [LOW] The dead error handler template would have dumped cookies, session and server details

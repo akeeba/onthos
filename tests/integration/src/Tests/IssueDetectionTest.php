@@ -37,6 +37,7 @@ class IssueDetectionTest extends AbstractE2ETestCase
 			'an update site pointing elsewhere'    => ['e2ewrongsite', ['wrongupdatesite']],
 			'media, language and script deleted'   => ['e2edamaged', ['missinglanguage', 'missingmedia', 'noscript', 'orphaned']],
 			'one of two declared files deleted'    => ['e2epartial', ['orphaned', 'partiallyinstalled']],
+			'a declared sub-folder deleted'        => ['e2enofolder', ['orphaned', 'partiallyinstalled']],
 			'a row with no files at all'           => ['e2eleftover', ['leftover']],
 			'a discovered, uninstalled extension'  => ['e2ediscovered', ['discovered']],
 			'a package child detached from it'     => ['e2echild', ['orphaned']],

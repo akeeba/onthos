@@ -269,6 +269,13 @@ function pluginSource(string $element, array $options = []): array
 		$entries[]          = '<filename>kept.php</filename>';
 	}
 
+	if ($options['extraFolder'] ?? false)
+	{
+		// A sub-folder named by the manifest. Deleted after installation: PartiallyInstalled.
+		$files['sub/thing.php'] = "<?php\ndefined('_JEXEC') || die;\n";
+		$entries[]              = '<folder>sub</folder>';
+	}
+
 	if (isset($options['script']))
 	{
 		$class                = 'plgSystem' . ucfirst($element) . 'InstallerScript';
@@ -420,7 +427,7 @@ XML,
 
 $fixturePlugins = [
 	'e2etoggle', 'e2ejuninstall', 'e2eprotected', 'e2enoscript', 'e2eupdates', 'e2ewrongsite', 'e2edamaged',
-	'e2enomanifest', 'e2epartial', 'e2eleftover', 'e2ediscovered', 'e2echild', 'e2estray', 'e2eotherchild',
+	'e2enomanifest', 'e2epartial', 'e2enofolder', 'e2eleftover', 'e2ediscovered', 'e2echild', 'e2estray', 'e2eotherchild',
 	'e2eblocked', 'e2ecorechild', 'e2exss', 'e2emissingchild',
 ];
 $fixtureComponents = ['com_e2ecomp', 'com_e2eforced'];
@@ -561,6 +568,9 @@ $plugins = [
 	'e2enomanifest' => [],
 	// Declares two files; one is deleted after installation: PartiallyInstalled.
 	'e2epartial'    => ['extraFile' => true],
+	// Declares a sub-folder; the FOLDER is deleted after installation: PartiallyInstalled. Plugin
+	// sub-folders named by the manifest used to be ignored altogether (known issue #14).
+	'e2enofolder'   => ['extraFolder' => true],
 	// Its manifest is rewritten below to carry markup in several fields: stored XSS.
 	'e2exss'        => [],
 ];
@@ -905,6 +915,7 @@ rrmdir(JPATH_ROOT . '/media/plg_system_e2edamaged');
 @unlink(JPATH_PLUGINS . '/system/e2edamaged/script.php');
 @unlink(JPATH_PLUGINS . '/system/e2enomanifest/e2enomanifest.xml');
 @unlink(JPATH_PLUGINS . '/system/e2epartial/extra.php');
+rrmdir(JPATH_PLUGINS . '/system/e2enofolder/sub');
 
 setExtensionFields($ids['e2echild'], ['package_id' => 0]);
 setExtensionFields($ids['e2estray'], ['package_id' => $ids['pkg_e2eother']]);

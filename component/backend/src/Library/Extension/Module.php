@@ -72,7 +72,7 @@ class Module extends Extension
 				{
 					$this->files[] = $base . '/' . (string) $item;
 				}
-				elseif ($this->getName() === 'folder')
+				elseif ($item->getName() === 'folder')
 				{
 					$this->directories[] = $base . '/' . (string) $item;
 				}
