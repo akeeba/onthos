@@ -444,7 +444,12 @@ trait UninstallTrait
 
 		$subQuery->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__fields'))
-			->where($db->quoteName('context') . ' LIKE ' . $db->quote($extension->element . '.%'));
+			->where(
+				$db->quoteName('context') . ' LIKE '
+				// escape(…, true) also escapes % and _, which are LIKE wildcards. Every element has an
+				// underscore in it, so `com_foo.%` matched `comXfoo.bar` too — a wider net than intended.
+				. $db->quote($db->escape($extension->element, true) . '.%', false)
+			);
 
 		$query->delete($db->quoteName('#__fields_values'))
 			->where($db->quoteName('field_id') . ' IN (' . $subQuery . ')');
@@ -468,7 +473,12 @@ trait UninstallTrait
 		$query
 			->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__fields'))
-			->where($db->quoteName('context') . ' LIKE ' . $db->quote($extension->element . '.%'));
+			->where(
+				$db->quoteName('context') . ' LIKE '
+				// escape(…, true) also escapes % and _, which are LIKE wildcards. Every element has an
+				// underscore in it, so `com_foo.%` matched `comXfoo.bar` too — a wider net than intended.
+				. $db->quote($db->escape($extension->element, true) . '.%', false)
+			);
 
 		/**
 		 * @var  CMSApplication $app
@@ -502,7 +512,12 @@ trait UninstallTrait
 		$query
 			->select('DISTINCT ' . $db->quoteName('id'))
 			->from($db->quoteName('#__fields_groups'))
-			->where($db->quoteName('context') . ' LIKE ' . $db->quote($extension->element . '.%'));
+			->where(
+				$db->quoteName('context') . ' LIKE '
+				// escape(…, true) also escapes % and _, which are LIKE wildcards. Every element has an
+				// underscore in it, so `com_foo.%` matched `comXfoo.bar` too — a wider net than intended.
+				. $db->quote($db->escape($extension->element, true) . '.%', false)
+			);
 
 		/**
 		 * @var  CMSApplication $app
@@ -571,7 +586,9 @@ trait UninstallTrait
 			->from($db->quoteName('#__menu'))
 			->where(
 				[
-					$db->quoteName('link') . ' LIKE ' . $db->quote('index.php?option=' . $extension->element . '&%'),
+					// As above: the element is escaped for LIKE, the trailing % stays a real wildcard.
+					$db->quoteName('link') . ' LIKE '
+					. $db->quote('index.php?option=' . $db->escape($extension->element, true) . '&%', false),
 					$db->quoteName('link') . ' = ' . $db->quote('index.php?option=' . $extension->element),
 				], 'OR'
 			)

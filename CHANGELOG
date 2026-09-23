@@ -7,6 +7,7 @@ Onthos 1.1.0
 ~ Funnel query construction through a single Helper\DbQuery::create() method
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
+# [LOW] Custom field and menu item clean-up matched more rows than intended, because of LIKE wildcards
 ~ The shipped third party parser keeps its own BSD headers and matches composer.lock again
 # [LOW] Restored the deny-all .htaccess and web.config in the administrator component folder
 # [LOW] Management toolbar URLs were built from an extension's element without URL-encoding
