@@ -47,9 +47,24 @@ abstract class ActionLogHelper
 	 */
 	public static function logExtensionAction(string $languageKey, ExtensionInterface $extension): void
 	{
+		self::log($languageKey, self::snapshotExtension($extension));
+	}
+
+	/**
+	 * Describe an extension for the log, without writing anything yet.
+	 *
+	 * Take the snapshot before a destructive action — a Forced Uninstall deletes the `#__extensions` row, after
+	 * which there is nothing left to describe — and write it afterwards, once you know the action happened.
+	 *
+	 * @param   ExtensionInterface  $extension  The extension to describe.
+	 *
+	 * @return  array<string, mixed>  The values to substitute into the log message.
+	 * @since   1.1.0
+	 */
+	public static function snapshotExtension(ExtensionInterface $extension): array
+	{
 		/**
-		 * Read before the action where possible, but be defensive: by the time a Forced Uninstall is logged
-		 * the extension object may be describing a row which no longer exists.
+		 * Be defensive: the extension object may already be describing a row which no longer exists.
 		 */
 		try
 		{
@@ -60,16 +75,13 @@ abstract class ActionLogHelper
 			$name = $extension->element ?? '';
 		}
 
-		self::log(
-			$languageKey,
-			[
-				'id'      => (int) ($extension->extension_id ?? 0),
-				'title'   => (string) $name,
-				'type'    => (string) ($extension->type ?? ''),
-				'element' => (string) ($extension->element ?? ''),
-				'folder'  => (string) ($extension->folder ?? ''),
-			]
-		);
+		return [
+			'id'      => (int) ($extension->extension_id ?? 0),
+			'title'   => (string) $name,
+			'type'    => (string) ($extension->type ?? ''),
+			'element' => (string) ($extension->element ?? ''),
+			'folder'  => (string) ($extension->folder ?? ''),
+		];
 	}
 
 	/**

@@ -67,8 +67,6 @@ class UninstallTest extends AbstractE2ETestCase
 	 */
 	public function testAFailedUninstallIsNotReportedAsASuccess(): void
 	{
-		$this->knownBug('failed-uninstall-reported-as-success');
-
 		$landing = $this->runListTask($this->superUser(), 'items.juninstall', [$this->fixtureId('e2eprotected')]);
 
 		$this->assertNotContains($this->languageString('COM_ONTHOS_ITEMS_LBL_UNINSTALLED_N_1'), $this->allSystemMessages($landing));

@@ -63,11 +63,11 @@ trait UninstallTrait
 	 *
 	 * @param   ExtensionInterface  $extension
 	 *
-	 * @return  void
+	 * @return  bool  True if the extension was uninstalled; false if Joomla! refused to uninstall it.
 	 * @throws  Exception
 	 * @since   1.0.0
 	 */
-	public function joomlaUninstall(ExtensionInterface $extension): void
+	public function joomlaUninstall(ExtensionInterface $extension): bool
 	{
 		/**
 		 * @var CMSApplication      $app
@@ -80,7 +80,13 @@ trait UninstallTrait
 
 		try
 		{
-			$model->remove([$extension->extension_id]);
+			/**
+			 * ManageModel::remove() returns false when Joomla! refuses: the extension is locked, or its own
+			 * installation script said no. It queues its own message about that, at info level, and it is the
+			 * only thing which tells us the extension is still installed — so we pass it on to the caller
+			 * instead of announcing an uninstallation which did not happen.
+			 */
+			return (bool) $model->remove([$extension->extension_id]);
 		}
 		finally
 		{
@@ -95,11 +101,11 @@ trait UninstallTrait
 	 *
 	 * @param   ExtensionInterface  $extension
 	 *
-	 * @return  void
+	 * @return  bool  True if the extension was uninstalled; false if Joomla! refused to uninstall it.
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	public function uninstall(ExtensionInterface $extension): void
+	public function uninstall(ExtensionInterface $extension): bool
 	{
 		// First, we will unprotect and unlock the extension.
 		$extension->setFieldName('protected', 0);
@@ -129,7 +135,8 @@ trait UninstallTrait
 
 		try
 		{
-			$model->remove([$extension->extension_id]);
+			// As in joomlaUninstall(): a refusal comes back as false, and the caller must not call it a success.
+			return (bool) $model->remove([$extension->extension_id]);
 		}
 		finally
 		{
@@ -147,11 +154,11 @@ trait UninstallTrait
 	 *
 	 * @param   ExtensionInterface  $extension
 	 *
-	 * @return  void
+	 * @return  bool  True if the extension was uninstalled; false if Joomla! refused to uninstall it.
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	public function uninstallNoScript(ExtensionInterface $extension): void
+	public function uninstallNoScript(ExtensionInterface $extension): bool
 	{
 		$scriptFile = $extension->getScriptPath();
 
@@ -164,7 +171,7 @@ trait UninstallTrait
 			throw new \RuntimeException(Text::_('COM_ONTHOS_ITEM_ERR_CANNOT_DELETE', htmlentities($scriptFile)));
 		}
 
-		$this->uninstall($extension);
+		return $this->uninstall($extension);
 	}
 
 	/**
@@ -183,11 +190,11 @@ trait UninstallTrait
 	 *
 	 * @param   ExtensionInterface  $extension
 	 *
-	 * @return  void
+	 * @return  bool  Always true; a Forced Uninstall asks nobody's permission.
 	 * @throws Exception
 	 * @since   1.0.0
 	 */
-	public function uninstallForced(ExtensionInterface $extension): void
+	public function uninstallForced(ExtensionInterface $extension): bool
 	{
 		$this->forcedUninstallDepth++;
 
@@ -204,6 +211,12 @@ trait UninstallTrait
 		{
 			$this->reportRefusedDeletionTargets($extension);
 		}
+
+		/**
+		 * Unlike the other three, this one goes around Joomla! entirely, so there is nobody to refuse it. A
+		 * hard failure throws; the paths and core children it declined to touch are reported above.
+		 */
+		return true;
 	}
 
 	/**

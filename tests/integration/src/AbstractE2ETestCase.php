@@ -50,11 +50,6 @@ abstract class AbstractE2ETestCase extends TestCase
 			. "(`type !== 'package'` looks inverted), but AdoptionHelper::hasWrongPackageId() is only ever true for a "
 			. 'package\'s CHILDREN. The `isCore() === null` half of the guard can never be true either (isCore() '
 			. 'returns bool). An extension claimed by one package but assigned to another is never reported.',
-		'failed-uninstall-reported-as-success' => 'UninstallTrait::joomlaUninstall() and uninstall() ignore the return value '
-			. "of com_installer's ManageModel::remove(), which reports a refusal (locked, protected, blocked by the "
-			. "package, the extension's own script) by queueing a message and returning false. ItemsController::"
-			. 'doUninstall() counts the extension as uninstalled regardless, so the user sees Joomla\'s refusal AND '
-			. '"Uninstalled one extension."',
 		'blockchilduninstall-not-removed' => 'UninstallTrait::unblockChildUninstallInPackage() reads '
 			. '$package->getManifestPath(), which Extension::init() has rebased to a path RELATIVE to JPATH_ROOT '
 			. '(administrator/manifests/packages/…). @is_file() resolves it against the working directory '

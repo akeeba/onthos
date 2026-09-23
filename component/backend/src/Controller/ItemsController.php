@@ -270,6 +270,7 @@ class ItemsController extends BaseController
 		$redirectUri   = $this->getRedirection();
 		$messageType   = null;
 		$numExtensions = 0;
+		$refused       = [];
 
 		try
 		{
@@ -286,17 +287,48 @@ class ItemsController extends BaseController
 				}
 
 				/**
-				 * Logged BEFORE the call. A Forced Uninstall deletes the #__extensions row, after which there
-				 * is nothing left to describe in the log.
+				 * Described BEFORE the call. A Forced Uninstall deletes the #__extensions row, after which
+				 * there is nothing left to describe in the log.
 				 */
-				ActionLogHelper::logExtensionAction(self::UNINSTALL_ACTION_LOG_KEYS[$method] ?? 'COM_ONTHOS_ACTIONLOG_UNINSTALL', $extension);
+				$logEntry = ActionLogHelper::snapshotExtension($extension);
 
-				$model->{$method}($extension);
+				/**
+				 * Joomla! refuses to uninstall a locked extension, and an extension's own installation script
+				 * can refuse as well. The refusal comes back as false — and it means the extension is still
+				 * installed, so it must not be counted, and must not be written to the log as removed.
+				 */
+				if (!$model->{$method}($extension))
+				{
+					$refused[] = $extension->getName() ?: $extension->element;
+
+					continue;
+				}
+
+				ActionLogHelper::log(self::UNINSTALL_ACTION_LOG_KEYS[$method] ?? 'COM_ONTHOS_ACTIONLOG_UNINSTALL', $logEntry);
 
 				$numExtensions++;
 			}
 
 			$message = Text::plural('COM_ONTHOS_ITEMS_LBL_UNINSTALLED_N', $numExtensions);
+
+			if (!empty($refused))
+			{
+				$refusalMessage = Text::sprintf(
+					'COM_ONTHOS_ITEMS_WARN_UNINSTALL_REFUSED',
+					htmlspecialchars(implode(', ', $refused), ENT_COMPAT, 'UTF-8')
+				);
+
+				if ($numExtensions === 0)
+				{
+					// Nothing was uninstalled. The refusal is the only thing which happened; do not dress it up.
+					$message     = $refusalMessage;
+					$messageType = 'warning';
+				}
+				else
+				{
+					$this->app->enqueueMessage($refusalMessage, 'warning');
+				}
+			}
 		}
 		catch (\Throwable $e)
 		{
