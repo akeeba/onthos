@@ -16,16 +16,16 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
 /**
- * Every PHP file under component/ refuses direct web access.
+ * Every PHP file under component/ refuses direct web access, in the canonical spelling.
  *
- * The canonical spelling is `defined('_JEXEC') || die;`. Two files still use the older
- * `defined('_JEXEC') or die();` (the package installer script and the error handler template); both are
- * equivalent guards, so both spellings are accepted: what matters is that the guard is there. The
- * Composer vendor folder is third-party code and is not scanned.
+ * The older `defined('_JEXEC') or die();` is an equivalent guard, and two files used to carry it. Both are
+ * gone — the error handler template was deleted, the installer script converted — so the test now requires
+ * `defined('_JEXEC') || die;` exactly, which is what stops the old spelling creeping back in. The Composer
+ * vendor folder is third-party code and is not scanned.
  */
 class JexecGuardTest extends TestCase
 {
-	private const GUARD_PATTERN = '/defined\(\s*[\'"]_JEXEC[\'"]\s*\)\s*(\|\||or)\s*die\s*(\(\s*\))?\s*;/';
+	private const GUARD_PATTERN = '/defined\(\s*\'_JEXEC\'\s*\)\s*\|\|\s*die;/';
 
 	/**
 	 * @return array<string, array{0: string}>

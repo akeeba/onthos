@@ -6,7 +6,7 @@
  */
 
 // Protect from unauthorized access
-defined('_JEXEC') or die();
+defined('_JEXEC') || die;
 
 use Akeeba\Component\Onthos\Administrator\Model\UpgradeModel;
 use Joomla\CMS\Factory;
