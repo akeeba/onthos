@@ -113,8 +113,6 @@ class IssueDetectionTest extends AbstractE2ETestCase
 	 */
 	public function testAnExtensionAssignedToTheWrongPackageIsReportedAsSuch(): void
 	{
-		$this->knownBug('wrongparent-never-reported');
-
 		$this->assertContains('wrongparent', $this->reportedIssues($this->fixtureId('e2estray')));
 	}
 

@@ -42,8 +42,16 @@ class WrongParent extends AbstractIssue implements IssueInterface
 	 */
 	public function doTest(): bool
 	{
-		// Packages and core extensions are exempt by definition
-		if ($this->extension->type !== 'package' || $this->extension->isCore() === null)
+		/**
+		 * Packages and core extensions are exempt by definition.
+		 *
+		 * Both halves of this used to be wrong. `type !== 'package'` let ONLY packages through, while
+		 * AdoptionHelper::hasWrongPackageId() is only ever true for a package's CHILDREN — a package has no
+		 * parent package to be wrong about. And `isCore() === null` can never be true, because isCore()
+		 * returns a bool. Between them the issue could not fire at all: a plugin listed in one package's
+		 * manifest whose `package_id` names another was reported with no issue whatsoever.
+		 */
+		if ($this->extension->type === 'package' || $this->extension->isCore())
 		{
 			return false;
 		}

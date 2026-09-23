@@ -20,6 +20,7 @@ Onthos 1.1.0
 # [HIGH] An uninstallation Joomla! refused was reported — and logged — as a success
 # [HIGH] “Unprotect and Uninstall” did not lift the parent package's <blockChildUninstall>
 # [MEDIUM] The “No XML Manifest” issue could never be reported
+# [MEDIUM] The “Wrong Package” issue could never be reported
 # [MEDIUM] The layout URL parameter could include a PHP file from outside the templates folder
 # [MEDIUM] The bundled parser's tests, examples and tooling were installed in a web-reachable folder
 # [MEDIUM] Forced Uninstall ignored a file extension's <files target="..."> destination

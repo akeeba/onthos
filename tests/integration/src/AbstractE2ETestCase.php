@@ -43,10 +43,6 @@ abstract class AbstractE2ETestCase extends TestCase
 	 * Every diagnosis was confirmed against a real site, not inferred.
 	 */
 	protected const KNOWN_BUGS = [
-		'wrongparent-never-reported'   => "WrongParent::doTest() returns false unless the extension's type IS 'package' "
-			. "(`type !== 'package'` looks inverted), but AdoptionHelper::hasWrongPackageId() is only ever true for a "
-			. 'package\'s CHILDREN. The `isCore() === null` half of the guard can never be true either (isCore() '
-			. 'returns bool). An extension claimed by one package but assigned to another is never reported.',
 		'forced-uninstall-leaves-api-folder' => "Component::populateExtensionPathsFromManifest() replaces the default "
 			. 'folder list (which includes api/components/com_x) with folders read from the manifest, and adds '
 			. 'api/components/com_x only when the manifest has an <api><files> section. Joomla creates that folder '
