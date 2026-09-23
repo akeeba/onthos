@@ -421,12 +421,12 @@ XML,
 $fixturePlugins = [
 	'e2etoggle', 'e2ejuninstall', 'e2eprotected', 'e2enoscript', 'e2eupdates', 'e2ewrongsite', 'e2edamaged',
 	'e2enomanifest', 'e2epartial', 'e2eleftover', 'e2ediscovered', 'e2echild', 'e2estray', 'e2eotherchild',
-	'e2eblocked', 'e2ecorechild', 'e2exss',
+	'e2eblocked', 'e2ecorechild', 'e2exss', 'e2emissingchild',
 ];
 $fixtureComponents = ['com_e2ecomp', 'com_e2eforced'];
 $fixtureGreedy     = 'com_e2egreedy';
 $fixtureModules    = ['mod_e2emod'];
-$fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock', 'pkg_e2ecore', 'pkg_e2exss'];
+$fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock', 'pkg_e2ecore', 'pkg_e2exss', 'pkg_e2emissing'];
 $fixtureFiles      = ['files_e2ecoredir', 'files_e2etarget'];
 $fixtureLibraries  = ['e2elib'];
 
@@ -586,6 +586,8 @@ $packages = [
 	'pkg_e2ecore'  => [['e2ecorechild'], false],
 	// Its child's #__extensions.name and its manifest are rewritten below to carry markup: stored XSS.
 	'pkg_e2exss'   => [['e2exsschild'], false],
+	// Its manifest is rewritten below to name a child which was never installed: MissingChildren.
+	'pkg_e2emissing' => [['e2emissingchild'], false],
 ];
 
 foreach ($packages as $element => [$children, $block])
@@ -700,6 +702,24 @@ XML,
 	]
 );
 installFromDirectory($dir);
+
+// pkg_e2emissing names a child which does not exist on the site, so one of its children resolves to no
+// #__extensions row at all: MissingChildren, which is what hasMissingSubextensions() is for.
+//
+// The absent child is listed FIRST on purpose. getSubextensionsWithMeta() walks the declared criteria and
+// the resolved extensions BY INDEX, so if the unresolved ones are dropped rather than kept as NULLs the two
+// arrays stop lining up: the list truncates to one entry and the real child disappears from the package's
+// contents altogether.
+$missingManifest = JPATH_MANIFESTS . '/packages/pkg_e2emissing.xml';
+file_put_contents(
+	$missingManifest,
+	str_replace(
+		'<file type="plugin" id="e2emissingchild"',
+		"<file type=\"plugin\" id=\"e2eabsent\" group=\"system\">plg_system_e2eabsent.zip</file>\n\t\t"
+		. '<file type="plugin" id="e2emissingchild"',
+		file_get_contents($missingManifest)
+	)
+);
 
 // ---------------------------------------------------------------------------
 // Stored XSS fixtures. Everything Onthos prints about an extension comes out of an XML manifest or the
@@ -829,7 +849,7 @@ writeTree(JPATH_ROOT . '/images', ['e2e-site-content.txt' => "An administrator's
 
 $ids = [];
 
-foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchild', 'e2eblocked', 'e2ecorechild', 'e2exsschild']) as $element)
+foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchild', 'e2eblocked', 'e2ecorechild', 'e2exsschild', 'e2emissingchild']) as $element)
 {
 	$ids[$element] = extensionId('plugin', $element, 'system');
 }

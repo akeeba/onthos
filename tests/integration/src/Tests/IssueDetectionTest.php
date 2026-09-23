@@ -42,6 +42,7 @@ class IssueDetectionTest extends AbstractE2ETestCase
 			'a package child detached from it'     => ['e2echild', ['orphaned']],
 			'a healthy package child'              => ['e2eotherchild', []],
 			'a healthy package'                    => ['pkg_e2eother', []],
+			'a package missing one child'          => ['pkg_e2emissing', ['missingchildren']],
 			'a healthy component'                  => ['com_e2ecomp', ['orphaned']],
 			'a healthy module'                     => ['mod_e2emod', ['orphaned']],
 		];
@@ -51,6 +52,50 @@ class IssueDetectionTest extends AbstractE2ETestCase
 	public function testTheFixtureIsReportedWithExactlyItsDefects(string $element, array $expected): void
 	{
 		$this->assertSame($expected, $this->reportedIssues($this->fixtureId($element)));
+		$this->assertNoNewOnthosPhpErrors();
+	}
+
+	/**
+	 * pkg_e2emissing's manifest names two children and only one of them exists on the site.
+	 *
+	 * Until this was fixed, Package::populateSubExtensions() array_filter()ed the unresolved children away,
+	 * so hasMissingSubextensions() — whose entire job is to COUNT them — could never find any, and this
+	 * ERROR-severity issue could never fire on any site.
+	 */
+	public function testAPackageMissingOneOfItsChildrenIsReportedAsSuch(): void
+	{
+		$this->assertContains('missingchildren', $this->reportedIssues($this->fixtureId('pkg_e2emissing')));
+	}
+
+	/**
+	 * The same bug, from the other side. getSubextensionsWithMeta() pairs the declared children with the
+	 * resolved ones BY INDEX. With the unresolved ones dropped instead of kept as NULLs the two arrays
+	 * stopped lining up, and since the absent child is declared FIRST here the list truncated to a single
+	 * entry: the real child vanished from the package's contents, and the one entry left described the
+	 * absent child while carrying the real one's installation state.
+	 *
+	 * On a site with a partially installed package — which is Onthos's whole audience — the package
+	 * contents list was simply wrong.
+	 */
+	public function testAPackageListsEveryChildItDeclaresWhicheverAreInstalled(): void
+	{
+		$response = $this->superUser()->get($this->itemUrl($this->fixtureId('pkg_e2emissing')));
+
+		$this->assertBodyContains('e2eabsent', $response, 'The child which is not installed is missing from the contents list.');
+
+		// Case-insensitive: an installed child is shown through getName(), which strtoupper()s the name.
+		$this->assertMatchesRegularExpression(
+			'#e2emissingchild#i',
+			$response->body,
+			'The child which IS installed is missing from the contents list.'
+		);
+
+		// The installed child is a link to its own item page; the absent one cannot be.
+		$this->assertBodyContains(
+			'view=item&amp;id=' . $this->fixtureId('e2emissingchild'),
+			$response,
+			'The installed child is not linked, so it was paired with the wrong entry.'
+		);
 		$this->assertNoNewOnthosPhpErrors();
 	}
 
