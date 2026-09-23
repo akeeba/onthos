@@ -22,6 +22,30 @@
 
 		<include name="script.com_onthos.php" />
 		<include name="*.xml" />
+
+		<!--
+		The Composer vendor tree is shipped by an ALLOW-LIST, not by excluding what we happen to have noticed.
+
+		greenlion/php-sql-parser is a development checkout: alongside the 182 files of src/ it carries 476
+		test files, a serialized-fixture test bootstrap, examples/, wiki/, a bundled CodeSniffer, an
+		executable runtest.sh, and Eclipse project files. All of that used to install into
+		administrator/components/com_onthos/vendor/ and sit there, web-reachable, for ever.
+
+		This is expressed with selectors rather than <exclude> because in Ant and Phing an exclude always
+		beats an include, so "exclude the vendor tree, then include these parts of it" cannot be written that
+		way. Selectors apply as an extra filter on top, which is exactly what an allow-list needs — and one
+		which does not drift when the dependency adds a folder.
+		-->
+		<or>
+			<not>
+				<filename name="backend/vendor/**" />
+			</not>
+
+			<filename name="backend/vendor/autoload.php" />
+			<filename name="backend/vendor/composer/**" />
+			<filename name="backend/vendor/greenlion/php-sql-parser/src/**" />
+			<filename name="backend/vendor/greenlion/php-sql-parser/LICENSE" />
+		</or>
 	</fileset>
 
 	<fileset dir="${dirs.release}" id="package">

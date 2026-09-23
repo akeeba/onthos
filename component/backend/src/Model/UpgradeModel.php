@@ -85,6 +85,13 @@ class UpgradeModel extends BaseModel implements DatabaseAwareInterface
 	private const REMOVE_EXTENSIONS = [];
 
 	/**
+	 * Where the bundled SQL parser is installed, relative to the site's root.
+	 *
+	 * @since 1.1.0
+	 */
+	private const PARSER_PATH = 'administrator/components/com_onthos/vendor/greenlion/php-sql-parser/';
+
+	/**
 	 * Files and folders which used to ship with Onthos and must be removed from sites which already have them.
 	 *
 	 * Paths are relative to the site's root.
@@ -100,8 +107,33 @@ class UpgradeModel extends BaseModel implements DatabaseAwareInterface
 			 * send the lot to support. Security audit finding L4.
 			 */
 			'administrator/components/com_onthos/tmpl/commontemplates/errorhandler.php',
+
+			/**
+			 * The development leftovers of greenlion/php-sql-parser, which used to be installed wholesale
+			 * with the library. Security audit finding M8; the build now ships an allow-list, but a site
+			 * installed before that still has all of it sitting in a web-reachable folder.
+			 */
+			self::PARSER_PATH . '.buildpath',
+			self::PARSER_PATH . '.eclipse-PHP-formatter.xml',
+			self::PARSER_PATH . '.gitignore',
+			self::PARSER_PATH . '.gitmodules',
+			self::PARSER_PATH . '.phpunit.result.cache',
+			self::PARSER_PATH . '.project',
+			self::PARSER_PATH . '.travis.yml',
+			self::PARSER_PATH . 'README.md',
+			self::PARSER_PATH . 'composer.json',
+			self::PARSER_PATH . 'phpunit.xml',
+			self::PARSER_PATH . 'runtest.sh',
 		],
-		'folders' => [],
+		'folders' => [
+			// As above. tests/ alone is 476 files, including a bootstrap which unserialize()s fixtures.
+			self::PARSER_PATH . 'tests',
+			self::PARSER_PATH . 'examples',
+			self::PARSER_PATH . 'wiki',
+			self::PARSER_PATH . 'libs',
+			self::PARSER_PATH . '.github',
+			self::PARSER_PATH . '.settings',
+		],
 	];
 
 	/**

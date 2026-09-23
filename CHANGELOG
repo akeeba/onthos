@@ -7,6 +7,7 @@ Onthos 1.1.0
 ~ Funnel query construction through a single Helper\DbQuery::create() method
 ~ Dropped support for Joomla! 4 and Joomla! 5.0–5.3; now requires Joomla! 5.4 to 6.2
 ~ Now requires PHP 8.1 to 8.6
+# [MEDIUM] The bundled SQL parser's tests, examples and tooling were installed in a web-reachable folder
 ~ Updated greenlion/php-sql-parser to 5.0.0, which is free of the PHP 8.4+ deprecation notices
 + Destructive actions are now recorded in Joomla's User Actions Log
 ~ Ordering the list by Issues, Core or Search no longer empties it
