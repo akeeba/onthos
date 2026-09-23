@@ -23,7 +23,7 @@ $canonicalPackage = AdoptionHelper::whichPackage($extension->extension_id);
 ?>
 
 <p>
-	<?= Text::sprintf('COM_ONTHOS_ISSUES_FIX_ADOPT', $canonicalPackage->getName()) ?>
+	<?= Text::sprintf('COM_ONTHOS_ISSUES_FIX_ADOPT', $this->escape($canonicalPackage->getName())) ?>
 </p>
 <form action="<?= Route::_('index.php?option=com_onthos&task=item.fix') ?>" method="post">
 	<input type="hidden" name="id" value="<?= $extension->extension_id ?>">

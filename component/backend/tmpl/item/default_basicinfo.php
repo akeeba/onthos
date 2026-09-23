@@ -45,7 +45,7 @@ if ($hasClientId) $minRows++;
 					<?= Text::_('COM_ONTHOS_ITEM_SUBHEAD_TYPE') ?>
 				</h4>
 				<p>
-					<?= Text::_('COM_INSTALLER_TYPE_' . ($this->item?->type ?? 'NONAPPLICABLE')) ?>
+					<?= $this->escape(Text::_('COM_INSTALLER_TYPE_' . ($this->item?->type ?? 'NONAPPLICABLE'))) ?>
 				</p>
 			</div>
 			<div class="col">
@@ -168,14 +168,14 @@ if ($hasClientId) $minRows++;
 										<span class="font-monospace"><?= $this->escape($subExtension->folder) ?></span>
 									<?php endif; ?>
 
-									<?= Text::_('COM_INSTALLER_TYPE_' . $subExtension->type) ?>:
+									<?= $this->escape(Text::_('COM_INSTALLER_TYPE_' . $subExtension->type)) ?>:
 
 									<?php if ($subExtension->installed): ?><a href="<?= Route::_('index.php?option=com_onthos&view=item&id=' . $subExtension->extension->extension_id) ?>"
 																			  class="link-info"
 									><?php endif; ?>
 
 										<?php if ($subExtension->installed): ?>
-											<em><?= $subExtension->extension->getName() ?></em>
+											<em><?= $this->escape($subExtension->extension->getName()) ?></em>
 										<?php else: ?>
 											<span class="font-monospace">
 												<?= $this->escape($subExtension->element) ?>

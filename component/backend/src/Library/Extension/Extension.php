@@ -58,6 +58,23 @@ defined('_JEXEC') || die;
  */
 abstract class Extension implements ExtensionInterface
 {
+	/**
+	 * The extension types Joomla! knows about, which is to say the ones Extension::make() can build.
+	 *
+	 * @var   string[]
+	 * @since 1.1.0
+	 */
+	public const KNOWN_TYPES = [
+		'component',
+		'file',
+		'language',
+		'library',
+		'module',
+		'package',
+		'plugin',
+		'template',
+	];
+
 	use FilesystemOperationsTrait;
 	use TablesHandlingTrait;
 	use LanguageHandlingTrait;

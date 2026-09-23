@@ -110,10 +110,10 @@ $i         = 0;
 					<td>
 						<div>
 							<span class="fa fs-3 <?= $this->getTypeIcon($item) ?> fa-fw hasTooltip" aria-hidden="true"
-								  title="<?= Text::_('COM_INSTALLER_TYPE_' . $item->type) ?>">
+								  title="<?= $this->escape(Text::_('COM_INSTALLER_TYPE_' . $item->type)) ?>">
 							</span>
 							<span class="visually-hidden">
-								<?= Text::_('COM_INSTALLER_TYPE_' . $item->type) ?>
+								<?= $this->escape(Text::_('COM_INSTALLER_TYPE_' . $item->type)) ?>
 							</span>
 
 							<?php if (in_array($item->type, ['language', 'module', 'template'])): ?>

@@ -421,12 +421,12 @@ XML,
 $fixturePlugins = [
 	'e2etoggle', 'e2ejuninstall', 'e2eprotected', 'e2enoscript', 'e2eupdates', 'e2ewrongsite', 'e2edamaged',
 	'e2enomanifest', 'e2epartial', 'e2eleftover', 'e2ediscovered', 'e2echild', 'e2estray', 'e2eotherchild',
-	'e2eblocked', 'e2ecorechild',
+	'e2eblocked', 'e2ecorechild', 'e2exss',
 ];
 $fixtureComponents = ['com_e2ecomp', 'com_e2eforced'];
 $fixtureGreedy     = 'com_e2egreedy';
 $fixtureModules    = ['mod_e2emod'];
-$fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock', 'pkg_e2ecore'];
+$fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock', 'pkg_e2ecore', 'pkg_e2exss'];
 $fixtureFiles      = ['files_e2ecoredir', 'files_e2etarget'];
 $fixtureLibraries  = ['e2elib'];
 
@@ -518,6 +518,7 @@ foreach ($fixtureLibraries as $element)
 	rrmdir(JPATH_LIBRARIES . '/' . $element);
 }
 
+@unlink(JPATH_ADMINISTRATOR . '/language/overrides/en-GB.override.ini');
 rrmdir(JPATH_ROOT . '/e2e_owned');
 rrmdir(JPATH_ROOT . '/e2e_target');
 rrmdir(JPATH_ADMINISTRATOR . '/e2e_target');
@@ -560,6 +561,8 @@ $plugins = [
 	'e2enomanifest' => [],
 	// Declares two files; one is deleted after installation: PartiallyInstalled.
 	'e2epartial'    => ['extraFile' => true],
+	// Its manifest is rewritten below to carry markup in several fields: stored XSS.
+	'e2exss'        => [],
 ];
 
 foreach ($plugins as $element => $options)
@@ -581,6 +584,8 @@ $packages = [
 	'pkg_e2eblock' => [['e2eblocked'], true],
 	// Its installed manifest is rewritten below to also claim CORE extensions as its own children.
 	'pkg_e2ecore'  => [['e2ecorechild'], false],
+	// Its child's #__extensions.name and its manifest are rewritten below to carry markup: stored XSS.
+	'pkg_e2exss'   => [['e2exsschild'], false],
 ];
 
 foreach ($packages as $element => [$children, $block])
@@ -696,6 +701,52 @@ XML,
 );
 installFromDirectory($dir);
 
+// ---------------------------------------------------------------------------
+// Stored XSS fixtures. Everything Onthos prints about an extension comes out of an XML manifest or the
+// #__extensions table, and NOTHING filters either on the way in: Joomla's parseXMLInstallFile() does not,
+// and Discover stores the manifest <name> verbatim. Security audit findings M5, M6 and M7.
+// ---------------------------------------------------------------------------
+
+// Two language overrides. They stand in for any extension's own language files: a manifest value which
+// really IS a language key gets translated, and the translation itself can carry markup.
+file_put_contents(
+	JPATH_ADMINISTRATOR . '/language/overrides/en-GB.override.ini',
+	"E2E_XSS_TRANSLATED=\"<script>E2E-XSS-TRANSLATED</script>\"\n"
+	. "E2E_XSS_DESC=\"<p>E2E-XSS-DESC-KEPT</p><script>E2E-XSS-DESC</script>\"\n"
+);
+
+// The plugin's manifest carries a payload in a plain value, in a value which is a language key, and in the
+// <namespace> element's `path` attribute.
+$xssManifest = JPATH_PLUGINS . '/system/e2exss/e2exss.xml';
+file_put_contents(
+	$xssManifest,
+	<<<XML
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_e2exss</name>
+	<author>E2E_XSS_TRANSLATED</author>
+	<creationDate>&lt;script&gt;E2E-XSS-PLAIN&lt;/script&gt;</creationDate>
+	<version>1.0.0</version>
+	<description>E2E_XSS_DESC</description>
+	<namespace path="&lt;script&gt;E2E-XSS-NSPATH&lt;/script&gt;">Acme\E2eXss</namespace>
+	<files>
+		<filename plugin="e2exss">e2exss.php</filename>
+	</files>
+</extension>
+XML
+);
+
+// An unknown <file type>. Text::_('COM_INSTALLER_TYPE_' . $type) echoes an unknown key back verbatim.
+$xssPkgManifest = JPATH_MANIFESTS . '/packages/pkg_e2exss.xml';
+file_put_contents(
+	$xssPkgManifest,
+	str_replace(
+		'</files>',
+		"\t<file type=\"&lt;script&gt;E2E-XSS-TYPE&lt;/script&gt;\" id=\"e2ebogus\">x.zip</file>\n\t</files>",
+		file_get_contents($xssPkgManifest)
+	)
+);
+
 // Make pkg_e2ecore claim core Joomla extensions as its own children, by rewriting the manifest Joomla
 // installed. This is what a site looks like after a package has been installed twice, or after a third
 // party package listed extensions it does not own: Joomla itself re-parents them. A Forced Uninstall of
@@ -778,7 +829,7 @@ writeTree(JPATH_ROOT . '/images', ['e2e-site-content.txt' => "An administrator's
 
 $ids = [];
 
-foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchild', 'e2eblocked', 'e2ecorechild']) as $element)
+foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchild', 'e2eblocked', 'e2ecorechild', 'e2exsschild']) as $element)
 {
 	$ids[$element] = extensionId('plugin', $element, 'system');
 }
@@ -801,6 +852,10 @@ foreach ($ids as $element => $id)
 }
 
 setExtensionFields($ids['e2eprotected'], ['protected' => 1, 'locked' => 1]);
+
+// The package child's name comes from #__extensions.name, which Discover writes straight from the XML
+// manifest with no filtering at all. Security audit finding M7.
+setExtensionFields($ids['e2exsschild'], ['name' => "<script>E2E-XSS-CHILDNAME</script>"]);
 
 // Update sites, found through the extension's link row.
 $updateSiteOf = static function (int $extensionId) use ($db): int {

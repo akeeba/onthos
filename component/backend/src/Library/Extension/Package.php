@@ -150,7 +150,17 @@ class Package extends Extension
 				continue;
 			}
 
-			$type   = $this->getXMLAttribute($subExtensionNode, 'type', 'component');
+			$type = $this->getXMLAttribute($subExtensionNode, 'type', 'component');
+
+			/**
+			 * An unknown type is not a sub-extension. It cannot match a row, Extension::make() cannot build it,
+			 * and Text::_('COM_INSTALLER_TYPE_' . $type) would simply echo it back to the page.
+			 */
+			if (!in_array($type, self::KNOWN_TYPES, true))
+			{
+				continue;
+			}
+
 			$folder = null;
 
 			if ($type == 'plugin')
@@ -263,7 +273,17 @@ class Package extends Extension
 	 */
 	private function populateSubExtensions(): void
 	{
-		$this->subExtensions ??= array_filter(array_map($this->criteriaToExtension(...), $this->subExtensionCriteria));
+		/**
+		 * NOT filtered. A child which resolves to no #__extensions row is kept as a NULL, in the same position
+		 * as the criteria it came from.
+		 *
+		 * Every caller below already does its own array_filter(), and hasMissingSubextensions() exists to COUNT
+		 * these nulls — it could never find any while they were dropped here. Worse, getSubextensionsWithMeta()
+		 * walks the two arrays by index: with the nulls removed the criteria no longer lined up with the
+		 * extensions, so a package with one uninstalled child silently truncated its own contents list, and
+		 * could pair a resolved extension with another child's type, element and client.
+		 */
+		$this->subExtensions ??= array_map($this->criteriaToExtension(...), $this->subExtensionCriteria);
 	}
 
 	/**
