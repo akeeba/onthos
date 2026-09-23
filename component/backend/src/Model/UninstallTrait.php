@@ -168,7 +168,15 @@ trait UninstallTrait
 			&& !$this->safeRecursiveUnlink(JPATH_ROOT . '/' . $scriptFile)
 		)
 		{
-			throw new \RuntimeException(Text::_('COM_ONTHOS_ITEM_ERR_CANNOT_DELETE', htmlentities($scriptFile)));
+			/**
+			 * sprintf(), not _(). Text::_()'s second argument is $jsSafe, not a value to substitute, so the
+			 * file name never reached the message: the user was told "Failed to delete %s."
+			 *
+			 * The name is passed raw on purpose. Everything which turns one of these exceptions into a
+			 * system message escapes it (ExceptionMessageTrait::escapeMessage()), and escaping it twice
+			 * would print the entities.
+			 */
+			throw new \RuntimeException(Text::sprintf('COM_ONTHOS_ITEM_ERR_CANNOT_DELETE', $scriptFile));
 		}
 
 		return $this->uninstall($extension);
