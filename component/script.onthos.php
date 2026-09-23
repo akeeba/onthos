@@ -23,6 +23,34 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 
 	protected $allowDowngrades = true;
 
+	/**
+	 * Files which used to ship with Onthos and must be removed from sites which already have them.
+	 *
+	 * Joomla!'s installer only removes the top-level files and folders named in the XML manifest; anything
+	 * deeper than that, and anything which has simply stopped being shipped, is left on disk for ever.
+	 *
+	 * Paths are relative to the site's root.
+	 *
+	 * @var   string[]
+	 * @since 1.1.0
+	 */
+	private const OBSOLETE_FILES = [
+		// A dead error handler template, never reachable, which dumped $_COOKIE, $_REQUEST, the whole session
+		// (including the form token), php_uname() and phpinfo() sections, and invited the user to send the lot
+		// to support. Security audit finding L4.
+		'administrator/components/com_onthos/tmpl/commontemplates/errorhandler.php',
+	];
+
+	/**
+	 * Folders which used to ship with Onthos and must be removed from sites which already have them.
+	 *
+	 * Paths are relative to the site's root.
+	 *
+	 * @var   string[]
+	 * @since 1.1.0
+	 */
+	private const OBSOLETE_FOLDERS = [];
+
 	public function preflight($type, $parent)
 	{
 		if (!parent::preflight($type, $parent))
@@ -106,9 +134,123 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 			}
 		}
 
+		$this->removeObsoleteFiles();
+
 		$this->invalidateFiles();
 
 		return true;
+	}
+
+	/**
+	 * Remove files and folders Onthos used to ship but does not any more.
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	private function removeObsoleteFiles(): void
+	{
+		foreach (self::OBSOLETE_FILES as $relativePath)
+		{
+			$path = JPATH_ROOT . '/' . $relativePath;
+
+			if (!@is_file($path) || $this->isUnderSymlink($path))
+			{
+				continue;
+			}
+
+			if (function_exists('opcache_invalidate'))
+			{
+				@opcache_invalidate($path, true);
+			}
+
+			@unlink($path);
+		}
+
+		foreach (self::OBSOLETE_FOLDERS as $relativePath)
+		{
+			$path = JPATH_ROOT . '/' . $relativePath;
+
+			if (!@is_dir($path) || $this->isUnderSymlink($path))
+			{
+				continue;
+			}
+
+			$this->recursiveUnlink($path);
+		}
+	}
+
+	/**
+	 * Is there a symbolic link between the site's root and this path?
+	 *
+	 * Developers symlink extensions from their working copies into test sites. Deleting through such a link
+	 * would delete files from the repository itself. The site's root may be a symlink on plenty of hosts, so
+	 * the walk stops there.
+	 *
+	 * @param   string  $path  The path to check.
+	 *
+	 * @return  bool
+	 * @since   1.1.0
+	 */
+	private function isUnderSymlink(string $path): bool
+	{
+		$root = realpath(JPATH_ROOT) ?: JPATH_ROOT;
+		$path = dirname($path);
+
+		while ($path && $path !== DIRECTORY_SEPARATOR && realpath($path) !== $root)
+		{
+			if (@is_link($path))
+			{
+				return true;
+			}
+
+			$parent = dirname($path);
+
+			if ($parent === $path)
+			{
+				break;
+			}
+
+			$path = $parent;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Delete a folder and everything in it, without following directory symlinks.
+	 *
+	 * @param   string  $path  The folder to remove.
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	private function recursiveUnlink(string $path): void
+	{
+		if (@is_link($path))
+		{
+			@unlink($path);
+
+			return;
+		}
+
+		if (!@is_dir($path))
+		{
+			@unlink($path);
+
+			return;
+		}
+
+		foreach (new DirectoryIterator($path) as $fileInfo)
+		{
+			if ($fileInfo->isDot())
+			{
+				continue;
+			}
+
+			$this->recursiveUnlink($fileInfo->getPathname());
+		}
+
+		@rmdir($path);
 	}
 
 	private function invalidateFiles()
