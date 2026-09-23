@@ -44,57 +44,41 @@ class PartiallyInstalled extends AbstractIssue implements IssueInterface
 			return false;
 		}
 
-		$dirs   = $this->extension->getDirectories();
-		$files  = $this->extension->getFiles();
+		$paths = array_merge($this->extension->getDirectories(), $this->extension->getFiles());
 
-		$existsDirs = empty($dirs) || array_reduce(
-				$dirs,
-				fn(bool $carry, string $directory): bool => $carry
-				                                            || $this->extension->fileReallyExists(
-						JPATH_ROOT . '/' . $directory
-					),
-				false
-			);
-
-		$existsFiles = empty($files) || array_reduce(
-				$files,
-				fn(bool $carry, string $file): bool => $carry
-				                                       || $this->extension->fileReallyExists(
-						JPATH_ROOT . '/' . $file
-					),
-				false
-			);
-
-		// If we are missing all directories and/or all files this test does not apply
-		if (!$existsDirs || !$existsFiles)
+		if (empty($paths))
 		{
 			return false;
 		}
 
-		$missingDirs = !empty($dirs) && array_reduce(
-				$dirs,
-				fn(bool $carry, string $directory): bool => $carry
-				                                            || !$this->extension->fileReallyExists(
-						JPATH_ROOT . '/' . $directory
-					),
-				false
-			);
+		$present = 0;
+		$missing = 0;
 
-		if ($missingDirs)
+		foreach ($paths as $path)
 		{
-			return true;
+			if ($this->extension->fileReallyExists(JPATH_ROOT . '/' . $path))
+			{
+				$present++;
+
+				continue;
+			}
+
+			$missing++;
 		}
 
-		$missingFiles = !empty($files) && array_reduce(
-				$files,
-				fn(bool $carry, string $file): bool => $carry
-				                                       || !$this->extension->fileReallyExists(
-						JPATH_ROOT . '/' . $file
-					),
-				false
-			);
-
-		return $missingFiles;
+		/**
+		 * Files and folders are counted together, on purpose.
+		 *
+		 * They used to be judged separately, and the test declared itself inapplicable when ALL the files, or
+		 * ALL the folders, were missing. A plugin which declares one file, has lost that file and still has
+		 * its folder therefore fell through every issue: not partially installed, because all of its files
+		 * are gone; not Leftover either, because the folder is there. Nothing was reported about an extension
+		 * which plainly has something wrong with it.
+		 *
+		 * What matters is the pair of counts: something of this extension is on the site, and something else
+		 * that should be is not. Everything missing is a Leftover, which says so itself.
+		 */
+		return $present > 0 && $missing > 0;
 	}
 
 	/**

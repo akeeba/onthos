@@ -41,6 +41,20 @@ class PartiallyInstalledTest extends IssueTestCase
 		$this->assertTrue($issue());
 	}
 
+	/**
+	 * Known issue #13: files and folders used to be judged separately, and an extension whose only declared
+	 * file was missing counted as "missing all files", which made the test inapplicable. It was not Leftover
+	 * either, because its folder was there — so nothing at all was reported about it.
+	 */
+	public function testTheOnlyDeclaredFileMissingIsAPartialInstallation(): void
+	{
+		$issue = new PartiallyInstalled(
+			$this->extension([], ['directories' => [$this->presentDir('a')], 'files' => [$this->missing('a/b.php')]])
+		);
+
+		$this->assertTrue($issue());
+	}
+
 	public function testEverythingPresentIsNotAPartialInstallation(): void
 	{
 		$issue = new PartiallyInstalled(
