@@ -247,6 +247,82 @@ trait FilesystemOperationsTrait
 	}
 
 	/**
+	 * Resolve `.` and `..` in a path TEXTUALLY, without touching the filesystem.
+	 *
+	 * canonicalisePath() is the right tool when a path is about to be deleted, but the wrong one while the
+	 * extension's path list is being built: it needs the path to exist, and a path which does NOT exist is
+	 * exactly what the Leftover and Partially Installed checks are looking for.
+	 *
+	 * @param   string  $path  The path to resolve.
+	 *
+	 * @return  string
+	 * @since   1.1.0
+	 */
+	private function lexicalPath(string $path): string
+	{
+		$path     = $this->normalisePath($path);
+		$absolute = str_starts_with($path, '/');
+		$out      = [];
+
+		foreach (explode('/', $path) as $segment)
+		{
+			if ($segment === '' || $segment === '.')
+			{
+				continue;
+			}
+
+			if ($segment !== '..')
+			{
+				$out[] = $segment;
+
+				continue;
+			}
+
+			// A `..` which cannot go any higher is kept, so that the result stays visibly wrong rather than
+			// silently becoming a different, valid path.
+			if (empty($out) || end($out) === '..')
+			{
+				$out[] = '..';
+
+				continue;
+			}
+
+			array_pop($out);
+		}
+
+		return ($absolute ? '/' : '') . implode('/', $out);
+	}
+
+	/**
+	 * Build an absolute path from a base and a manifest-supplied relative path, refusing it if it escapes.
+	 *
+	 * Manifest values such as `<folder>../../x</folder>` or `<files target="../..">` are multi-segment paths,
+	 * so isSafePathSegment() does not apply to them. They are resolved textually instead and required to stay
+	 * within the base. A path EQUAL to the base is allowed through on purpose: `<media destination="">`
+	 * resolves to the whole of `media/`, and it is better for that to reach the deletion gate, be refused and
+	 * be REPORTED to the user than to disappear silently here.
+	 *
+	 * @param   string  $base      The folder the value is resolved against.
+	 * @param   string  $relative  The manifest-supplied path.
+	 *
+	 * @return  string|null  The absolute path, or NULL if it escapes the base.
+	 * @since   1.1.0
+	 */
+	final protected function containedPath(string $base, string $relative): ?string
+	{
+		$base     = $this->lexicalPath($base);
+		$relative = trim($this->normalisePath($relative), '/');
+		$resolved = $this->lexicalPath($base . '/' . $relative);
+
+		if ($this->pathsAreEqual($resolved, $base) || $this->isPathInside($resolved, $base))
+		{
+			return $resolved;
+		}
+
+		return null;
+	}
+
+	/**
 	 * Is this a single path segment we are willing to build a filesystem path out of?
 	 *
 	 * Used on the values Onthos does not control — an extension's `element` and `folder` columns, and a

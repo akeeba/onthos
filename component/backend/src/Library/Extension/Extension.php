@@ -729,7 +729,19 @@ abstract class Extension implements ExtensionInterface
 		{
 			$destination = $this->getXMLAttribute($node, 'destination', $this->element);
 
-			$this->mediaPaths[] = sprintf("%s/media/%s", JPATH_ROOT, $destination);
+			/**
+			 * A `destination` which climbs out of `media/` is refused outright. One which resolves to `media/`
+			 * itself — Joomla! allows `destination=""` — is deliberately NOT refused here: it reaches the
+			 * deletion gate, which knows `media/` is a core folder, refuses it and tells the user it did so.
+			 */
+			$path = $this->containedPath(JPATH_ROOT . '/media', (string) $destination);
+
+			if ($path === null)
+			{
+				continue;
+			}
+
+			$this->mediaPaths[] = $path;
 		}
 	}
 

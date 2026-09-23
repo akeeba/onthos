@@ -427,7 +427,8 @@ $fixtureComponents = ['com_e2ecomp', 'com_e2eforced'];
 $fixtureGreedy     = 'com_e2egreedy';
 $fixtureModules    = ['mod_e2emod'];
 $fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock'];
-$fixtureFiles      = ['files_e2ecoredir'];
+$fixtureFiles      = ['files_e2ecoredir', 'files_e2etarget'];
+$fixtureLibraries  = ['e2elib'];
 
 $fixtureIds = $db->setQuery(
 	$db->createQuery()
@@ -511,7 +512,15 @@ foreach ($fixtureFiles as $element)
 	@unlink(JPATH_MANIFESTS . '/files/' . $element . '.xml');
 }
 
+foreach ($fixtureLibraries as $element)
+{
+	@unlink(JPATH_MANIFESTS . '/libraries/' . $element . '.xml');
+	rrmdir(JPATH_LIBRARIES . '/' . $element);
+}
+
 rrmdir(JPATH_ROOT . '/e2e_owned');
+rrmdir(JPATH_ROOT . '/e2e_target');
+rrmdir(JPATH_ADMINISTRATOR . '/e2e_target');
 rrmdir(JPATH_ROOT . '/images/e2e_coredir');
 rrmdir(JPATH_ROOT . '/tmp/e2e-traversal');
 rrmdir(JPATH_ADMINISTRATOR . '/templates/e2eoverride');
@@ -685,6 +694,63 @@ XML,
 );
 installFromDirectory($dir);
 
+// A "file" extension whose <files> element carries target="administrator". Its entries belong to the
+// ADMINISTRATOR folder, not the site root. Onthos used to ignore `target`, so a manifest like this one
+// pointed it at the site's own folder of the same name. Security audit finding M2.
+$dir = "$stageDir/files_e2etarget";
+writeTree(
+	$dir,
+	[
+		'e2e_target/readme.txt' => "Owned by files_e2etarget, in administrator/\n",
+		'files_e2etarget.xml'   => <<<XML
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="file" method="upgrade">
+	<name>files_e2etarget</name>
+	<author>Onthos E2E</author>
+	<creationDate>2026-01-01</creationDate>
+	<version>1.0.0</version>
+	<description>Onthos end-to-end fixture</description>
+	<fileset>
+		<files target="administrator">
+			<folder>e2e_target</folder>
+		</files>
+	</fileset>
+</extension>
+XML,
+	]
+);
+installFromDirectory($dir);
+
+// A same-named folder in the SITE root, which the extension does not own. If Onthos ignores `target`
+// again, this is what it deletes instead of the administrator one.
+writeTree(JPATH_ROOT . '/e2e_target', ['site-content.txt' => "Belongs to the site, not to files_e2etarget\n"]);
+
+// A library. Its <files folder="src"> names the folder inside the PACKAGE the files come from; Joomla
+// installs them into libraries/<libraryname>. Onthos used to treat `folder` as the destination, so this
+// very common manifest pointed it at libraries/src — a CORE Joomla folder. Security audit finding M2.
+$dir = "$stageDir/lib_e2elib";
+writeTree(
+	$dir,
+	[
+		'src/e2elib.php' => "<?php\ndefined('_JEXEC') || die;\n",
+		'e2elib.xml'     => <<<XML
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="library" method="upgrade">
+	<name>lib_e2elib</name>
+	<libraryname>e2elib</libraryname>
+	<author>Onthos E2E</author>
+	<creationDate>2026-01-01</creationDate>
+	<version>1.0.0</version>
+	<description>Onthos end-to-end fixture</description>
+	<files folder="src">
+		<filename>e2elib.php</filename>
+	</files>
+</extension>
+XML,
+	]
+);
+installFromDirectory($dir);
+
 // Stands for everything an administrator keeps in images/: it belongs to the site, not to any
 // extension, and no uninstallation may ever delete it.
 writeTree(JPATH_ROOT . '/images', ['e2e-site-content.txt' => "An administrator's own upload\n"]);
@@ -706,6 +772,8 @@ foreach (array_merge($fixtureComponents, [$fixtureGreedy], $fixtureModules, $fix
 }
 
 $ids['files_e2ecoredir'] = extensionId('file', 'files_e2ecoredir');
+$ids['files_e2etarget']  = extensionId('file', 'files_e2etarget');
+$ids['e2elib']           = extensionId('library', 'e2elib');
 
 foreach ($ids as $element => $id)
 {

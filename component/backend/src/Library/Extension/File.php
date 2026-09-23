@@ -116,16 +116,41 @@ class File extends Extension
 
 		foreach ($nodes as $node)
 		{
+			/**
+			 * Each <files> element has its own destination, given by its `target` attribute and relative to the
+			 * site's root; no attribute means the root itself.
+			 *
+			 * Onthos used to ignore this and resolve every entry against the root, so a manifest saying
+			 * `<files target="administrator"><folder>templates</folder>` pointed Onthos at the SITE's templates
+			 * folder instead of the administrator's.
+			 *
+			 * @see \Joomla\CMS\Installer\Adapter\FileAdapter::removeExtensionFiles
+			 */
+			$target = $this->containedPath(JPATH_ROOT, $this->getXMLAttribute($node, 'target', '') ?? '');
+
+			// A `target` which climbs out of the site's root is not a destination, it is an attack.
+			if ($target === null)
+			{
+				continue;
+			}
+
 			foreach ($node->children() as $fileNode)
 			{
+				$path = $this->containedPath($target, (string) $fileNode);
+
+				if ($path === null)
+				{
+					continue;
+				}
+
 				switch ($fileNode->getName())
 				{
 					case 'folder':
-						$this->directories[] = JPATH_ROOT . '/' . (string) $fileNode;
+						$this->directories[] = $path;
 						break;
 
 					case 'file':
-						$this->files[] = JPATH_ROOT . '/' . (string) $fileNode;
+						$this->files[] = $path;
 						break;
 
 					default:

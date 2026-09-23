@@ -213,6 +213,43 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 		$this->assertTableDoesNotExist('#__e2egreedy_bare');
 	}
 
+	/**
+	 * files_e2etarget's <files> element carries target="administrator", so its `e2e_target` folder is the
+	 * one in administrator/ — not the site's own folder of the same name. Onthos used to ignore `target`
+	 * and resolve every entry against the site root. Security audit finding M2.
+	 */
+	public function testAFileExtensionsTargetAttributeDecidesWhichFolderIsRemoved(): void
+	{
+		$root = static::$config->getSiteRoot();
+
+		$this->assertDirectoryExists($root . '/administrator/e2e_target', 'The fixture is missing; this test proves nothing.');
+		$this->assertDirectoryExists($root . '/e2e_target', 'The fixture is missing; this test proves nothing.');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('files_e2etarget')]);
+
+		$this->assertDirectoryDoesNotExist($root . '/administrator/e2e_target', "The extension's own folder is still there.");
+		$this->assertDirectoryExists($root . '/e2e_target', "Onthos deleted the site's own folder of the same name.");
+	}
+
+	/**
+	 * lib_e2elib's <files folder="src"> names the folder inside the installation PACKAGE, not the
+	 * destination. Onthos used to treat it as the destination, so this very ordinary manifest pointed it at
+	 * libraries/src — the folder the whole Joomla framework lives in. Security audit finding M2.
+	 */
+	public function testALibraryIsRemovedFromItsOwnFolderAndNotFromLibrariesSrc(): void
+	{
+		$root = static::$config->getSiteRoot();
+
+		$this->assertDirectoryExists($root . '/libraries/e2elib', 'The fixture is missing; this test proves nothing.');
+		$this->assertDirectoryExists($root . '/libraries/src');
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('e2elib')]);
+
+		$this->assertDirectoryDoesNotExist($root . '/libraries/e2elib', "The library's own folder is still there.");
+		$this->assertDirectoryExists($root . '/libraries/src', 'Onthos deleted the Joomla framework folder.');
+		$this->assertFileExists($root . '/libraries/src/Table/Table.php', 'The Joomla framework was gutted.');
+	}
+
 	private function assertTableExists(string $table): void
 	{
 		$this->assertTrue($this->tableExists($table), "Table $table does not exist.");

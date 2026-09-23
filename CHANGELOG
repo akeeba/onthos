@@ -9,6 +9,8 @@ Onthos 1.1.0
 ~ Now requires PHP 8.1 to 8.6
 # [HIGH] Forced Uninstall could delete core Joomla! folders, and everything the site keeps in them
 # [HIGH] Forced Uninstall could drop core Joomla! tables, and tables in other databases
+# [HIGH] Forced Uninstall of a library could delete the Joomla! framework in libraries/src
+# [MEDIUM] Forced Uninstall ignored a file extension's <files target="…"> destination
 # [MEDIUM] Forced Uninstall deletion paths were not canonicalised or contained at a single gate
 + Forced Uninstall now tells you which paths it refused to delete, instead of skipping them silently
 ~ Forced Uninstall now finds the tables of extensions whose SQL does not quote its table names

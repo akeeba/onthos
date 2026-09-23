@@ -37,7 +37,17 @@ class Library extends Extension
 
 		foreach ($xml->xpath('/extension/files') as $filesNode)
 		{
-			$basePath = JPATH_LIBRARIES . '/' . $this->getXMLAttribute($filesNode, 'folder', $this->element);
+			/**
+			 * A library is installed into JPATH_LIBRARIES/<element>, full stop.
+			 *
+			 * The `folder` attribute on <files> names the folder inside the installation PACKAGE the files are
+			 * copied FROM; it says nothing about where they end up. Onthos used to treat it as the destination,
+			 * so the very common `<files folder="src">` pointed it at `libraries/src` — a core Joomla! folder —
+			 * and `folder="."` pointed it at the whole of `libraries/`.
+			 *
+			 * @see \Joomla\CMS\Installer\Adapter\LibraryAdapter::setupInstallPaths
+			 */
+			$basePath = JPATH_LIBRARIES . '/' . $this->element;
 
 			/**
 			 * The Joomla! Platform library has the wrong paths in its XML file 😂
@@ -54,14 +64,21 @@ class Library extends Extension
 
 			foreach ($filesNode->children() as $fileNode)
 			{
+				$path = $this->containedPath($basePath, (string) $fileNode);
+
+				if ($path === null)
+				{
+					continue;
+				}
+
 				switch ($fileNode->getName())
 				{
 					case 'file':
-						$this->files[] = $this->rebaseToRoot($basePath . '/' . (string) $fileNode);
+						$this->files[] = $this->rebaseToRoot($path);
 						break;
 
 					case 'folder':
-						$this->directories[] = $this->rebaseToRoot($basePath . '/' . (string) $fileNode);
+						$this->directories[] = $this->rebaseToRoot($path);
 						break;
 				}
 			}

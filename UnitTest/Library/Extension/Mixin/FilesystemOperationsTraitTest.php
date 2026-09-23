@@ -407,6 +407,62 @@ class FilesystemOperationsTraitTest extends TestCase
 		$this->assertSame($expected, $this->harness->callIsSafePathSegment($segment));
 	}
 
+	/**
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function providePathsToResolveLexically(): array
+	{
+		return [
+			'a single dot'         => ['/a/./b', '/a/b'],
+			'a parent'             => ['/a/b/../c', '/a/c'],
+			'several parents'      => ['/a/b/c/../../d', '/a/d'],
+			'trailing parent'      => ['/a/b/..', '/a'],
+			'nothing to resolve'   => ['/a/b/c', '/a/b/c'],
+			'a relative path'      => ['a/../b', 'b'],
+			'climbing past the top' => ['/a/../../b', '/../b'],
+		];
+	}
+
+	/**
+	 * Path lists are built for extensions whose files may be MISSING — that is what the Leftover and
+	 * Partially Installed checks look for — so `.` and `..` have to be resolved without touching the disk.
+	 */
+	#[DataProvider('providePathsToResolveLexically')]
+	public function testPathsAreResolvedWithoutTouchingTheFilesystem(string $input, string $expected): void
+	{
+		$this->assertSame($expected, $this->harness->callLexicalPath($input));
+	}
+
+	public function testAManifestPathIsResolvedAgainstItsBase(): void
+	{
+		$this->assertSame('/site/administrator/templates', $this->harness->callContainedPath('/site/administrator', 'templates'));
+		$this->assertSame('/site/media/com_x', $this->harness->callContainedPath('/site/media', 'com_x'));
+		$this->assertSame('/site/media/a/b', $this->harness->callContainedPath('/site/media', '/a/b/'));
+	}
+
+	/**
+	 * `<media destination="">` resolves to the whole of media/. It is deliberately NOT dropped here: it
+	 * reaches the deletion gate, which refuses it AND reports the refusal to the user.
+	 */
+	public function testAManifestPathEqualToItsBaseIsKept(): void
+	{
+		$this->assertSame('/site/media', $this->harness->callContainedPath('/site/media', ''));
+		$this->assertSame('/site/media', $this->harness->callContainedPath('/site/media', '.'));
+	}
+
+	public function testAManifestPathEscapingItsBaseIsRefused(): void
+	{
+		$this->assertNull($this->harness->callContainedPath('/site/media', '../../etc'));
+		$this->assertNull($this->harness->callContainedPath('/site/media', '..'));
+		$this->assertNull($this->harness->callContainedPath('/site', '../..'));
+		$this->assertNull($this->harness->callContainedPath('/site/media', 'a/../../b'));
+	}
+
+	public function testAManifestPathIsNotFooledBySiblingNames(): void
+	{
+		$this->assertNull($this->harness->callContainedPath('/site/media', '../media2/x'));
+	}
+
 	private function relativeToScratch(string $pathRelativeToRoot): string
 	{
 		return substr($pathRelativeToRoot, \strlen($this->site->base()) + 1);
