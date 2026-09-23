@@ -353,30 +353,63 @@ class Package extends Extension
 	 */
 	private function getChildrenExtensionsInDatabase(): array
 	{
-		/** @var DatabaseDriver $db */
-		$db    = Factory::getContainer()->get(DatabaseInterface::class);
-		$eid   = $this->extension_id;
-		$query = $db->getQuery(true)
-			->select('*')
-			->from($db->quoteName('#__extensions'))
-			->where($db->quoteName('parent_id') . ' = :parent_id')
-			->bind(':parent_id', $eid, ParameterType::INTEGER);
+		$eid = (int) ($this->extension_id ?? 0);
 
-		try
-		{
-			$extensionInfo = $db->setQuery($query)->loadObject() ?? null;
-
-			if (empty($extensionInfo))
-			{
-				return [];
-			}
-		}
-		catch (\Exception $e)
+		/**
+		 * A package with no ID of its own would match every extension belonging to no package at all.
+		 */
+		if ($eid <= 0)
 		{
 			return [];
 		}
 
-		return array_filter(array_map(self::make(...), $extensionInfo));
+		/**
+		 * @var DatabaseDriver $db
+		 * @var DatabaseQuery  $query
+		 */
+		$db    = Factory::getContainer()->get(DatabaseInterface::class);
+		$query = DbQuery::create($db);
+		$query
+			->select('*')
+			->from($db->quoteName('#__extensions'))
+			// `package_id`. There is no `parent_id` column in `#__extensions`; the query threw, the
+			// exception was swallowed, and this method always returned an empty array — which is why the
+			// Invalid Package Children issue could never fire.
+			->where($db->quoteName('package_id') . ' = :package_id')
+			->bind(':package_id', $eid, ParameterType::INTEGER);
+
+		try
+		{
+			// loadObjectList(), not loadObject(): there is one row per child, and array_map() over the
+			// single object the latter returns iterated its PROPERTIES.
+			$rows = $db->setQuery($query)->loadObjectList() ?: [];
+		}
+		catch (Throwable)
+		{
+			return [];
+		}
+
+		$children = [];
+
+		foreach ($rows as $row)
+		{
+			try
+			{
+				$child = self::make($row);
+			}
+			catch (Throwable)
+			{
+				// A row too broken to build an object from is not something we can report on here.
+				continue;
+			}
+
+			if ($child instanceof ExtensionInterface)
+			{
+				$children[] = $child;
+			}
+		}
+
+		return $children;
 	}
 
 }

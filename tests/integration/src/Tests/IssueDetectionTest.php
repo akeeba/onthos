@@ -42,7 +42,10 @@ class IssueDetectionTest extends AbstractE2ETestCase
 			'a discovered, uninstalled extension'  => ['e2ediscovered', ['discovered']],
 			'a package child detached from it'     => ['e2echild', ['orphaned']],
 			'a healthy package child'              => ['e2eotherchild', []],
-			'a healthy package'                    => ['pkg_e2eother', []],
+			'a healthy package'                    => ['pkg_e2eblock', []],
+			// e2estray's package_id was pointed at this package, whose manifest does not name it. The
+			// child's side of the same fact is WrongParent, tested above.
+			'a package with a child not its own'   => ['pkg_e2eother', ['invalidchildren']],
 			'a package missing one child'          => ['pkg_e2emissing', ['missingchildren']],
 			'a healthy component'                  => ['com_e2ecomp', ['orphaned']],
 			'a healthy module'                     => ['mod_e2emod', ['orphaned']],
