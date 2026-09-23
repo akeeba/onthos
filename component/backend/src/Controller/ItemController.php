@@ -10,6 +10,7 @@ namespace Akeeba\Component\Onthos\Administrator\Controller;
 defined('_JEXEC') || die;
 
 use Akeeba\Component\Onthos\Administrator\Model\ItemModel;
+use Akeeba\Component\Onthos\Administrator\Helper\ActionLogHelper;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -109,6 +110,18 @@ class ItemController extends BaseController
 			}
 
 			$issueObject = $extension->issues->getIssue($issue);
+
+			// Logged before the fix: an Adopt or a Forced Uninstall changes what there is to describe.
+			ActionLogHelper::log(
+				'COM_ONTHOS_ACTIONLOG_FIX',
+				[
+					'id'     => (int) $extension->extension_id,
+					'title'  => (string) ($extension->getName() ?: $extension->element),
+					'issue'  => (string) $issue,
+					'action' => (string) $action,
+				]
+			);
+
 			$issueObject->fix($action);
 
 			$message     = Text::_('COM_ONTHOS_ITEM_LBL_ISSUE_FIXED');

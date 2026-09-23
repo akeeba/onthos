@@ -285,6 +285,60 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 		$this->assertStringContainsString($warning, $messages, 'The user was not told the core children were skipped.');
 	}
 
+	/**
+	 * Everything destructive Onthos does goes around Joomla's installer — that is the point of it — and so
+	 * around the installer events the User Actions Log listens to. Without an entry of its own, the one tool
+	 * on the site which can delete a core folder or drop a table leaves no trace of having done so, on a site
+	 * whose administrator is usually trying to work out what went wrong. Security audit finding I5.
+	 */
+	public function testAForcedUninstallIsRecordedInTheUserActionsLog(): void
+	{
+		$before = (int) $this->db()->value("SELECT COUNT(*) FROM `#__action_logs` WHERE `extension` = 'com_onthos'");
+
+		$this->runListTask($this->superUser(), 'items.forced', [$this->fixtureId('e2eleftover')]);
+
+		$row = $this->db()->row(
+			"SELECT * FROM `#__action_logs` WHERE `extension` = 'com_onthos' ORDER BY `id` DESC LIMIT 1"
+		);
+
+		$this->assertGreaterThan(
+			$before,
+			(int) $this->db()->value("SELECT COUNT(*) FROM `#__action_logs` WHERE `extension` = 'com_onthos'"),
+			'The Forced Uninstall left no User Actions Log entry.'
+		);
+		$this->assertSame('COM_ONTHOS_ACTIONLOG_FORCED_UNINSTALL', $row['message_language_key']);
+		$this->assertStringContainsString('e2eleftover', (string) $row['message'], 'The entry does not name the extension.');
+		$this->assertSame(
+			(int) $this->db()->value("SELECT `id` FROM `#__users` WHERE `username` = 'admin'"),
+			(int) $row['user_id'],
+			'The entry is not attributed to the user who did it.'
+		);
+
+		/**
+		 * And it has to READ as something. com_actionlogs loads com_onthos.ini for this context and only
+		 * falls back to com_onthos.sys.ini when COM_ONTHOS is missing from it — which it never is. Strings
+		 * put in the wrong one would leave the administrator looking at a raw language key.
+		 */
+		$logPage = $this->superUser()->get('administrator/index.php?option=com_actionlogs&view=actionlogs');
+
+		$this->assertBodyNotContains('COM_ONTHOS_ACTIONLOG_FORCED_UNINSTALL', $logPage, 'The entry renders as a raw language key.');
+		$this->assertBodyContains('FORCE UNINSTALLED', $logPage, 'The entry does not render at all.');
+	}
+
+	/**
+	 * The four uninstallation modes are not equivalent — only one of them deletes files Joomla! would have
+	 * refused to touch — so they must be told apart after the fact.
+	 */
+	public function testEachUninstallationModeIsLoggedUnderItsOwnKey(): void
+	{
+		$this->runListTask($this->superUser(), 'items.uninstall', [$this->fixtureId('e2eprotected')]);
+
+		$this->assertSame(
+			'COM_ONTHOS_ACTIONLOG_UNPROTECT_UNINSTALL',
+			$this->db()->value("SELECT `message_language_key` FROM `#__action_logs` WHERE `extension` = 'com_onthos' ORDER BY `id` DESC LIMIT 1")
+		);
+	}
+
 	private function assertTableExists(string $table): void
 	{
 		$this->assertTrue($this->tableExists($table), "Table $table does not exist.");

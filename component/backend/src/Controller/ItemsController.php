@@ -9,6 +9,7 @@ namespace Akeeba\Component\Onthos\Administrator\Controller;
 
 defined('_JEXEC') || die;
 
+use Akeeba\Component\Onthos\Administrator\Helper\ActionLogHelper;
 use Akeeba\Component\Onthos\Administrator\Model\ItemModel;
 use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
@@ -28,6 +29,32 @@ class ItemsController extends BaseController
 {
 	use GetRedirectionTrait;
 	use ExceptionMessageTrait;
+
+	/**
+	 * Which User Actions Log message each uninstallation mode gets. They differ enough to be worth telling
+	 * apart after the fact: only one of them deletes files Joomla! would have refused to touch.
+	 *
+	 * @var   array<string, string>
+	 * @since 1.1.0
+	 */
+	private const UNINSTALL_ACTION_LOG_KEYS = [
+		'joomlaUninstall'  => 'COM_ONTHOS_ACTIONLOG_UNINSTALL',
+		'uninstall'        => 'COM_ONTHOS_ACTIONLOG_UNPROTECT_UNINSTALL',
+		'uninstallNoScript' => 'COM_ONTHOS_ACTIONLOG_NOSCRIPT_UNINSTALL',
+		'uninstallForced'  => 'COM_ONTHOS_ACTIONLOG_FORCED_UNINSTALL',
+	];
+
+	/**
+	 * Which User Actions Log message each field change gets.
+	 *
+	 * @var   array<string, array<int, string>>
+	 * @since 1.1.0
+	 */
+	private const FIELD_ACTION_LOG_KEYS = [
+		'enabled'   => [0 => 'COM_ONTHOS_ACTIONLOG_UNPUBLISH', 1 => 'COM_ONTHOS_ACTIONLOG_PUBLISH'],
+		'protected' => [0 => 'COM_ONTHOS_ACTIONLOG_UNPROTECT', 1 => 'COM_ONTHOS_ACTIONLOG_PROTECT'],
+		'locked'    => [0 => 'COM_ONTHOS_ACTIONLOG_UNLOCK', 1 => 'COM_ONTHOS_ACTIONLOG_LOCK'],
+	];
 
 	/**
 	 * @inheritdoc
@@ -258,6 +285,12 @@ class ItemsController extends BaseController
 					throw new RuntimeException(Text::_('COM_ONTHOS_ITEM_ERR_INVALID_ID'), 404);
 				}
 
+				/**
+				 * Logged BEFORE the call. A Forced Uninstall deletes the #__extensions row, after which there
+				 * is nothing left to describe in the log.
+				 */
+				ActionLogHelper::logExtensionAction(self::UNINSTALL_ACTION_LOG_KEYS[$method] ?? 'COM_ONTHOS_ACTIONLOG_UNINSTALL', $extension);
+
 				$model->{$method}($extension);
 
 				$numExtensions++;
@@ -311,6 +344,13 @@ class ItemsController extends BaseController
 
 				if ($extension->setFieldName($fieldName, $value))
 				{
+					$logKey = self::FIELD_ACTION_LOG_KEYS[$fieldName][$value] ?? null;
+
+					if ($logKey !== null)
+					{
+						ActionLogHelper::logExtensionAction($logKey, $extension);
+					}
+
 					$numExtensions++;
 				}
 			}
