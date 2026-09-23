@@ -77,6 +77,16 @@ broken rather than your fixture.
 Fixture extension IDs are looked up by element through `$this->fixtureId('...')`, which reads a manifest
 the provisioner writes. A missing entry throws with a list of what it does know.
 
+Adding a fixture is four edits, and forgetting any one of them wastes an afternoon: the builder
+(`pluginSource()` and friends), the `$fixture*` list it is installed from, the cleanup list at the top,
+and the damage applied after installation.
+
+`IssueDetectionTest::provideFixtures()` asserts the **exact** set of issues each fixture is reported
+with. So turning a detector on, or widening one, changes that matrix — and the change is the review:
+if a fixture gains an issue you did not intend, the detector is wrong, not the matrix. Check
+`testNoCoreExtensionOfAFreshSiteIsFlaggedAsNeedingAFix` too; it passes only while nothing on a clean
+site is reported above *debug*.
+
 ### Known-broken behaviour
 
 A test for a bug that is not fixed yet is skipped, not deleted: `knownBug('...')` in the unit suite, the
@@ -95,6 +105,17 @@ re-run**; confirm the failure message is the one you expect, then restore.
 
 During the 2026-09 security work this caught a fatal introduced by the fix itself, a test that passed
 for the wrong reason, and two bugs nobody had reported. Budget the two minutes.
+
+### Run both suites, and read what the unit suite asserts
+
+A fix in `component/` can break the unit suite without touching the E2E suite, and the E2E run is long
+enough to feel like proof on its own. It is not. Run `phpunit` as well, every time.
+
+Read the unit tests around a bug before fixing it: a suite written *while* a bug was known describes
+that bug as if it were the contract. `NoXMLManifestTest` asserted "an unknown manifest path is not the
+same as a missing manifest: nothing to report" — which is the bug verbatim — and two of its three tests
+passed for the wrong reason besides. Fixing the code turned that suite red, which is the suite working;
+rewriting the assertions to the *correct* contract is part of the fix, not a separate concern.
 
 Be aware that some of these experiments genuinely destroy the test site — dropping `#__users`, deleting
 `libraries/src`. That is fine; `run.sh` rebuilds it from nothing.
