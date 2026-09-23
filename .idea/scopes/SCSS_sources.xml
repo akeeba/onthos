@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+  <scope name="SCSS sources" pattern="file:component/media/css//*" />
+</component>
