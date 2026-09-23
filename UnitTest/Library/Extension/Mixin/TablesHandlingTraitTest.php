@@ -167,6 +167,20 @@ class TablesHandlingTraitTest extends TestCase
 	}
 
 	/**
+	 * The prefix is swapped for a marker before parsing, so anything which merely LOOKS like a prefixed name
+	 * elsewhere in the statement — inside a string literal, say — must not become the table name.
+	 */
+	public function testAnUnquotedPrefixedTableNameIsExtractedAlongsideALiteralThatLooksLikeOne(): void
+	{
+		$harness = new TablesHandlingHarness('component', $this->element);
+		$harness->parseSqlFile(
+			$this->sqlFile("CREATE TABLE #__e2e_bare (\n  id INT,\n  note VARCHAR(255) DEFAULT 'see #__e2e_other'\n);")
+		);
+
+		$this->assertSame(['#__e2e_bare'], $harness->getTables());
+	}
+
+	/**
 	 * `#__` is a Joomla! convention, not a requirement, and MySQL's identifier rules are far wider than the
 	 * convention. A quoted name is therefore taken verbatim, dashes and all.
 	 */

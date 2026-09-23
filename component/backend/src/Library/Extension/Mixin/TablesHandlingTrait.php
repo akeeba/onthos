@@ -12,6 +12,7 @@ defined('_JEXEC') || die;
 use Akeeba\Component\Onthos\Administrator\Library\CoreTables;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseDriver;
+use Joomla\Database\DatabaseFactory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Filesystem\Folder;
 use PHPSQLParser\PHPSQLParser;
@@ -31,6 +32,25 @@ trait TablesHandlingTrait
 	 * @since 1.0.0
 	 */
 	protected array $tables = [];
+
+	/**
+	 * Stands in for the `#__` table name prefix while a statement is parsed.
+	 *
+	 * MySQL treats `#` as the start of a comment, so an unquoted `#__foo` is not an identifier PHPSQLParser
+	 * can tokenise. Swapping the prefix for something which *is* one lets the parser do its job, and the
+	 * marker is trivially swapped back afterwards.
+	 *
+	 * @since 1.1.0
+	 */
+	private const TABLE_PREFIX_MARKER = 'ONTHOSKNOWNMARKER_';
+
+	/**
+	 * A database driver whose table prefix is the marker above, used only for its replacePrefix().
+	 *
+	 * @var   DatabaseDriver|null
+	 * @since 1.1.0
+	 */
+	private static ?DatabaseDriver $prefixMarkerDriver = null;
 
 	/**
 	 * @inheritDoc
@@ -267,7 +287,7 @@ trait TablesHandlingTrait
 
 			try
 			{
-				$parser = new PHPSQLParser($statement, false);
+				$parser = new PHPSQLParser($this->markJoomlaPrefix($statement), false);
 			}
 			catch (\Throwable $e)
 			{
@@ -298,12 +318,98 @@ trait TablesHandlingTrait
 	}
 
 	/**
+	 * Does this statement name a table with an UNQUOTED `#__` prefix?
+	 *
+	 * A binary signal, and nothing more. No table name is ever read out of a regular expression — that way
+	 * lies a hand-rolled SQL parser, and this component already has one of those in `vendor/`. All this
+	 * decides is whether the statement needs the marker treatment before it is handed to that parser.
+	 *
+	 * @param   string  $statement  The SQL statement.
+	 *
+	 * @return  bool
+	 * @since   1.1.0
+	 */
+	private function hasUnquotedJoomlaPrefix(string $statement): bool
+	{
+		return preg_match('/(?<![`"\'\[])#__/', $statement) === 1;
+	}
+
+	/**
+	 * Swap the `#__` prefix for a marker PHPSQLParser can tokenise as an identifier.
+	 *
+	 * `#` starts a comment in MySQL, so for `CREATE TABLE #__foo (` the parser hands back `#__foo (` — the
+	 * name with everything up to the end of the statement glued to it. Every extension whose install SQL does
+	 * not quote its table names therefore got a false CRITICAL Missing Tables issue, and a Forced Uninstall
+	 * never dropped its real tables.
+	 *
+	 * The replacement is Joomla!'s own quote-aware `replacePrefix()`, run through a driver whose table prefix
+	 * is the marker. Where there is no application to ask — the unit suite — a plain textual replacement of
+	 * the same token does just as well: the only difference is a `#__` inside a string literal, and no table
+	 * name is ever read out of one of those.
+	 *
+	 * @param   string  $statement  The SQL statement.
+	 *
+	 * @return  string  The statement, with the prefix marked.
+	 * @since   1.1.0
+	 */
+	private function markJoomlaPrefix(string $statement): string
+	{
+		if (!$this->hasUnquotedJoomlaPrefix($statement))
+		{
+			return $statement;
+		}
+
+		try
+		{
+			$driver = $this->getPrefixMarkerDriver();
+
+			if ($driver !== null)
+			{
+				return $driver->replacePrefix($statement, '#__');
+			}
+		}
+		catch (\Throwable)
+		{
+			// Fall through to the textual replacement.
+		}
+
+		return str_replace('#__', self::TABLE_PREFIX_MARKER, $statement);
+	}
+
+	/**
+	 * A database driver which exists only to replace `#__` with the marker.
+	 *
+	 * It is never connected to anything: `replacePrefix()` is pure string handling, and Joomla! only opens a
+	 * connection when a query is run.
+	 *
+	 * @return  DatabaseDriver|null  NULL when there is no Joomla! application to ask.
+	 * @since   1.1.0
+	 */
+	private function getPrefixMarkerDriver(): ?DatabaseDriver
+	{
+		if (self::$prefixMarkerDriver !== null)
+		{
+			return self::$prefixMarkerDriver;
+		}
+
+		if (!class_exists(DatabaseFactory::class) || !class_exists(Factory::class))
+		{
+			return null;
+		}
+
+		/** @var DatabaseDriver $db */
+		$db     = Factory::getContainer()->get(DatabaseInterface::class);
+		$driver = (new DatabaseFactory())->getDriver($db->getName(), ['prefix' => self::TABLE_PREFIX_MARKER]);
+
+		return self::$prefixMarkerDriver = $driver instanceof DatabaseDriver ? $driver : null;
+	}
+
+	/**
 	 * Turn PHPSQLParser's raw table name into the actual table name.
 	 *
-	 * MySQL treats `#` as the start of a comment. For an unquoted `CREATE TABLE #__foo (`, PHPSQLParser therefore
-	 * hands back `#__foo (` or `#__foo (id INT);` — everything from the first space or parenthesis is junk. A
-	 * QUOTED name is taken verbatim instead, because it may legitimately contain spaces, dashes and the like:
-	 * `#__` is a Joomla! convention, not a requirement, and MySQL's identifier rules are far wider than it.
+	 * Only two things are done to it: its quote characters are removed, and the marker put in place of the
+	 * `#__` prefix before parsing is put back. The name itself is whatever the parser said it was — `#__` is
+	 * a Joomla! convention, not a requirement, and MySQL's identifier rules are far wider than it.
 	 *
 	 * @param   string  $rawTableName  The name as PHPSQLParser reports it.
 	 *
@@ -312,18 +418,12 @@ trait TablesHandlingTrait
 	 */
 	private function cleanUpParsedTableName(string $rawTableName): ?string
 	{
-		$rawTableName = trim($rawTableName);
+		$tableName = trim(trim($rawTableName), '`"[]');
 
-		if ($rawTableName === '')
+		if (str_starts_with($tableName, self::TABLE_PREFIX_MARKER))
 		{
-			return null;
+			$tableName = '#__' . substr($tableName, \strlen(self::TABLE_PREFIX_MARKER));
 		}
-
-		$tableName = \in_array($rawTableName[0], ['`', '"', '['], true)
-			? $rawTableName
-			: (preg_split('/[\s(;]/', $rawTableName, 2)[0] ?? '');
-
-		$tableName = trim($tableName, '`"[]');
 
 		return $tableName === '' ? null : $tableName;
 	}
