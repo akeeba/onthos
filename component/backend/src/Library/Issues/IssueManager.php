@@ -180,9 +180,15 @@ final class IssueManager
 
 		foreach ($this->possibleIssuesToCheck as $possibleIssueToCheck)
 		{
-			if (
-				!class_exists($possibleIssueToCheck)
-				|| !class_implements($possibleIssueToCheck, IssueInterface::class))
+			/**
+			 * is_subclass_of(), not class_implements().
+			 *
+			 * class_implements()'s second argument is `$autoload`, not an interface to look for: it returns
+			 * ALL the interfaces the class implements, and any non-empty array is truthy. A class
+			 * implementing any unrelated interface passed this filter, was instantiated and invoked as an
+			 * issue, and then made hasIssue()'s IssueInterface-typed callback throw a TypeError.
+			 */
+			if (!class_exists($possibleIssueToCheck) || !is_subclass_of($possibleIssueToCheck, IssueInterface::class))
 			{
 				continue;
 			}

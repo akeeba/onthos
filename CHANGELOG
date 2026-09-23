@@ -34,6 +34,7 @@ Onthos 1.1.0
 # [MEDIUM] Manifest SQL paths were resolved under the component path for every extension type
 # [MEDIUM] A package's contents list truncated when one of its children was not installed
 # [MEDIUM] Ordering the extensions list by Issues, Core or Search returned an empty list
+# [LOW] IssueManager accepted any class implementing any interface as an issue
 # [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped
 # [LOW] Exception messages went into the message queue unescaped
 # [LOW] The dead error handler template would have dumped cookies, session and server details

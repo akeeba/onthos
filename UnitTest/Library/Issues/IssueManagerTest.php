@@ -103,21 +103,13 @@ class IssueManagerTest extends TestCase
 	}
 
 	/**
-	 * initialiseIssues() filters the list with `class_implements($class, IssueInterface::class)`. But
-	 * class_implements()'s second parameter is the boolean `$autoload`, not an interface to look for: the
-	 * call returns ALL the interfaces the class implements. So a class implementing any unrelated
-	 * interface passes the filter, is instantiated, invoked, and kept, after which hasIssue()'s callback
-	 * (typed IssueInterface) throws a TypeError.
-	 *
-	 * Latent: the list is hard-coded in getAllKnownIssues() and holds only real issues today.
+	 * A class which implements some unrelated interface is not an issue. It used to pass the filter —
+	 * class_implements()'s second parameter is the boolean $autoload, not an interface to look for — and
+	 * was then instantiated, invoked and kept, after which hasIssue()'s IssueInterface-typed callback threw
+	 * a TypeError.
 	 */
 	public function testClassesImplementingAnUnrelatedInterfaceAreIgnored(): void
 	{
-		$this->knownBug(
-			'IssueManager::initialiseIssues() uses class_implements($class, IssueInterface::class), whose second '
-			. 'argument is $autoload, not an interface filter; any class implementing ANY interface is accepted as an issue.'
-		);
-
 		$manager = new IssueManager([UnrelatedInvokable::class, ScriptedIssue::class], FakeExtension::make());
 
 		$this->assertCount(1, $manager->getIssues());
