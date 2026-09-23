@@ -179,8 +179,20 @@ class ItemsModel extends ListModel
 		}
 
 		// Apply pagination and return
-		$limitStart = max($this->getState('list.start'), 0);
-		$length     = max($this->getState('list.limit'), 5);
+		$limitStart = max((int) $this->getState('list.start'), 0);
+		$length     = max((int) $this->getState('list.limit'), 0);
+
+		/**
+		 * A list limit of 0 is Joomla!'s "All". The floor used to be 5, which turned "All" into "the first
+		 * five" — while the pagination footer, which asks Joomla! and not this method, went on saying every
+		 * extension was on the page.
+		 */
+		if ($length === 0)
+		{
+			$this->setState('list.start', 0);
+
+			return $this->extensions;
+		}
 
 		if ($limitStart >= count($this->extensions))
 		{

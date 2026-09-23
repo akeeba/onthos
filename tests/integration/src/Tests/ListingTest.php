@@ -43,8 +43,6 @@ class ListingTest extends AbstractE2ETestCase
 	 */
 	public function testTheAllLimitShowsEveryExtension(): void
 	{
-		$this->knownBug('list-limit-all-shows-five');
-
 		$response = $this->superUser()->get($this->adminUrl(['view' => 'items', 'filter' => ['search' => '', 'issues' => ''], 'list' => ['limit' => 0]]));
 
 		$this->assertCount((int) $this->db()->value('SELECT COUNT(*) FROM `#__extensions`'), $this->listedIds($response));
