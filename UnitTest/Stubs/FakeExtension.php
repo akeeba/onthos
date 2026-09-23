@@ -39,6 +39,14 @@ final class FakeExtension implements ExtensionInterface
 
 	public ?string $manifestPath = null;
 
+	/**
+	 * The manifest Joomla! would be able to use, if there is one.
+	 *
+	 * Separate from $manifestPath on purpose: the detectors ask two different questions — where the manifest
+	 * should be, and whether there is a usable one there.
+	 */
+	public ?\SimpleXMLElement $manifest = null;
+
 	public ?string $scriptPath = null;
 
 	public array $tables = [];
@@ -152,7 +160,7 @@ final class FakeExtension implements ExtensionInterface
 
 	public function getManifest(): ?\SimpleXMLElement
 	{
-		return null;
+		return $this->manifest;
 	}
 
 	public function getScriptPath(): ?string
