@@ -1,7 +1,10 @@
 <component name="CopyrightManager">
   <settings default="Akeeba">
     <module2copyright>
-      <element module="All" copyright="Akeeba" />
+      <!-- NOT "All": the copyright profile once rewrote the headers of component/backend/vendor,
+           misattributing BSD-licensed third party code to Akeeba and making the tree impossible to
+           check against composer.lock. Security audit finding L10. -->
+      <element module="First party sources" copyright="Akeeba" />
     </module2copyright>
     <LanguageOptions name="PHP">
       <option name="fileTypeOverride" value="3" />
