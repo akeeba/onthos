@@ -108,8 +108,6 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 	 */
 	public function testAComponentsApiFolderIsRemovedToo(): void
 	{
-		$this->knownBug('forced-uninstall-leaves-api-folder');
-
 		$root = static::$config->getSiteRoot();
 
 		$this->assertDirectoryExists($root . '/api/components/com_e2eforced', 'The fixture has no API folder; this test proves nothing.');

@@ -19,12 +19,25 @@ class Component extends Extension
 	 */
 	protected function populateDefaultExtensionPaths(): void
 	{
-		$this->directories = [
+		$this->directories = $this->getDefaultDirectories();
+	}
+
+	/**
+	 * The three folders Joomla! creates for a component, whatever its manifest says.
+	 *
+	 * ComponentAdapter::createExtensionRoot() creates all three on installation — site, administrator and API
+	 * — and its uninstall removes all three.
+	 *
+	 * @return  array<string>  The paths, relative to the site's root.
+	 * @since   1.1.0
+	 */
+	private function getDefaultDirectories(): array
+	{
+		return [
 			sprintf("components/%s", $this->element),
 			$this->rebaseToRoot(sprintf("%s/components/%s", JPATH_ADMINISTRATOR, $this->element)),
 			$this->rebaseToRoot(sprintf("%s/components/%s", JPATH_API, $this->element)),
 		];
-
 	}
 
 	/**
@@ -110,6 +123,30 @@ class Component extends Extension
 					$this->directories[] = $base . '/' . (string) $item;
 				}
 			}
+		}
+
+		/**
+		 * Add the folders Joomla! creates for every component but the manifest does not mention.
+		 *
+		 * The manifest replaces the default folder list, and only an `<api><files>` section puts
+		 * `api/components/com_x` back. Joomla! creates that folder for every component, so a Forced Uninstall
+		 * of a component with no API part left it behind — and a stale API folder turns the NEXT installation
+		 * of the component into an "update" (ComponentAdapter::checkExtensionInFilesystem()). An update runs
+		 * no install SQL, so the component comes back without its tables. Cleaning up after exactly this kind
+		 * of failure is what Forced Uninstall is for.
+		 *
+		 * Only folders which are really there are added. A component installed before Joomla! had an API
+		 * application has no `api/components/com_x`, and it must not be reported as Partially Installed over
+		 * a folder that was never created.
+		 */
+		foreach ($this->getDefaultDirectories() as $directory)
+		{
+			if (!$this->fileReallyExists(JPATH_ROOT . '/' . $directory))
+			{
+				continue;
+			}
+
+			$this->directories[] = $directory;
 		}
 	}
 

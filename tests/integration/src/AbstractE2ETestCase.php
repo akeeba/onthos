@@ -43,11 +43,6 @@ abstract class AbstractE2ETestCase extends TestCase
 	 * Every diagnosis was confirmed against a real site, not inferred.
 	 */
 	protected const KNOWN_BUGS = [
-		'forced-uninstall-leaves-api-folder' => "Component::populateExtensionPathsFromManifest() replaces the default "
-			. 'folder list (which includes api/components/com_x) with folders read from the manifest, and adds '
-			. 'api/components/com_x only when the manifest has an <api><files> section. Joomla creates that folder '
-			. 'for every component, and a stale one makes the next installation of the component an "update" that '
-			. 'silently skips its install SQL.',
 		'list-limit-all-shows-five'    => 'ItemsModel::getItems() paginates with `max(list.limit, 5)`. Choosing "All" '
 			. '(limit 0) in the list limit drop-down therefore shows only the first 5 extensions, while the pagination '
 			. 'footer claims every extension is on the page.',

@@ -603,8 +603,11 @@ abstract class Extension implements ExtensionInterface
 
 		// Extension important directories, from the manifest (certain extension types only)
 		$this->populateExtensionPathsFromManifest($xml);
-		$this->directories = array_map($this->rebaseToRoot(...), $this->directories);
-		$this->files       = array_map($this->rebaseToRoot(...), $this->files);
+
+		// Deduplicated AFTER rebasing: the same folder can be named absolutely by a manifest and relatively
+		// by a default, and a path listed twice is deleted twice — the second attempt looking like a refusal.
+		$this->directories = array_values(array_unique(array_map($this->rebaseToRoot(...), $this->directories)));
+		$this->files       = array_values(array_unique(array_map($this->rebaseToRoot(...), $this->files)));
 
 		// Language files from the manifest
 		$this->populateLanguagesFromManifest($xml);
