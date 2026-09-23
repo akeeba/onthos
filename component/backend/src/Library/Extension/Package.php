@@ -159,19 +159,15 @@ class Package extends Extension
 			}
 
 			$client = $this->getXMLAttribute($subExtensionNode, 'client', null);
-
-			if (in_array($client, ['site', 0, '0'], true))
+			$client = match (true)
 			{
-				$client = 0;
-			}
-			elseif (in_array($client, ['administrator', 1, '1'], true))
-			{
-				$client = 1;
-			}
-			else
-			{
-				$client = null;
-			}
+				in_array($client, ['site', 0, '0'], true) => 0,
+				in_array($client, ['administrator', 'admin', 1, '1'], true) => 1,
+				// Joomla! numbers the API client 3. It was never mapped here, so an API extension could only
+				// ever be matched by type and element, which is how a site/admin pair resolves to the wrong row.
+				in_array($client, ['api', 3, '3'], true) => 3,
+				default => null,
+			};
 
 			$this->subExtensionCriteria[] = [$type, $element, $folder, $client];
 		}
@@ -300,7 +296,12 @@ class Package extends Extension
 				->bind(':folder', $folder, ParameterType::STRING);
 		}
 
-		if ($client)
+		/**
+		 * `!== null`, not a truthiness test. Client 0 is the SITE, and a falsy 0 used to skip the filter
+		 * altogether, so a package naming a site module resolved to whichever row the database returned first
+		 * — quite possibly the administrator module of the same name.
+		 */
+		if ($client !== null)
 		{
 			$query
 				->where($db->quoteName('client_id') . ' = :client_id')

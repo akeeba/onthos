@@ -421,12 +421,12 @@ XML,
 $fixturePlugins = [
 	'e2etoggle', 'e2ejuninstall', 'e2eprotected', 'e2enoscript', 'e2eupdates', 'e2ewrongsite', 'e2edamaged',
 	'e2enomanifest', 'e2epartial', 'e2eleftover', 'e2ediscovered', 'e2echild', 'e2estray', 'e2eotherchild',
-	'e2eblocked',
+	'e2eblocked', 'e2ecorechild',
 ];
 $fixtureComponents = ['com_e2ecomp', 'com_e2eforced'];
 $fixtureGreedy     = 'com_e2egreedy';
 $fixtureModules    = ['mod_e2emod'];
-$fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock'];
+$fixturePackages   = ['pkg_e2epkg', 'pkg_e2eother', 'pkg_e2eblock', 'pkg_e2ecore'];
 $fixtureFiles      = ['files_e2ecoredir', 'files_e2etarget'];
 $fixtureLibraries  = ['e2elib'];
 
@@ -579,6 +579,8 @@ $packages = [
 	// <blockChildUninstall>: Joomla refuses to uninstall e2eblocked on its own; "Unprotect and
 	// Uninstall" is documented to lift that.
 	'pkg_e2eblock' => [['e2eblocked'], true],
+	// Its installed manifest is rewritten below to also claim CORE extensions as its own children.
+	'pkg_e2ecore'  => [['e2ecorechild'], false],
 ];
 
 foreach ($packages as $element => [$children, $block])
@@ -694,6 +696,21 @@ XML,
 );
 installFromDirectory($dir);
 
+// Make pkg_e2ecore claim core Joomla extensions as its own children, by rewriting the manifest Joomla
+// installed. This is what a site looks like after a package has been installed twice, or after a third
+// party package listed extensions it does not own: Joomla itself re-parents them. A Forced Uninstall of
+// the package must remove its real child and leave the core extensions alone. Security audit finding M3.
+$coreClaimManifest = JPATH_MANIFESTS . '/packages/pkg_e2ecore.xml';
+$coreClaimXml      = file_get_contents($coreClaimManifest);
+$coreClaimXml      = str_replace(
+	'</files>',
+	"\t<file type=\"component\" id=\"com_content\">com_content.zip</file>\n"
+	. "\t\t<file type=\"module\" id=\"mod_login\" client=\"administrator\">mod_login.zip</file>\n"
+	. "\t</files>",
+	$coreClaimXml
+);
+file_put_contents($coreClaimManifest, $coreClaimXml);
+
 // A "file" extension whose <files> element carries target="administrator". Its entries belong to the
 // ADMINISTRATOR folder, not the site root. Onthos used to ignore `target`, so a manifest like this one
 // pointed it at the site's own folder of the same name. Security audit finding M2.
@@ -761,7 +778,7 @@ writeTree(JPATH_ROOT . '/images', ['e2e-site-content.txt' => "An administrator's
 
 $ids = [];
 
-foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchild', 'e2eblocked']) as $element)
+foreach (array_merge(array_keys($plugins), ['e2echild', 'e2estray', 'e2eotherchild', 'e2eblocked', 'e2ecorechild']) as $element)
 {
 	$ids[$element] = extensionId('plugin', $element, 'system');
 }

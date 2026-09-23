@@ -250,6 +250,41 @@ class ForcedUninstallTest extends AbstractE2ETestCase
 		$this->assertFileExists($root . '/libraries/src/Table/Table.php', 'The Joomla framework was gutted.');
 	}
 
+	/**
+	 * pkg_e2ecore's manifest claims com_content and mod_login as its own children — which is what a site
+	 * looks like after a package has been installed twice, because Joomla itself re-parents the extensions
+	 * a package names. A Forced Uninstall must take its real child and leave Joomla's own alone.
+	 *
+	 * The cascade deliberately does NOT check package_id: Onthos exists for sites whose sub-extensions were
+	 * installed by hand or through Discover and were never linked to their package. Security audit finding M3.
+	 */
+	public function testAPackageForcedUninstallDoesNotCascadeIntoCoreExtensions(): void
+	{
+		$package = $this->fixtureId('pkg_e2ecore');
+		$child   = $this->fixtureId('e2ecorechild');
+
+		$comContent = (int) $this->db()->value("SELECT `extension_id` FROM `#__extensions` WHERE `type` = 'component' AND `element` = 'com_content'");
+		$modLogin   = (int) $this->db()->value("SELECT `extension_id` FROM `#__extensions` WHERE `type` = 'module' AND `element` = 'mod_login' AND `client_id` = 1");
+
+		$this->assertGreaterThan(0, $comContent, 'The fixture site has no com_content; this test proves nothing.');
+		$this->assertGreaterThan(0, $modLogin, 'The fixture site has no admin mod_login; this test proves nothing.');
+
+		$landing = $this->runListTask($this->superUser(), 'items.forced', [$package]);
+
+		$this->assertNull($this->extensionRow($package), 'The package row is still there.');
+		$this->assertNull($this->extensionRow($child), "The package's real child is still there.");
+
+		$this->assertNotNull($this->extensionRow($comContent), 'Onthos uninstalled com_content.');
+		$this->assertNotNull($this->extensionRow($modLogin), 'Onthos uninstalled the administrator mod_login.');
+		$this->assertDirectoryExists(static::$config->getSiteRoot() . '/administrator/components/com_content');
+		$this->assertDirectoryExists(static::$config->getSiteRoot() . '/administrator/modules/mod_login');
+
+		$messages = implode("\n", $this->allSystemMessages($landing));
+		$warning  = strstr($this->languageString('COM_ONTHOS_ITEM_WARN_SKIPPED_CORE_CHILDREN'), '%', true);
+
+		$this->assertStringContainsString($warning, $messages, 'The user was not told the core children were skipped.');
+	}
+
 	private function assertTableExists(string $table): void
 	{
 		$this->assertTrue($this->tableExists($table), "Table $table does not exist.");

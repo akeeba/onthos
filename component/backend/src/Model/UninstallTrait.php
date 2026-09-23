@@ -9,6 +9,7 @@ namespace Akeeba\Component\Onthos\Administrator\Model;
 
 
 use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
+use Akeeba\Component\Onthos\Administrator\Library\CoreExtensions;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Component;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Module;
@@ -39,6 +40,14 @@ trait UninstallTrait
 	 * @since 1.1.0
 	 */
 	private array $refusedDeletionTargets = [];
+
+	/**
+	 * Core extensions a package's Forced Uninstall refused to cascade into, for reporting.
+	 *
+	 * @var   array<string>
+	 * @since 1.1.0
+	 */
+	private array $skippedCoreChildren = [];
 
 	/**
 	 * How deep into uninstallForced() we are. A package recurses into its children, and the refusals of the
@@ -213,6 +222,26 @@ trait UninstallTrait
 		{
 			foreach ($extension->getSubextensionObjects() as $subExtension)
 			{
+				/**
+				 * Never cascade into a core Joomla! extension.
+				 *
+				 * A package's children are resolved from its manifest by type and element, which is deliberate:
+				 * Onthos exists for sites whose sub-extensions were installed by hand or through Discover and
+				 * were never linked to their package, so tying the cascade to `package_id` would defeat the
+				 * whole point. Joomla! has the same looseness — install a package twice and it reassigns the
+				 * extensions it names to itself, core ones included.
+				 *
+				 * What we CAN say without trusting anybody is that com_content is not yours. Third party
+				 * children named by the manifest are still removed: following what the extension developer
+				 * declared is this tool's job.
+				 */
+				if ($subExtension->isCore() || CoreExtensions::isCore($subExtension))
+				{
+					$this->skippedCoreChildren[] = $subExtension->getName() ?: $subExtension->element;
+
+					continue;
+				}
+
 				$this->uninstallForced($subExtension);
 			}
 		}
@@ -816,6 +845,22 @@ trait UninstallTrait
 	 */
 	private function reportRefusedDeletionTargets(ExtensionInterface $extension): void
 	{
+		$skipped = array_values(array_unique(array_filter($this->skippedCoreChildren)));
+
+		$this->skippedCoreChildren = [];
+
+		if (!empty($skipped))
+		{
+			Factory::getApplication()->enqueueMessage(
+				Text::sprintf(
+					'COM_ONTHOS_ITEM_WARN_SKIPPED_CORE_CHILDREN',
+					htmlspecialchars($extension->getName(), ENT_COMPAT, 'UTF-8'),
+					htmlspecialchars(implode(', ', $skipped), ENT_COMPAT, 'UTF-8')
+				),
+				CMSApplication::MSG_WARNING
+			);
+		}
+
 		$refused = array_values(array_unique(array_filter($this->refusedDeletionTargets)));
 
 		$this->refusedDeletionTargets = [];
