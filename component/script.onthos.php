@@ -8,8 +8,11 @@
 // Protect from unauthorized access
 defined('_JEXEC') or die();
 
+use Akeeba\Component\Onthos\Administrator\Model\UpgradeModel;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\InstallerScript;
 use Joomla\CMS\Log\Log;
+use Joomla\Database\DatabaseInterface;
 
 class Pkg_OnthosInstallerScript extends InstallerScript
 {
@@ -22,34 +25,6 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 	protected $maximumJoomla = '6.3';
 
 	protected $allowDowngrades = true;
-
-	/**
-	 * Files which used to ship with Onthos and must be removed from sites which already have them.
-	 *
-	 * Joomla!'s installer only removes the top-level files and folders named in the XML manifest; anything
-	 * deeper than that, and anything which has simply stopped being shipped, is left on disk for ever.
-	 *
-	 * Paths are relative to the site's root.
-	 *
-	 * @var   string[]
-	 * @since 1.1.0
-	 */
-	private const OBSOLETE_FILES = [
-		// A dead error handler template, never reachable, which dumped $_COOKIE, $_REQUEST, the whole session
-		// (including the form token), php_uname() and phpinfo() sections, and invited the user to send the lot
-		// to support. Security audit finding L4.
-		'administrator/components/com_onthos/tmpl/commontemplates/errorhandler.php',
-	];
-
-	/**
-	 * Folders which used to ship with Onthos and must be removed from sites which already have them.
-	 *
-	 * Paths are relative to the site's root.
-	 *
-	 * @var   string[]
-	 * @since 1.1.0
-	 */
-	private const OBSOLETE_FOLDERS = [];
 
 	public function preflight($type, $parent)
 	{
@@ -134,123 +109,71 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 			}
 		}
 
-		$this->removeObsoleteFiles();
-
 		$this->invalidateFiles();
 
-		return true;
-	}
+		$model = $this->getUpgradeModel();
 
-	/**
-	 * Remove files and folders Onthos used to ship but does not any more.
-	 *
-	 * @return  void
-	 * @since   1.1.0
-	 */
-	private function removeObsoleteFiles(): void
-	{
-		foreach (self::OBSOLETE_FILES as $relativePath)
+		if ($model === null)
 		{
-			$path = JPATH_ROOT . '/' . $relativePath;
-
-			if (!@is_file($path) || $this->isUnderSymlink($path))
-			{
-				continue;
-			}
-
-			if (function_exists('opcache_invalidate'))
-			{
-				@opcache_invalidate($path, true);
-			}
-
-			@unlink($path);
+			return true;
 		}
 
-		foreach (self::OBSOLETE_FOLDERS as $relativePath)
+		try
 		{
-			$path = JPATH_ROOT . '/' . $relativePath;
-
-			if (!@is_dir($path) || $this->isUnderSymlink($path))
-			{
-				continue;
-			}
-
-			$this->recursiveUnlink($path);
+			return $model->postflight($type, $parent);
+		}
+		catch (Throwable)
+		{
+			// A failing upgrade step must never abort the installation.
+			return true;
 		}
 	}
 
 	/**
-	 * Is there a symbolic link between the site's root and this path?
+	 * Load the component's UpgradeModel, which does everything Joomla!'s installer does not.
 	 *
-	 * Developers symlink extensions from their working copies into test sites. Deleting through such a link
-	 * would delete files from the repository itself. The site's root may be a symlink on plenty of hosts, so
-	 * the walk stops there.
-	 *
-	 * @param   string  $path  The path to check.
-	 *
-	 * @return  bool
+	 * @return  UpgradeModel|null  NULL when it cannot be loaded, e.g. during a first installation whose files
+	 *                             are not on disk yet.
 	 * @since   1.1.0
 	 */
-	private function isUnderSymlink(string $path): bool
+	private function getUpgradeModel(): ?UpgradeModel
 	{
-		$root = realpath(JPATH_ROOT) ?: JPATH_ROOT;
-		$path = dirname($path);
+		$filePath = JPATH_ADMINISTRATOR . '/components/com_onthos/src/Model/UpgradeModel.php';
 
-		while ($path && $path !== DIRECTORY_SEPARATOR && realpath($path) !== $root)
+		// Make sure the version just installed is the one we load, whatever OPcache thinks.
+		if (function_exists('opcache_invalidate'))
 		{
-			if (@is_link($path))
+			@opcache_invalidate($filePath, true);
+		}
+
+		if (!class_exists(UpgradeModel::class))
+		{
+			if (!@is_file($filePath) || !@is_readable($filePath))
 			{
-				return true;
+				return null;
 			}
 
-			$parent = dirname($path);
-
-			if ($parent === $path)
-			{
-				break;
-			}
-
-			$path = $parent;
+			/** @noinspection PhpIncludeInspection */
+			include_once $filePath;
 		}
 
-		return false;
-	}
-
-	/**
-	 * Delete a folder and everything in it, without following directory symlinks.
-	 *
-	 * @param   string  $path  The folder to remove.
-	 *
-	 * @return  void
-	 * @since   1.1.0
-	 */
-	private function recursiveUnlink(string $path): void
-	{
-		if (@is_link($path))
+		if (!class_exists(UpgradeModel::class))
 		{
-			@unlink($path);
-
-			return;
+			return null;
 		}
 
-		if (!@is_dir($path))
+		try
 		{
-			@unlink($path);
+			$model = new UpgradeModel();
+			$model->setDatabase(Factory::getContainer()->get(DatabaseInterface::class));
+			$model->init();
 
-			return;
+			return $model;
 		}
-
-		foreach (new DirectoryIterator($path) as $fileInfo)
+		catch (Throwable)
 		{
-			if ($fileInfo->isDot())
-			{
-				continue;
-			}
-
-			$this->recursiveUnlink($fileInfo->getPathname());
+			return null;
 		}
-
-		@rmdir($path);
 	}
 
 	private function invalidateFiles()

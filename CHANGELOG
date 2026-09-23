@@ -15,7 +15,7 @@ Onthos 1.1.0
 # [LOW] The author URL from an extension's manifest was linked without a scheme allow-list
 # Author e-mail addresses were linked with a bogus "email:" scheme instead of "mailto:"
 # [LOW] Removed a dead error handler template which would have dumped cookies, session and server details
-+ The installer now removes obsolete files left behind by older versions
++ The installer now removes obsolete files left behind by older versions, and adopts the component into its package
 # [LOW] Exception messages went into the message queue unescaped
 # [HIGH] Stored XSS: an extension's manifest values and a package child's name were printed unescaped
 # [LOW] Stored XSS: the package name in the Adopt fix template was printed unescaped

@@ -159,4 +159,50 @@ namespace Joomla\Database {
 			}
 		}
 	}
+
+	/**
+	 * The database-awareness contract UpgradeModel implements. Nothing under test opens a connection; the
+	 * stubs exist so the class can be loaded and its pure helpers exercised.
+	 */
+	if (!interface_exists(DatabaseAwareInterface::class, false))
+	{
+		interface DatabaseAwareInterface
+		{
+		}
+	}
+
+	if (!trait_exists(DatabaseAwareTrait::class, false))
+	{
+		trait DatabaseAwareTrait
+		{
+			private $db;
+
+			public function setDatabase($db): void
+			{
+				$this->db = $db;
+			}
+
+			protected function getDatabase()
+			{
+				return $this->db;
+			}
+		}
+	}
 }
+
+namespace Joomla\CMS\MVC\Model {
+	/**
+	 * Stand-in for Joomla's model base class. UpgradeModel only needs it to exist: everything the tests
+	 * reach is declared on UpgradeModel itself.
+	 */
+	if (!class_exists(BaseModel::class, false))
+	{
+		abstract class BaseModel
+		{
+			public function __construct($config = [])
+			{
+			}
+		}
+	}
+}
+
