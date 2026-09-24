@@ -172,7 +172,7 @@ selectors (`<or>`, `<not>`, `<filename>`) as an additional filter — see the ve
 
 ## Issue detectors
 
-Severity uses PSR-3 `LogLevel` names with project meanings (see `CLAUDE.md`). Beyond that:
+Severity uses PSR-3 `LogLevel` names with project meanings (see `AGENTS.md`). Beyond that:
 
 - **A detector that is subsumed by another steps aside, and defers to that class rather than
   re-deriving its condition.** `NoXMLManifest` calls `Leftover::doTest()`: a row whose files are not on

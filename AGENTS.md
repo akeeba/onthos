@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 ## Project Overview
 
@@ -62,7 +62,7 @@ A "fix" that cannot be shown to fail without itself has not been verified, whate
 ## Key conventions
 
 - Every PHP file starts with `defined('_JEXEC') || die;` (enforced by `JexecGuardTest`).
-- Copyright `(c) 2024-2026 Nicholas K. Dionysopoulos / Akeeba Ltd`; GPL v3 or later; `@since` tags on
+- Copyright line copied verbatim from an existing file's header; GPL v3 or later; `@since` tags on
   classes and methods.
 - CSS is SCSS in `component/media/css/backend.scss` — never edit the compiled `.css`, it gets
   overwritten.
@@ -70,3 +70,38 @@ A "fix" that cannot be shown to fail without itself has not been verified, whate
   info = optional, debug = uncertain.
 
 The rest, including the traps, is in `.claude/docs/conventions.md`.
+
+## Git: commit and tag outside the sandbox
+
+Commits and tags are always signed, with a key held in 1Password. The 1Password signing agent is reached
+over a local socket that agent sandboxes do not expose, so a sandboxed `git commit` or `git tag` **always**
+fails (e.g. `error: 1Password: Could not connect to socket. Is the agent running?`).
+
+Run every `git commit` and `git tag` **outside the sandbox from the first attempt** — in Claude Code with
+`dangerouslyDisableSandbox: true`, in other harnesses with their equivalent unsandboxed / escalated
+execution. Do not try the sandboxed form first, do not diagnose the failure, and never work around it
+with `--no-gpg-sign`, `-c commit.gpgsign=false` or unsigned tags.
+
+## Project memory
+
+Project memory lives in `.claude/memory/`, committed with the code, so that it is shared across machines
+and across agentic harnesses (Claude Code, Codex, Qwen Code, Kimi Code, Junie, …). Read the relevant file
+**before** starting work that matches its trigger:
+
+| Before you… | Read |
+|---|---|
+| Add a language, or add, change or translate language strings (INI files, glossaries, manifest `<languages>` entries) | `.claude/memory/translations.md` |
+
+### Recording new memories
+
+This is the **default and only** place for project memory. Do not write memories for this project to a
+harness's private memory store (such as Claude Code's auto-memory under `~/.claude/projects/`); write
+them here instead:
+
+- Add to the existing topic file when one fits; otherwise create a new kebab-case `.md` file named after
+  the topic, and add a row for it to the table above with a concrete trigger.
+- Plain Markdown, no frontmatter. State the rule, then **Why:** (the reason or incident behind it) and
+  **How to apply:**. Link related files with relative Markdown links.
+- Don't record what the code, Git history or an existing `AGENTS.md` already says — update that
+  `AGENTS.md` instead when the rule belongs there. Remove or correct entries that turn out wrong.
+- These files are committed: no secrets, credentials, customer data or personal details.
