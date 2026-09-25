@@ -8,13 +8,13 @@
 
 <extension type="component" method="upgrade">
     <name>com_onthos</name>
-    <creationDate>2026-02-09</creationDate>
+    <creationDate>2026-09-25</creationDate>
     <author>Nicholas K. Dionysopoulos</author>
     <authorEmail>nicholas@akeeba.com</authorEmail>
     <authorUrl>https://www.akeeba.com</authorUrl>
     <copyright>Copyright (c)2024-2025 Nicholas K. Dionysopoulos / Akeeba Ltd</copyright>
     <license>GNU GPL v3 or later</license>
-    <version>1.0.3</version>
+    <version>1.1.0</version>
     <description>COM_ONTHOS_XML_DESCRIPTION</description>
     <namespace path="src">Akeeba\Component\Onthos</namespace>
 
