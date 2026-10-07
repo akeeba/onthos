@@ -1,4 +1,8 @@
 <?php die() ?>
+Onthos 1.2.0
+================================================================================
+# [HIGH] The component could not load at all on PHP 8.1 (a trait constant needs PHP 8.2)
+
 Onthos 1.1.0
 ================================================================================
 ! PHP and Joomla minimum and maximum version compatibility is now enforced

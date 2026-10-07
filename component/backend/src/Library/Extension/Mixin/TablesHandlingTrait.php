@@ -40,9 +40,13 @@ trait TablesHandlingTrait
 	 * can tokenise. Swapping the prefix for something which *is* one lets the parser do its job, and the
 	 * marker is trivially swapped back afterwards.
 	 *
+	 * A static property, not a constant: constants in traits need PHP 8.2, and this component supports
+	 * PHP 8.1 — on which a trait constant is a compile-time fatal whenever the trait is loaded.
+	 *
+	 * @var   string
 	 * @since 1.1.0
 	 */
-	private const TABLE_PREFIX_MARKER = 'ONTHOSKNOWNMARKER_';
+	private static string $tablePrefixMarker = 'ONTHOSKNOWNMARKER_';
 
 	/**
 	 * A database driver whose table prefix is the marker above, used only for its replacePrefix().
@@ -373,7 +377,7 @@ trait TablesHandlingTrait
 			// Fall through to the textual replacement.
 		}
 
-		return str_replace('#__', self::TABLE_PREFIX_MARKER, $statement);
+		return str_replace('#__', self::$tablePrefixMarker, $statement);
 	}
 
 	/**
@@ -399,7 +403,7 @@ trait TablesHandlingTrait
 
 		/** @var DatabaseDriver $db */
 		$db     = Factory::getContainer()->get(DatabaseInterface::class);
-		$driver = (new DatabaseFactory())->getDriver($db->getName(), ['prefix' => self::TABLE_PREFIX_MARKER]);
+		$driver = (new DatabaseFactory())->getDriver($db->getName(), ['prefix' => self::$tablePrefixMarker]);
 
 		return self::$prefixMarkerDriver = $driver instanceof DatabaseDriver ? $driver : null;
 	}
@@ -420,9 +424,9 @@ trait TablesHandlingTrait
 	{
 		$tableName = trim(trim($rawTableName), '`"[]');
 
-		if (str_starts_with($tableName, self::TABLE_PREFIX_MARKER))
+		if (str_starts_with($tableName, self::$tablePrefixMarker))
 		{
-			$tableName = '#__' . substr($tableName, \strlen(self::TABLE_PREFIX_MARKER));
+			$tableName = '#__' . substr($tableName, \strlen(self::$tablePrefixMarker));
 		}
 
 		return $tableName === '' ? null : $tableName;
