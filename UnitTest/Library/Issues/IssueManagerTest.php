@@ -136,6 +136,39 @@ class IssueManagerTest extends TestCase
 		$this->assertTrue($manager->hasIssue('orphaned'));
 	}
 
+	public function testRemoveIssuesCanLeaveTheExtensionWithNoIssues(): void
+	{
+		$manager = new IssueManager([ScriptedIssue::class, AbsentIssue::class], FakeExtension::make());
+
+		$manager->removeIssues(['scriptedissue']);
+
+		$this->assertFalse($manager->hasIssue('scriptedissue'));
+		$this->assertCount(0, $manager->getIssues());
+	}
+
+	public function testRemoveIssuesAcceptsFQNsAndAnyCase(): void
+	{
+		$manager = new IssueManager([ScriptedIssue::class, AbsentIssue::class], FakeExtension::make());
+
+		$manager->removeIssues([ScriptedIssue::class, 'ABSENTISSUE']);
+
+		$this->assertCount(0, $manager->getIssues());
+
+		// Removing again, or removing what was never there, is a no-op.
+		$manager->removeIssues(['scriptedissue', 'nosuchissue']);
+		$this->assertCount(0, $manager->getIssues());
+	}
+
+	public function testRemoveIssuesLeavesOtherIssuesInPlace(): void
+	{
+		$manager = new IssueManager([ScriptedIssue::class, AbsentIssue::class], FakeExtension::make());
+
+		$manager->removeIssues(['absentissue']);
+
+		$this->assertTrue($manager->hasIssue('scriptedissue'));
+		$this->assertCount(1, $manager->getIssues());
+	}
+
 	/**
 	 * The production list must contain real detectors only, each exactly once, so that a slug names
 	 * exactly one of them.

@@ -26,6 +26,9 @@
 #       --skip-build       Do not run `phing git`; use the newest package in release/
 #       --down             Tear everything down and exit
 #       --no-tests         Provision the site but do not run the suite
+#       --no-fixtures      Provision the site but not the test fixtures
+#                          (used by the collect-known-core-issues Composer
+#                          command, which must see a pristine site)
 #       --keep-containers  Leave the stack running after the tests finish
 #                          (default: the stack is brought down). Provisioning is
 #                          the slow part, so this is how you iterate on a test.
@@ -83,6 +86,7 @@ PHP_OVERRIDE=""
 SKIP_BUILD=0
 ONLY_DOWN=0
 RUN_TESTS=1
+PROVISION_FIXTURES=1
 KEEP_CONTAINERS=0
 RUN_MATRIX=0
 PHPUNIT_ARGS=()
@@ -99,6 +103,7 @@ while [ $# -gt 0 ]; do
 		--skip-build)    SKIP_BUILD=1; shift;;
 		--down)          ONLY_DOWN=1; shift;;
 		--no-tests)      RUN_TESTS=0; shift;;
+		--no-fixtures)   PROVISION_FIXTURES=0; shift;;
 		--keep-containers) KEEP_CONTAINERS=1; shift;;
 		-h|--help)       sed -n "2,31p" "${SCRIPT_PATH}" | sed 's/^# \{0,1\}//'; exit 0;;
 		--)              shift; while [ $# -gt 0 ]; do PHPUNIT_ARGS+=("$1"); shift; done;;
@@ -627,7 +632,11 @@ configure_site
 build_package
 install_package
 write_test_config
-provision_fixtures
+if [ "${PROVISION_FIXTURES}" -eq 1 ]; then
+	provision_fixtures
+else
+	warn "Skipping fixture provisioning (--no-fixtures)."
+fi
 
 # Run the suite but keep going even if it fails, so the stack is still torn down
 # afterwards. The suite's exit status is preserved and re-emitted at the very end.

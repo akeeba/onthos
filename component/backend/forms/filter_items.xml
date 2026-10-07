@@ -138,6 +138,17 @@
             <option value="">COM_ONTHOS_ITEMS_FILTER_HEADER_ISSUES</option>
         </field>
 
+        <!-- Known issues of pristine core extensions -->
+        <field
+                name="knownIssues"
+                type="list"
+                label="COM_ONTHOS_ITEMS_FILTER_HEADER_KNOWNISSUES"
+                class="js-select-submit-on-change"
+        >
+            <option value="">COM_ONTHOS_ITEMS_FILTER_HEADER_KNOWNISSUES</option>
+            <option value="1">COM_ONTHOS_ITEMS_FILTER_OPT_KNOWNISSUES_HIDE</option>
+        </field>
+
     </fields>
     <fields name="list">
         <field

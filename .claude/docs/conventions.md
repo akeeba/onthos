@@ -18,6 +18,11 @@
 `component/backend/src/joomla_extensions.json` and `joomla_tables.json` come from
 <https://github.com/nikosdion/joomla_core_extensions>. Refresh both with `phing update-core-ext`.
 
+`component/backend/src/known_core_issues.json` holds the issues Onthos is known to report on pristine core
+extensions, per Joomla version family. Refresh one family with
+`composer collect-known-core-issues <major.minor>` (e.g. `6.2`); it downloads a pre-release when the family
+has no stable yet, and rebuilds the file from what Onthos itself reports on a throwaway Dockerised site.
+
 ## Traps this codebase has actually sprung
 
 ### Private trait methods are not reachable from subclasses

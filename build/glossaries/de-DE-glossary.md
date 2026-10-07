@@ -36,3 +36,6 @@
 | Super User | Super-Benutzer | Joomla! highest privilege level |
 | Site | Website / Seite | "Website" preferred; "Seite" in shorter contexts |
 | Warning | Warnung | Standard German word |
+| Known issue(s) | Bekannte(s) Problem(e) | Im Filter: "Bekannte Kernprobleme" |
+| To hide | Ausblenden | Filteroption, z. B. "Bekannte Probleme ausblenden" |
+| Filter header style | - Begriff - | Filter-Header mit Leerzeichen um die Bindestriche, wie im en-GB |

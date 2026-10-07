@@ -1,0 +1,172 @@
+[
+    {
+        "type": "component",
+        "element": "com_media",
+        "folder": "",
+        "client_id": "1",
+        "version": "5.4",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_media",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.0",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_media",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.1",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_media",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.2",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_newsfeeds",
+        "folder": "",
+        "client_id": "1",
+        "version": "5.4",
+        "issues": [
+            "missingmedia"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_newsfeeds",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.0",
+        "issues": [
+            "missingmedia"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_newsfeeds",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.1",
+        "issues": [
+            "missingmedia"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_newsfeeds",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.2",
+        "issues": [
+            "missingmedia"
+        ]
+    },
+    {
+        "type": "component",
+        "element": "com_workflow",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.2",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "library",
+        "element": "joomla",
+        "folder": "",
+        "client_id": "0",
+        "version": "5.4",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "library",
+        "element": "joomla",
+        "folder": "",
+        "client_id": "0",
+        "version": "6.0",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "library",
+        "element": "joomla",
+        "folder": "",
+        "client_id": "0",
+        "version": "6.1",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "library",
+        "element": "joomla",
+        "folder": "",
+        "client_id": "0",
+        "version": "6.2",
+        "issues": [
+            "partiallyinstalled"
+        ]
+    },
+    {
+        "type": "module",
+        "element": "mod_stats_admin",
+        "folder": "",
+        "client_id": "1",
+        "version": "5.4",
+        "issues": [
+            "missinglanguage"
+        ]
+    },
+    {
+        "type": "module",
+        "element": "mod_stats_admin",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.0",
+        "issues": [
+            "missinglanguage"
+        ]
+    },
+    {
+        "type": "module",
+        "element": "mod_stats_admin",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.1",
+        "issues": [
+            "missinglanguage"
+        ]
+    },
+    {
+        "type": "module",
+        "element": "mod_stats_admin",
+        "folder": "",
+        "client_id": "1",
+        "version": "6.2",
+        "issues": [
+            "missinglanguage"
+        ]
+    }
+]

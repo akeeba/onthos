@@ -38,3 +38,6 @@ This glossary defines the canonical Italian (Italy) translations for key terms u
 | Super User | Super Utente | |
 | Site | Sito | |
 | Warning | Avviso | "Attenzione" also acceptable; "Avviso" preferred |
+| Known issue(s) | Problema/i noto/i | Nei filtri: "Problemi core noti" |
+| To hide | Nascondi | Opzione filtro, es. "Nascondi i problemi noti" |
+| Filter header style | - Termine - | Intestazioni dei filtri tra trattini con spazi, come in en-GB |

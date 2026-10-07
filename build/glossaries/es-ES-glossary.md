@@ -38,3 +38,6 @@ Términos clave en inglés con sus traducciones al español de España (es-ES), 
 | Super User | Superusuario | Una sola palabra, sin guion. |
 | Site | Sitio | "Sitio web" si se necesita más contexto. |
 | Warning | Advertencia | |
+| Known issue(s) | Problema(s) conocido(s) | En filtros: «Problemas conocidos del núcleo» |
+| To hide | Ocultar | Opción de filtro, p. ej. «Ocultar problemas conocidos» |
+| Filter header style | - Término - | Cabeceras de filtro entre guiones con espacios, como en en-GB |

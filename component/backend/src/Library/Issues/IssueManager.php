@@ -169,6 +169,40 @@ final class IssueManager
 	}
 
 	/**
+	 * Removes the given issues from the list of issues affecting the managed extension.
+	 *
+	 * Used by the "hide known core issues" filter to suppress the issues Onthos is known to report on
+	 * pristine core extensions of the running Joomla version. Removing an issue which is not present is
+	 * a no-op.
+	 *
+	 * @param   string[]  $issueSlugs  The slugs (or FQNs) of the issues to remove.
+	 *
+	 * @return  void
+	 * @since   1.2.0
+	 */
+	public function removeIssues(array $issueSlugs): void
+	{
+		$issueSlugs = array_map(
+			function (string $issueSlug): string
+			{
+				if (str_contains($issueSlug, '\\'))
+				{
+					$parts = explode('\\', $issueSlug);
+					$issueSlug = array_pop($parts);
+				}
+
+				return strtolower($issueSlug);
+			},
+			$issueSlugs
+		);
+
+		$this->issues = array_filter(
+			$this->issues,
+			fn(IssueInterface $issue): bool => !\in_array($issue->getSlug(), $issueSlugs, true)
+		);
+	}
+
+	/**
 	 * Checks if the managed extension is affected by any of the possible issues to check.
 	 *
 	 * @return  void

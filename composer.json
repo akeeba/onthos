@@ -24,6 +24,9 @@
 		"vendor-dir": "component/backend/vendor",
 		"optimize-autoloader": false
 	},
+	"scripts": {
+		"collect-known-core-issues": "php build/tools/collect-known-core-issues.php"
+	},
 	"extra": {
 		"akcompat": {
 			"limit_type": "joomla",

@@ -38,3 +38,6 @@ Este glossário define os termos-chave utilizados na tradução do componente On
 | Super User | Super Utilizador | Nível de acesso máximo no Joomla! |
 | Site | Site | Mantém-se em inglês em contexto técnico |
 | Warning | Aviso | |
+| Known issue(s) | Problema(s) conhecido(s) | Em filtros: «Problemas conhecidos do núcleo» |
+| To hide | Ocultar | Opção de filtro, ex. «Ocultar problemas conhecidos» |
+| Filter header style | - Termo - | Cabeçalhos de filtro entre hífenes com espaços, como no en-GB |

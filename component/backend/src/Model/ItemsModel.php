@@ -12,6 +12,7 @@ defined('_JEXEC') || die;
 use Akeeba\Component\Onthos\Administrator\Helper\DbQuery;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\ExtensionInterface;
 use Akeeba\Component\Onthos\Administrator\Library\Extension\Mixin\FilesystemOperationsTrait;
+use Akeeba\Component\Onthos\Administrator\Library\KnownCoreIssues;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Installer\Installer;
@@ -139,6 +140,28 @@ class ItemsModel extends ListModel
 					$this->extensions,
 					fn($extension) => $extension->isCore() === boolval($isCore)
 				);
+			}
+
+			$knownIssues = $this->getState('filter.knownIssues', '');
+
+			/**
+			 * "Hide known core issues": strip the issues Onthos is known to report on pristine core
+			 * extensions of this Joomla version. This must run before the issues filter below, so an
+			 * extension whose remaining issues are all real still matches "Has Issues", and one whose
+			 * issues were all known does not. The data only contains core identities, so non-core
+			 * extensions never match and need no isCore() guard.
+			 */
+			if ($knownIssues !== '' && $knownIssues !== 0)
+			{
+				foreach ($this->extensions as $extension)
+				{
+					$slugs = KnownCoreIssues::getKnownIssues($extension);
+
+					if (!empty($slugs))
+					{
+						$extension->issues->removeIssues($slugs);
+					}
+				}
 			}
 
 			$issues = $this->getState('filter.issues', '');
@@ -385,6 +408,12 @@ class ItemsModel extends ListModel
 		// Filter: issues
 		$issues = $app->getUserStateFromRequest($this->context . 'filter.issues', 'filter_issues', '', 'string');
 		$this->setState('filter.issues', $issues);
+
+		// Filter: knownIssues (hide the issues Onthos is known to report on pristine core extensions)
+		$knownIssues = $app->getUserStateFromRequest(
+			$this->context . 'filter.knownIssues', 'filter_knownIssues', '', 'string'
+		);
+		$this->setState('filter.knownIssues', $knownIssues === '' ? $knownIssues : intval($knownIssues));
 
 		// Side note: this is more elegant than Joomla's way of changing the method signature.
 		$ordering  ??= 'extension_id';

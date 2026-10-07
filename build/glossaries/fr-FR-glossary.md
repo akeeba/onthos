@@ -38,3 +38,6 @@ Ce glossaire définit les traductions françaises des termes techniques utilisé
 | Super User | Super Utilisateur | |
 | Site | Site | |
 | Warning | Avertissement | |
+| Known issue(s) | Problème(s) connu(s) | Dans les filtres : « Problèmes connus du cœur » |
+| To hide | Masquer | Option de filtre, ex. « Masquer les problèmes connus » |
+| Filter header style | - Terme - | En-têtes de filtres entourés de tirets avec espaces, comme en en-GB |
