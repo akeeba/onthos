@@ -41,3 +41,8 @@ This glossary defines the canonical Italian (Italy) translations for key terms u
 | Known issue(s) | Problema/i noto/i | Nei filtri: "Problemi core noti" |
 | To hide | Nascondi | Opzione filtro, es. "Nascondi i problemi noti" |
 | Filter header style | - Termine - | Intestazioni dei filtri tra trattini con spazi, come in en-GB |
+| Quick Icon | Icona rapida | Plugin quickicon; es. "Icona rapida Onthos" |
+| Dashboard | Pannello di controllo | Termine core di Joomla! IT |
+| Cache | Cache | Kept as-is in Italian tech contexts |
+| Cache Duration | Durata della cache | Etichetta campo plugin quickicon |
+| To cache (a result) | Memorizzare nella cache | |

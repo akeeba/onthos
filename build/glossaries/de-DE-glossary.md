@@ -39,3 +39,8 @@
 | Known issue(s) | Bekannte(s) Problem(e) | Im Filter: "Bekannte Kernprobleme" |
 | To hide | Ausblenden | Filteroption, z. B. "Bekannte Probleme ausblenden" |
 | Filter header style | - Begriff - | Filter-Header mit Leerzeichen um die Bindestriche, wie im en-GB |
+| Dashboard | Dashboard | Admin-Startseite von Joomla!; im Deutschen unübersetzt („Dashboard Ihrer Website") |
+| Quick Icon | Schnellstartsymbol | Joomla-Kontrollzentrum-Icon; Core übersetzt „Quick Icons" mit „Schnellstartsymbole" |
+| Cache | Cache | Same in German; „im Cache speichern" for the verb |
+| Cache Duration | Cachedauer | Einstellung in Schnellstartsymbol-Plugins |
+| Check (of extensions) | Prüfung | „Erweiterungsprüfung" for the Onthos check |

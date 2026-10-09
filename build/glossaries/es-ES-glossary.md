@@ -41,3 +41,6 @@ Términos clave en inglés con sus traducciones al español de España (es-ES), 
 | Known issue(s) | Problema(s) conocido(s) | En filtros: «Problemas conocidos del núcleo» |
 | To hide | Ocultar | Opción de filtro, p. ej. «Ocultar problemas conocidos» |
 | Filter header style | - Término - | Cabeceras de filtro entre guiones con espacios, como en en-GB |
+| Dashboard | Panel de control | Como en Joomla! es-ES oficial. |
+| Quick Icon | Icono rápido | "Icono" para el botón del panel; p. ej. «Icono rápido de Onthos». |
+| Cache | Caché | Con tilde; "almacenar en caché" como verbo. |

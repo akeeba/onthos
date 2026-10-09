@@ -22,6 +22,7 @@
 
     <files>
         <file type="component" id="com_onthos">com_onthos.zip</file>
+        <file type="plugin" group="quickicon" id="onthos">plg_quickicon_onthos.zip</file>
     </files>
 
     <languages folder="language">

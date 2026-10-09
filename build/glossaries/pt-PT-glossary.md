@@ -41,3 +41,8 @@ Este glossário define os termos-chave utilizados na tradução do componente On
 | Known issue(s) | Problema(s) conhecido(s) | Em filtros: «Problemas conhecidos do núcleo» |
 | To hide | Ocultar | Opção de filtro, ex. «Ocultar problemas conhecidos» |
 | Filter header style | - Termo - | Cabeçalhos de filtro entre hífenes com espaços, como no en-GB |
+| Dashboard | Painel | O painel de controlo da área de administração do Joomla! |
+| Quick Icon | Ícone Rápido | Ícones do painel de controlo do administrador, como no núcleo do Joomla! |
+| Cache | Cache | Mantém-se em inglês; termo universalmente aceite em pt-PT |
+| Cache Duration | Duração da Cache | Etiqueta da opção do plugin Quick Icon |
+| Check (verb) | Verificação / Verificar | Ex. «verificação das extensões» |

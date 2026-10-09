@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--~
+  ~ @package   onthos
+  ~ @copyright Copyright (c) 2024-2026 Nicholas K. Dionysopoulos / Akeeba Ltd
+  ~ @license   GNU General Public License version 3, or later
+  -->
+
+<extension type="plugin" group="quickicon" method="upgrade">
+	<name>PLG_QUICKICON_ONTHOS</name>
+	<version>1.2.0</version>
+	<creationDate>2026-10-09</creationDate>
+	<author>Nicholas K. Dionysopoulos</author>
+	<authorEmail>nicholas@dionysopoulos.me</authorEmail>
+	<authorUrl>https://www.akeeba.com</authorUrl>
+	<copyright>Copyright (c) 2024-2026 Nicholas K. Dionysopoulos / Akeeba Ltd</copyright>
+	<license>GNU General Public License version 3, or later</license>
+	<description>PLG_QUICKICON_ONTHOS_XML_DESCRIPTION</description>
+	<namespace path="src">Akeeba\Plugin\Quickicon\Onthos</namespace>
+
+	<files>
+		<folder plugin="onthos">services</folder>
+		<folder>src</folder>
+	</files>
+
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_quickicon_onthos.ini</language>
+		<language tag="en-GB">en-GB/plg_quickicon_onthos.sys.ini</language>
+		<language tag="el-GR">el-GR/plg_quickicon_onthos.ini</language>
+		<language tag="el-GR">el-GR/plg_quickicon_onthos.sys.ini</language>
+		<language tag="fr-FR">fr-FR/plg_quickicon_onthos.ini</language>
+		<language tag="fr-FR">fr-FR/plg_quickicon_onthos.sys.ini</language>
+		<language tag="de-DE">de-DE/plg_quickicon_onthos.ini</language>
+		<language tag="de-DE">de-DE/plg_quickicon_onthos.sys.ini</language>
+		<language tag="es-ES">es-ES/plg_quickicon_onthos.ini</language>
+		<language tag="es-ES">es-ES/plg_quickicon_onthos.sys.ini</language>
+		<language tag="pt-PT">pt-PT/plg_quickicon_onthos.ini</language>
+		<language tag="pt-PT">pt-PT/plg_quickicon_onthos.sys.ini</language>
+		<language tag="it-IT">it-IT/plg_quickicon_onthos.ini</language>
+		<language tag="it-IT">it-IT/plg_quickicon_onthos.sys.ini</language>
+	</languages>
+
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="cachetime"
+					   type="number"
+					   label="PLG_QUICKICON_ONTHOS_LBL_CACHETIME"
+					   description="PLG_QUICKICON_ONTHOS_DESC_CACHETIME"
+					   min="0"
+					   step="1"
+					   default="5"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

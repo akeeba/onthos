@@ -41,3 +41,8 @@ Ce glossaire définit les traductions françaises des termes techniques utilisé
 | Known issue(s) | Problème(s) connu(s) | Dans les filtres : « Problèmes connus du cœur » |
 | To hide | Masquer | Option de filtre, ex. « Masquer les problèmes connus » |
 | Filter header style | - Terme - | En-têtes de filtres entourés de tirets avec espaces, comme en en-GB |
+| Dashboard | Tableau de bord | Terme standard Joomla en français |
+| Quick Icon | Icône de raccourci | Terme standard Joomla en français (mod_quickicon : « Icônes de raccourci ») |
+| Cache Duration / Cache Time | Durée du cache | Terme standard Joomla en français |
+| Check (noun) | Vérification | |
+| Green / Red (icon state) | Verte / Rouge | Accord avec « icône » |

@@ -111,6 +111,14 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 
 		$this->invalidateFiles();
 
+		// Enable the quick icon plugin on first installation. Joomla installs every non-editor plugin
+		// disabled; without this step the dashboard icon would never appear out of the box. On update we
+		// respect the user's choice in case they disabled it on purpose.
+		if (\in_array($type, ['install', 'discover_install'], true))
+		{
+			$this->enableQuickIconPlugin();
+		}
+
 		$model = $this->getUpgradeModel();
 
 		if ($model === null)
@@ -173,6 +181,37 @@ class Pkg_OnthosInstallerScript extends InstallerScript
 		catch (Throwable)
 		{
 			return null;
+		}
+	}
+
+	/**
+	 * Enable the quick icon plugin which ships with this package.
+	 *
+	 * @return  void
+	 * @since   1.2.0
+	 */
+	private function enableQuickIconPlugin(): void
+	{
+		try
+		{
+			$db    = Factory::getContainer()->get(DatabaseInterface::class);
+			$query = $db->getQuery(true)
+				->update($db->quoteName('#__extensions'))
+				->set($db->quoteName('enabled') . ' = 1')
+				->where($db->quoteName('type') . ' = ' . $db->quote('plugin'))
+				->where($db->quoteName('folder') . ' = ' . $db->quote('quickicon'))
+				->where($db->quoteName('element') . ' = ' . $db->quote('onthos'));
+
+			$db->setQuery($query)->execute();
+		}
+		catch (Throwable $e)
+		{
+			// A plugin which starts out disabled is an inconvenience, never a reason to fail the install.
+			Log::add(
+				sprintf('Could not enable the Onthos quick icon plugin (%s). Enable it manually from System, Plugins.', $e->getMessage()),
+				Log::WARNING,
+				'jerror'
+			);
 		}
 	}
 

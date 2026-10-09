@@ -17,6 +17,8 @@ Files per locale `<lang>` (e.g. `fr-FR`):
 |---|---|
 | Component main INI | `component/backend/language/<lang>/com_onthos.ini` |
 | Component sys INI | `component/backend/language/<lang>/com_onthos.sys.ini` |
+| Quickicon plugin INI | `plugins/quickicon/onthos/language/<lang>/plg_quickicon_onthos.ini` |
+| Quickicon plugin sys INI | `plugins/quickicon/onthos/language/<lang>/plg_quickicon_onthos.sys.ini` |
 | Package sys INI | `build/templates/language/<lang>/pkg_onthos.sys.ini` |
 | Glossary | `build/glossaries/<lang>-glossary.md` |
 
