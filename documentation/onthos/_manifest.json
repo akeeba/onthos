@@ -1,0 +1,141 @@
+{
+    "home": "index",
+    "pages": [
+        {
+            "slug": "index",
+            "title": "Akeeba Onthos User's Guide"
+        },
+        {
+            "slug": "introduction",
+            "title": "Introduction",
+            "children": [
+                {
+                    "slug": "about",
+                    "title": "About this extension"
+                },
+                {
+                    "slug": "version-limits-enforcement",
+                    "title": "Enforced PHP and Joomla version limits"
+                }
+            ]
+        },
+        {
+            "slug": "usage",
+            "title": "Usage",
+            "children": [
+                {
+                    "slug": "uninstallation-options",
+                    "title": "Uninstallation options"
+                }
+            ]
+        },
+        {
+            "slug": "issues",
+            "title": "Detectable issues",
+            "children": [
+                {
+                    "slug": "issue-db-errors",
+                    "title": "Database Errors"
+                },
+                {
+                    "slug": "issue-disabled-update-site",
+                    "title": "Disabled Update Site"
+                },
+                {
+                    "slug": "issue-discovered",
+                    "title": "Discovered"
+                },
+                {
+                    "slug": "issue-invalid-package-children",
+                    "title": "Invalid Package Children"
+                },
+                {
+                    "slug": "issue-leftover",
+                    "title": "Leftover"
+                },
+                {
+                    "slug": "issue-missing-db-table",
+                    "title": "Missing DB Tables"
+                },
+                {
+                    "slug": "issue-missing-lang-files",
+                    "title": "Missing Language Files"
+                },
+                {
+                    "slug": "issue-missing-media-files",
+                    "title": "Missing Media Files"
+                },
+                {
+                    "slug": "issue-missing-package-children",
+                    "title": "Missing Package Children"
+                },
+                {
+                    "slug": "issue-no-installation-script",
+                    "title": "No Installation Script"
+                },
+                {
+                    "slug": "issue-no-xml-manifest",
+                    "title": "No XML Manifest"
+                },
+                {
+                    "slug": "issue-obsolete-core",
+                    "title": "Obsolete Core Extension"
+                },
+                {
+                    "slug": "issue-orphaned",
+                    "title": "Orphaned"
+                },
+                {
+                    "slug": "issue-partially-installed",
+                    "title": "Partially Installed"
+                },
+                {
+                    "slug": "issue-3pd-locked",
+                    "title": "Third Party, Locked"
+                },
+                {
+                    "slug": "issue-3pd-protected",
+                    "title": "Third Party, Protected"
+                },
+                {
+                    "slug": "issue-wrong-package",
+                    "title": "Wrong Package"
+                },
+                {
+                    "slug": "issue-wrong-update-site",
+                    "title": "Wrong Update Site"
+                }
+            ]
+        },
+        {
+            "slug": "good-to-know",
+            "title": "Good to know",
+            "children": [
+                {
+                    "slug": "protected-extensions",
+                    "title": "Protected extensions"
+                },
+                {
+                    "slug": "locked-extensions",
+                    "title": "Locked extensions"
+                },
+                {
+                    "slug": "how-packages-work",
+                    "title": "How packages work"
+                },
+                {
+                    "slug": "joomla-update-and-extensions",
+                    "title": "Joomla Update and extensions"
+                }
+            ]
+        },
+        {
+            "slug": "gpl",
+            "title": "GNU General Public License version 3"
+        },
+        {
+            "slug": "fdl",
+            "title": "GNU Free Documentation License"
+        }
+    ]
+}

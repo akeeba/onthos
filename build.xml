@@ -88,8 +88,8 @@
     </target>
 
     <target name="doc-epub" description="Documentation for Joomla! in ePub format">
-        <phingcall target="docbook-epub">
-            <property name="docs.input" value="onthos.xml"/>
+        <phingcall target="gfm-epub">
+            <property name="docs.input" value="onthos"/>
         </phingcall>
     </target>
 
@@ -99,11 +99,11 @@
     </target>
 
     <target name="docsdeploy-onthos">
-        <phingcall target="docbook-zip">
-            <property name="docs.input" value="onthos.xml" />
+        <phingcall target="gfm-zip">
+            <property name="docs.input" value="onthos" />
         </phingcall>
 
-        <property name="docsdeploy.path.source" value="onthos-import.zip" />
+        <property name="docsdeploy.path.source" value="onthos.zip" />
         <property name="docsdeploy.path.target" value="onthos" />
 
         <curlsftp
