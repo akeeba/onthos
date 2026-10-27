@@ -25,8 +25,17 @@ tests/integration/docker/run.sh
 ```
 
 That one command scrubs, brings the stack up, installs Joomla, builds and installs `pkg_onthos`,
-provisions the fixtures, runs the suite, and tears the stack down. A full run takes about three minutes,
-most of it the suite itself.
+provisions the fixtures, runs the suite, and tears the stack down — containers, network and the database
+volume — however it ends: the suite finishing, a failed step, or Ctrl-C. Only `--keep-containers` and
+`--no-tests` leave it up. After a passing run `docker/www/` is deleted too; after a failure it is left for
+inspection, and the next run clears it. A full run takes about three minutes, most of it the suite itself.
+
+The `php` and `web` images are not built here. They are the `akeeba-e2e/*` images every Akeeba E2E stack
+shares, defined in the sibling `buildfiles` repository under `docker/e2e/` (see its `README.md`); `run.sh`
+calls `../buildfiles/docker/e2e/images.sh ensure` for each before bringing the stack up. Onthos's own PHP
+settings, `docker/config/php.ini`, are bind-mounted into the `php` container; Apache uses the shared image's
+default vhost. A PHP extension the suite needs goes into that shared image, never into a project-local
+Dockerfile.
 
 To iterate, keep the stack up and re-run PHPUnit directly:
 
@@ -118,7 +127,8 @@ defence). The layout-traversal test went red against a package built before the 
 | Piece | What it does |
 |---|---|
 | `docker/run.sh` | The one-shot orchestrator described above |
-| `docker/docker-compose.yml` | `db` (MySQL), `php` (PHP-FPM + Joomla CLI), `web` (Apache → FastCGI) |
+| `docker/docker-compose.yml` | `db` (MySQL), `php` (PHP-FPM + Joomla CLI), `web` (Apache → FastCGI), on the shared `akeeba-e2e/*` images |
+| `docker/config/php.ini` | The site's PHP settings, bind-mounted into the `php` container |
 | `assets/e2e-provision.php` | Runs **inside** the container: builds, installs and then damages the fixture extensions; creates the ACL user; writes a JSON manifest |
 | `src/SiteProvisioner.php` | Host-side façade over the provisioner; hands fixtures to tests by name; re-provisions after tests that consume fixtures |
 | `src/Engine/Surfer.php` | cURL client with a cookie jar, token extraction, and redirects captured rather than followed |

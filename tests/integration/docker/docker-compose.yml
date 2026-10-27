@@ -6,14 +6,26 @@
 # Do not run this by hand. Use ./run.sh, which scrubs, provisions and tests in
 # one shot. This file only describes the services.
 #
+# The php and web images are the ones shared by every Akeeba E2E stack. They are built by
+# ../buildfiles/docker/e2e/images.sh — which run.sh calls before bringing the stack up — never by
+# this file, hence `pull_policy: never` and no `build:`. Everything specific to Onthos is
+# bind-mounted into them: php.ini. The web image's default vhost is used as it is.
+#
+# Every service, the volume and the network carry the org.akeeba.e2e label, which is what the
+# scheduled ../buildfiles/docker/e2e/maintain.sh prunes by.
+#
 # There is deliberately no mail sink: Onthos sends no mail, and run.sh switches
 # Joomla's mailer off so nothing else tries to.
 
 name: onthos-e2e
 
+x-e2e-labels: &e2e-labels
+  org.akeeba.e2e: "1"
+
 services:
   db:
     image: "mysql:${MYSQL_VERSION:-8.4}"
+    labels: *e2e-labels
     environment:
       MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root}"
       MYSQL_DATABASE: "${DB_NAME:-onthose2e}"
@@ -33,25 +45,20 @@ services:
       retries: 40
 
   php:
-    build:
-      context: .
-      dockerfile: Dockerfile.php
-      args:
-        PHP_VERSION: "${PHP_VERSION:-8.5}"
-        PUID: "${PUID:-1000}"
-        PGID: "${PGID:-1000}"
+    image: "akeeba-e2e/php:${PHP_VERSION:-8.5}"
+    pull_policy: never
+    labels: *e2e-labels
     volumes:
       - ./www:/var/www/html
+      - ./config/php.ini:/usr/local/etc/php/conf.d/zz-e2e.ini:ro
     depends_on:
       db:
         condition: service_healthy
 
   web:
-    build:
-      context: .
-      dockerfile: Dockerfile.web
-      args:
-        APACHE_VERSION: "${APACHE_VERSION:-2.4}"
+    image: "akeeba-e2e/web:${APACHE_VERSION:-2.4}"
+    pull_policy: never
+    labels: *e2e-labels
     ports:
       - "127.0.0.1:${HTTP_PORT:-8150}:80"
     volumes:
@@ -59,5 +66,10 @@ services:
     depends_on:
       - php
 
+networks:
+  default:
+    labels: *e2e-labels
+
 volumes:
   dbdata:
+    labels: *e2e-labels
