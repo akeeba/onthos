@@ -271,6 +271,7 @@ class ItemsController extends BaseController
 		$messageType   = null;
 		$numExtensions = 0;
 		$refused       = [];
+		$removedIds    = [];
 
 		try
 		{
@@ -307,6 +308,7 @@ class ItemsController extends BaseController
 				ActionLogHelper::log(self::UNINSTALL_ACTION_LOG_KEYS[$method] ?? 'COM_ONTHOS_ACTIONLOG_UNINSTALL', $logEntry);
 
 				$numExtensions++;
+				$removedIds[] = (int) $eid;
 			}
 
 			$message = Text::plural('COM_ONTHOS_ITEMS_LBL_UNINSTALLED_N', $numExtensions);
@@ -337,7 +339,11 @@ class ItemsController extends BaseController
 		}
 		finally
 		{
-			$this->setRedirect($redirectUri, $message, $messageType);
+			/**
+			 * Uninstalling from the extension's own page would send us back to a page for an extension which no
+			 * longer exists, and "Invalid extension" looks like the uninstallation failed. Go to the list instead.
+			 */
+			$this->setRedirect($this->redirectAwayFromRemovedItem($redirectUri, $removedIds), $message, $messageType);
 		}
 	}
 

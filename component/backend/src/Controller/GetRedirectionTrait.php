@@ -56,4 +56,40 @@ trait GetRedirectionTrait
 		return $redirect;
 	}
 
+	/**
+	 * Replace a redirection to the page of an extension that no longer exists with one to the extensions list.
+	 *
+	 * Uninstalling from an extension's own page redirects back to that page. After a successful uninstallation
+	 * the extension is gone, so the page would show "Invalid extension", which reads as the uninstallation
+	 * having failed.
+	 *
+	 * @param   string  $redirectUri  The redirection URL
+	 * @param   int[]   $removedIds   The IDs of the extensions which were just uninstalled
+	 *
+	 * @return  string
+	 * @since   1.2.0
+	 */
+	private function redirectAwayFromRemovedItem(string $redirectUri, array $removedIds): string
+	{
+		if (empty($removedIds))
+		{
+			return $redirectUri;
+		}
+
+		$query = (string) parse_url($redirectUri, PHP_URL_QUERY);
+
+		parse_str($query, $params);
+
+		if (($params['option'] ?? '') !== 'com_onthos' || ($params['view'] ?? '') !== 'item')
+		{
+			return $redirectUri;
+		}
+
+		if (!in_array((int) ($params['id'] ?? 0), $removedIds, true))
+		{
+			return $redirectUri;
+		}
+
+		return 'index.php?option=com_onthos&view=items';
+	}
 }
