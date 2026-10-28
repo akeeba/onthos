@@ -59,7 +59,7 @@ them.
 |---|---|
 | `-j`, `--joomla=V` | Override `JOOMLA_VERSION` for this run (`6`, `6.1`, `6.1.3`) |
 | `-p`, `--php=V` | Override `PHP_VERSION` for this run (`8.1` … `8.5`) |
-| `--matrix` | Run once per Joomla/PHP pair in `JOOMLA_MATRIX` (see below) |
+| `--matrix` | Run once per Joomla/PHP pair in the committed `JOOMLA_MATRIX` (see below) |
 | `-f`, `--filter=NAME` | Passed through to PHPUnit |
 | `--skip-build` | Don't run `phing git`; install the newest package in `release/` |
 | `--no-tests` | Provision the site but don't run the suite (leaves it up) |
@@ -77,19 +77,27 @@ declaration; the unit suite's `VersionLimitsDeclarationTest` checks that every c
 tests/integration/docker/run.sh --matrix
 ```
 
-The day-to-day run (no flags) is the **latest supported Joomla on the latest PHP it accepts**: Joomla
-6.1 on PHP 8.5. `--matrix` runs these pairs, from `JOOMLA_MATRIX` in `docker/env.dist`:
+The Joomla/PHP environments are **committed, not configured**. `JOOMLA_MATRIX` lives in
+`docker/e2e/matrix` of the sibling `buildfiles` repository, shared by every Joomla project, and is
+currently:
 
-| Joomla | PHP | Why this pair is there |
+| Joomla | PHP | |
 |---|---|---|
-| 5.4 | 8.1 | The supported floor on both axes: `$minimumJoomla` 5.4.0, `$minimumPhp` 8.1.0. The only way to run PHP below 8.3, since Joomla 6 requires 8.3. On Joomla 5.4 `createQuery()` exists only on the concrete driver, not on `DatabaseInterface` (the reason `Helper\DbQuery` exists). |
-| 5.4 | 8.5 | The highest PHP on the 5.x branch. |
-| 6.0 | 8.3, 8.5 | An interior Joomla branch inside the declared range (`<6.3`), on both PHP edges Joomla 6 allows. |
-| 6.1 | 8.3, 8.5 | The latest release, the day-to-day target, on both PHP edges. |
+| 5.4 | 8.1 | The oldest Joomla and PHP this project supports |
+| 6 | 8.5 | The latest stable Joomla 6 (`6` resolves to it) on the newest PHP |
 
-The pairs are the **edges** of each range, not a cross product. PHP 8.5 is the practical ceiling because
-it is the newest `php:*-fpm` image published; Onthos itself allows `<8.7`. When 8.6 ships, or Joomla 6.2,
-add them (see the `audit-e2e-matrix` skill).
+They are deliberately not in `env.dist` or `.env`: `.env` is git-ignored and copied once, so anything in
+it goes stale and differs between machines. `run.sh` sources the committed files after `.env`, so a
+stale `.env` cannot shadow them. For a one-off, use `run.sh --joomla=6.0 --php=8.3`; to change what
+everybody tests, edit the committed file and let `audit-e2e-matrix` check the result.
+
+The day-to-day run (no flags) is the last row. Why the pairs are there:
+
+* **5.4 on 8.1** is the supported floor on both axes: `$minimumJoomla` 5.4.0, `$minimumPhp` 8.1.0. The only
+  way to run PHP below 8.3, since Joomla 6 requires 8.3. On Joomla 5.4 `createQuery()` exists only on the
+  concrete driver, not on `DatabaseInterface` (the reason `Helper\DbQuery` exists).
+* **6 on 8.5** is the latest release on the newest `php:*-fpm` image; Onthos itself allows `<8.7`. When PHP
+  8.6 ships, update the shared matrix (see the `audit-e2e-matrix` skill).
 
 Why the Joomla axis matters more for Onthos than for most extensions:
 
@@ -98,12 +106,13 @@ Why the Joomla axis matters more for Onthos than for most extensions:
   `DatabaseModel` and the component installer adapter's protected menu methods (Rebuild Menu) through
   reflection. Any of that can change in a Joomla minor release.
   `IssueDetectionTest::testNoCoreExtensionOfAFreshSiteIsFlaggedAsNeedingAFix` is the canary: on each
-  version, no core extension of a freshly installed site may be flagged warning-or-above.
+  version, no core extension of a freshly installed site may be flagged warning-or-above. Only 5.4 and the
+  latest 6 are run by default, so use `--joomla=6.0` to chase a problem on an interior release.
 * **Joomla's uninstall and install behaviour is what the uninstall tests observe** (what it refuses,
   at which message level, which folders it leaves behind).
 
 Be honest about what a green run proves: **a green single-version run says little** about the other
-versions. Run `--matrix` before a release.
+version. Run `--matrix` before a release.
 
 ## Known product bugs
 
