@@ -98,7 +98,7 @@ function teardown(): void
 	echo "\033[0;34m==>\033[0m Tearing the stack down\n";
 
 	$process = proc_open(
-		['bash', $dockerDir . '/run.sh', '--down'],
+		['bash', $dockerDir . '/run.sh', '--host=local', '--down'],
 		[0 => STDIN, 1 => STDOUT, 2 => STDERR],
 		$pipes,
 		$dockerDir
@@ -342,7 +342,8 @@ else
 // ---------------------------------------------------------------------------
 // 3. Provision a pristine site (no fixtures, no tests).
 // ---------------------------------------------------------------------------
-run('bash', $dockerDir . '/run.sh', '-j', $family, '-p', $phpVersion, '--no-tests', '--no-fixtures', '--keep-containers');
+// --host=local: the steps after this one drive the stack with docker on this machine.
+run('bash', $dockerDir . '/run.sh', '--host=local', '-j', $family, '-p', $phpVersion, '--no-tests', '--no-fixtures', '--keep-containers');
 
 // ---------------------------------------------------------------------------
 // 4. Collect.
