@@ -1,37 +1,15 @@
-<p>
-	This release concludes a full security audit of Onthos. Onthos exists to forcibly remove extensions Joomla! itself cannot, which makes the cost of a mistake in it unusually high. The audit found several, and they are fixed here. We recommend updating.
-</p>
-
 <h3>What's new?</h3>
 
 <p>
-	<strong>Forced Uninstall no longer deletes things the extension does not own</strong>. This is the most important change in this release. Forced Uninstall could delete core Joomla! folders named in a third party extension's manifest — along with everything you keep in them, such as your <code>images</code> folder — and could drop core database tables, up to and including your site's user accounts. In the worst case we found, force-uninstalling an entirely ordinary library deleted the folder the Joomla! framework itself lives in, taking the site offline. It now refuses anything it cannot prove belongs to the extension you are removing: core Joomla! files and folders, core tables, tables in another database, anything outside your site's root, and core extensions a package claims as its children. Nothing changes about how you use the feature.
+	<strong>An Extensions icon on your dashboard</strong>. Onthos now ships with a Quick Icon plugin which adds an Extensions icon to your administrator dashboard. It is green when Onthos finds no problems with your extensions, and red — with a problem count — when it does. Clicking on it takes you to Onthos, already filtered to the extensions with problems. The check's result is cached; the cache duration is configurable in the plugin's options, and you can disable the icon entirely by disabling the plugin.
 </p>
 
 <p>
-	<strong>Forced Uninstall tells you what it refused to delete</strong>. When it declines to remove something for the reasons above it now says so, instead of quietly skipping it. A clean-up which silently left something behind is worse than one which failed, because you had no reason to go looking.
+	<strong>Hide the issues Joomla! causes on its own extensions</strong>. Joomla! ships outdated and incorrect XML manifests for its core extensions, so Onthos reports problems — such as missing files — on core extensions which are actually perfectly fine. You no longer have to ignore these false alarms by hand: the extension list's new “Known Core Issues” filter lets you hide the issues Onthos is known to report on pristine core extensions for your Joomla! version, so that real problems stand out. Nothing is hidden unless you choose to hide it, and the component still warns you that information on core extensions is unreliable.
 </p>
 
-<p>
-	<strong>Forced Uninstall follows Joomla!'s own installation layout</strong>. It now honours a file extension's <code>target</code> folder, and resolves a library to where Joomla! actually installs it, rather than reconstructing those paths differently and removing the wrong ones.
-</p>
+<h3>Bugs fixed</h3>
 
 <p>
-	<strong>Destructive actions are recorded in Joomla!'s User Actions Log</strong>. Forced Uninstall, the other uninstallation modes, the protect, lock and enable flags, and the issue fixes each leave an entry naming the extension and the user who did it. Everything Onthos does goes around Joomla!'s installer, so none of it used to be recorded anywhere — on a site whose administrator is usually trying to work out what went wrong.
-</p>
-
-<p>
-	<strong>Enforced version compatibility checks</strong>. The package now checks your Joomla! and PHP version when you try to install it. If it detects an incompatible Joomla! and/or PHP version it will refuse to install / uninstall / update and tell you. The extension itself will warn you about the incompatibility and refuse to run. This is an additional protection against accidentally breaking your site by installing an incompatible version of our software, or updating / downgrading Joomla! or PHP outside the supported range after installing the extension.
-</p>
-
-<p>
-	<strong>Removed legacy error handler</strong>. The legacy error handler would show very detailed site and server information whenever an error occurred in the backend of the site. Joomla! 4 and later have their own error handler showing the same level of detail when you enable Site Debug. We removed our handler, and the dead template it had left behind, in favour of the core-provided solution.
-</p>
-
-<p>
-	<strong>A tidier installation</strong>. Onthos bundles a third party SQL parser, and used to install the whole of its development checkout — its test suite, examples, wiki and build tooling, some 500 files which nothing ever loaded. Only the library itself is installed now, and updating removes the leftovers from your server automatically. You do not need to do anything.
-</p>
-
-<p>
-	<strong>Many bug fixes</strong>. Most of them are things you would only meet on a site broken enough to need Onthos in the first place: extensions whose install SQL does not quote its table names, packages listing children which were never installed, and list filters which did nothing when you chose them. The CHANGELOG has the full list.
+	<strong>The component could not load at all on PHP 8.1</strong>. A piece of code used a language feature which only exists in PHP 8.2 and later, even though Onthos supports PHP 8.1. On PHP 8.1 sites the component failed to load entirely. This is fixed; Onthos works on the whole of its supported PHP range, 8.1 to 8.6.
 </p>
