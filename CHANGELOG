@@ -1,4 +1,7 @@
 <?php die() ?>
+Onthos 1.3.0
+================================================================================
+
 Onthos 1.2.0
 ================================================================================
 + Quick icon plugin showing whether your extensions have problems, right on your dashboard (GitHub issue #13)
