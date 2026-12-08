@@ -14,6 +14,29 @@ Onthos is very powerful, but with great power comes great responsibility. It is 
 
 Please note that Onthos is **strictly limited** to Super Users. This is a check hardwired in the code. It doesn't matter what you choose in the Permissions tab of the Options page. This is not a bug, it's a deliberate design choice.
 
+## Building from source
+
+You can build the installable package yourself. You need a Linux or macOS environment (WSL2 on Windows is fine), with PHP CLI 8.1+, [Composer](https://getcomposer.org), [Phing](https://www.phing.info), and the [sass](https://sass-lang.com/install/) CLI in your `$PATH`.
+
+The build uses shared Phing infrastructure from [akeeba/buildfiles-public](https://github.com/akeeba/buildfiles-public), which must be checked out as a sibling directory **named `buildfiles`**:
+
+```bash
+git clone https://github.com/akeeba/buildfiles-public.git buildfiles
+git clone https://github.com/akeeba/onthos.git onthos
+cd buildfiles
+composer install
+cd onthos
+composer install
+phing git
+```
+
+The installable package is created in the `release` directory. Note that:
+
+- `composer install` is required before building; the packager only assembles files already on disk and does not resolve dependencies.
+- `phing git` recompiles the SCSS stylesheets, which is why the `sass` CLI is required even though the compiled CSS is included in the repository.
+- The unit tests run with a plain `phpunit` (PHPUnit 11, installed globally). The Docker-based end-to-end suite under `tests/integration` is only available to Akeeba staff as it requires an internal version of `buildfiles` which contains the common code for these tests.
+- Targets which upload releases or documentation to our servers only work with our internal buildfiles and credentials.
+- 
 ## Copyright
 
 Onthos - Advanced extensions insight and management for Joomla!

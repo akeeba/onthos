@@ -12,8 +12,7 @@ defined('_JEXEC') || die;
 /**
  * Class for managing version limits and compatibility checks for a Joomla extension.
  *
- * This class provides functionality to define and enforce compatibility constraints for PHP and Joomla versions. It is
- * part of our compliance with the European Union Cyber Resiliency Act (EU CRA).
+ * This class provides functionality to define and enforce compatibility constraints for PHP and Joomla versions.
  *
  * Each version of our software is designed to support very specific PHP and Joomla versions. We can only support its
  * operation and ascertain the validity of our security risk analysis within the confines of these specific versions.

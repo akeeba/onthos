@@ -3,7 +3,7 @@ release:
   version: '%%VERSION%%'
   date: '%%DATE%%'
   category: 72
-  access: 27
+  access: 1
   release_notes: '%%DEFAULT_RELEASE_NOTES%%'
   changelog: '%%DEFAULT_CHANGELOG%%'
   security: '%%SECURITY%%'
@@ -46,7 +46,7 @@ files:
     connection: sftp
     directory: '%%SFTP.DIR%%/files/normal/onthos'
     source: '%%RELEASEDIR%%/pkg_*.zip'
-    access: 27
+    access: 1
   -
     title: 'Documentation (ePub)'
     connection: bunny

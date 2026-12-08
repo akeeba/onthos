@@ -1,5 +1,7 @@
 # Onthos end-to-end tests
 
+The Docker-based end-to-end suite under `tests/integration` is only available to Akeeba staff as it requires an internal version of `buildfiles` which contains the common code for these tests.
+
 These tests drive a **real, disposable Joomla site over real HTTP**. The whole site (Apache, PHP-FPM and
 MySQL) is stood up in Docker, provisioned from nothing, tested, and thrown away. You never configure a
 site by hand, and a run that fails or crashes mid-way never leaves anything behind in an unknown state.
